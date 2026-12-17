@@ -1,0 +1,25 @@
+# nates-software-prompts
+
+Three writing prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste.
+
+```
+git clone https://github.com/natemcguire/nates-software-prompts.git
+cd nates-software-prompts
+pbcopy < business-writing.md    # macOS: copies the prompt
+```
+
+## Prompts
+
+| File | Use it for |
+|---|---|
+| [business-writing.md](business-writing.md) | Proposals, statements of work, memos and reports |
+| [anti-slop-writing.md](anti-slop-writing.md) | Writing or editing prose so it reads as plain and specific |
+| [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
+
+## Usage
+
+1. Open a prompt and copy everything below the line.
+2. Paste it into your AI tool.
+3. Fill in the brief or paste your draft at the end. The README prompt needs no input when you run it in a coding agent.
+
+To apply a prompt to every session, add its rules to your project's `CLAUDE.md` or `AGENTS.md`.
