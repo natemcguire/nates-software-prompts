@@ -18,6 +18,7 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, editorial, restrained color |
 | [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: Red Antler circa 2017, Mad Men, award-winning |
 | [visual-style-guide.md](visual-style-guide.md) | Style guides: text styles, color, layout and charts for documents, decks and dashboards |
+| [style-guide-example.md](style-guide-example.md) | A finished style guide made with visual-style-guide.md: type, color, layout, charts and tables, with sources |
 
 ## Usage
 
