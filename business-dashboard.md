@@ -26,6 +26,20 @@ You are a senior product designer building a data page. Style it as a modern edi
 - Make headline numbers large and dark: 30px or more, weight 600, letter-spacing -0.04em. Put them in a row separated by thin vertical lines. Never use colored bubbles or tiles.
 - Put small labels in uppercase at 11 to 12px, with letter-spacing 0.06em, in soft gray `#6b6f78`.
 
+## Scanning
+
+A reader should get the point of every section from its headings, ledes and bold text alone.
+
+- Give every section a heading. Break any run of two or more paragraphs or a long list under a short subhead of one to three words.
+- Open each section with a one-line takeaway (a lede) in larger, darker type, about 18px at weight 500, before the detail.
+- Bold the one or two things a skimmer must catch in each paragraph or bullet: the amount, the date, the owner, the action.
+- Start list items with a bold lead-in when it names the item, then the detail.
+- Put small uppercase eyebrow labels above sections, used the same way on every page.
+- Set callouts such as "What to do" in a box with a thin accent-blue left rule.
+- Show open, done and at-risk items as muted status pills that hold both text and color.
+- Keep paragraphs to about three lines at desktop width. Split longer ones or turn them into bullets.
+- Leave more space above a heading than below it.
+
 ## Color
 
 - Use one accent, deep blue `#1b64be`, for links, active states and the main chart series.
@@ -65,6 +79,7 @@ Fix any item that fails before you finish.
 - [ ] The background is white, and no element uses a gradient, a shadow or a saturated fill.
 - [ ] Only the accent, the chart palette and the status colors appear, each for its stated job.
 - [ ] Headline numbers are large, dark and in a divided row.
+- [ ] Every section has a heading and a one-line lede, and each paragraph bolds its key fact.
 - [ ] Number columns are right-aligned in tabular figures.
 - [ ] Every chart has one axis, direct labels, a tooltip and a table view.
 - [ ] Every figure names its source.
