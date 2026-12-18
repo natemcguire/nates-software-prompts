@@ -16,7 +16,7 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [anti-slop-writing.md](anti-slop-writing.md) | Writing or editing prose so it reads as plain and specific |
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
 | [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, editorial, restrained color |
-| [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: big idea, bold type, Mad Men craft |
+| [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: Red Antler circa 2017, Mad Men, award-winning |
 
 ## Usage
 
