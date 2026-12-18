@@ -10,21 +10,22 @@ You are a senior product designer building a data page. Style it as a modern edi
 
 ## Layout
 
-- White page background (`#ffffff`). Use plenty of white space and a clear reading column.
-- Put a thin sticky sidebar on the left, on white, with a 1px divider line that runs the full page height. List the page's sections as plain text links, 14px, gray `#4a4d55`. Mark the active item with the accent color, and give it a light wash background `#f7f7f9` with 6px rounded corners.
+- White page background (`#ffffff`), with wash `#F7F7FB` for quiet panels. Use plenty of white space and a clear reading column.
+- Put a thin sticky sidebar on the left, on white, with a 1px divider line that runs the full page height. List the page's sections as plain text links, 14px, soft gray `#5C5D70`. Mark the active item with the accent color, and give it a light tint background `#E9ECFD` with 6px rounded corners.
 - Use no heavy colored blocks, gradients, drop shadows or thick borders anywhere.
-- A card gets a 1px hairline border (`#e8e8ec`) or no border at all. Use subtle dividers (`#f0f0f3`) between rows and sections.
+- A card gets a 1px hairline border (`#E3E3EC`) or no border at all. Use subtle dividers (`#f0f0f3`) between rows and sections.
 - On phones the sidebar becomes a top menu bar. No page scrolls sideways.
 
 ## Type
 
-- Use Inter, with this fallback stack: `Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`. Load weights 400, 500, 600, 650 and 700.
-- Set body text to 15.5px with a line height of 1.6, in body color `#2b2d33`.
-- Set headings in ink `#0e0f12` at weight 650, with tight letter-spacing:
-  - H1: 52px, line height 1.04, letter-spacing -0.04em. On phones, 34px.
-  - H2: 30px, line height 1.15, letter-spacing -0.03em. On phones, 24px.
-- Make headline numbers large and dark: 30px or more, weight 600, letter-spacing -0.04em. Put them in a row separated by thin vertical lines. Never use colored bubbles or tiles.
-- Put small labels in uppercase at 11 to 12px, with letter-spacing 0.06em, in soft gray `#6b6f78`.
+- Use Hanken Grotesk for everything, with this fallback stack: `"Hanken Grotesk", -apple-system, "Segoe UI", sans-serif`. Load the variable weights 300 to 600.
+- Set body text to 16 to 17px with a line height of 1.6, in ink `#1E1E2A`, with tabular numerals.
+- Set headings light and large, in ink, with tight letter-spacing:
+  - H1: about 56px, weight 360, line height 1.05, letter-spacing -0.028em.
+  - H2: `clamp(32px, 3.4vw, 46px)`, weight 360, line height 1.12, letter-spacing -0.028em.
+  - H3: 19px, weight 550, line height 1.35.
+- Make headline numbers large and light, at 36px or more and weight 360, never bold. Put them in a row inside a box with a 1px `#E3E3EC` border, rounded corners and thin vertical dividers. Put the label above each number in soft gray `#5C5D70`. Never use colored bubbles or tiles.
+- Use weight 600 for bold inside body text. Headings and headline numbers stay light.
 
 ## Scanning
 
@@ -42,13 +43,13 @@ A reader should get the point of every section from its headings, ledes and bold
 
 ## Color
 
-- Use one accent, deep blue `#1b64be`, for links, active states and the main chart series.
-- Use a validated categorical palette for chart series, in a fixed order: `#257de0`, `#f47230`, `#00b894`, `#f2a600`, `#6a4ce2`. Use no more than five. Combine the rest into "Other".
+- Use one accent, indigo blue `#4C5FE0` (pressed or hover `#3A4BC4`), for links, active states and the main chart series. Use amber `#C4701C` as the one contrast color in charts.
+- Use a validated categorical palette for chart series in a fixed order, starting with the accent `#4C5FE0`, then amber `#C4701C`. Run a color-blind check on any palette you add to. Use no more than five series. Combine the rest into "Other".
 - Keep status colors muted and use them only for real status or for up and down figures:
   - good `#1f7a44`
   - warning `#a15c07`
   - bad `#b42318`
-- Keep text in text colors: ink, body, soft `#6b6f78`, faint `#9a9ea7`. Never color text with a series color.
+- Keep text in text colors: ink `#1E1E2A`, soft `#5C5D70`, faint `#9a9ea7`. Never color text with a series color.
 - Remove anything comical or loud: saturated card backgrounds, rainbow tiles, emoji badges, colored heading bars, filled circles.
 
 ## Tables
@@ -78,7 +79,7 @@ Fix any item that fails before you finish.
 
 - [ ] The background is white, and no element uses a gradient, a shadow or a saturated fill.
 - [ ] Only the accent, the chart palette and the status colors appear, each for its stated job.
-- [ ] Headline numbers are large, dark and in a divided row.
+- [ ] Headline numbers are large and light, in a bordered, divided row.
 - [ ] Every section has a heading and a one-line lede, and each paragraph bolds its key fact.
 - [ ] Number columns are right-aligned in tabular figures.
 - [ ] Every chart has one axis, direct labels, a tooltip and a table view.
