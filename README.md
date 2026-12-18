@@ -17,11 +17,12 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
 | [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, editorial, restrained color |
 | [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: Red Antler circa 2017, Mad Men, award-winning |
+| [visual-style-guide.md](visual-style-guide.md) | Style guides: text styles, color, layout and charts for documents, decks and dashboards |
 
 ## Usage
 
 1. Open a prompt and copy everything below the line.
 2. Paste it into your AI tool.
-3. Fill in the brief or paste your draft at the end. The README prompt needs no input when you run it in a coding agent.
+3. Fill in the brief or paste your draft at the end. The style guide prompt has its blanks in the first paragraph. The README prompt needs no input when you run it in a coding agent.
 
 To apply a prompt to every session, add its rules to your project's `CLAUDE.md` or `AGENTS.md`.
