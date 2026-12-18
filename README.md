@@ -1,6 +1,6 @@
 # nates-software-prompts
 
-Three writing prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste.
+Writing and design prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste.
 
 ```
 git clone https://github.com/natemcguire/nates-software-prompts.git
@@ -15,6 +15,7 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [business-writing.md](business-writing.md) | Proposals, statements of work, memos and reports |
 | [anti-slop-writing.md](anti-slop-writing.md) | Writing or editing prose so it reads as plain and specific |
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
+| [dashboard-style.md](dashboard-style.md) | Internal dashboards and data pages: white, editorial, restrained color |
 
 ## Usage
 
