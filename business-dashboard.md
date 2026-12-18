@@ -1,4 +1,4 @@
-# Dashboard Style Prompt
+# Business Dashboard Prompt
 
 Use this for internal dashboards, business reviews, reports and data pages built as HTML.
 

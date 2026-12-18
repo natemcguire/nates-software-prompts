@@ -15,7 +15,8 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [business-writing.md](business-writing.md) | Proposals, statements of work, memos and reports |
 | [anti-slop-writing.md](anti-slop-writing.md) | Writing or editing prose so it reads as plain and specific |
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
-| [dashboard-style.md](dashboard-style.md) | Internal dashboards and data pages: white, editorial, restrained color |
+| [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, editorial, restrained color |
+| [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: big idea, bold type, Mad Men craft |
 
 ## Usage
 
