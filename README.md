@@ -19,6 +19,7 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: Red Antler circa 2017, Mad Men, award-winning |
 | [visual-style-guide.md](visual-style-guide.md) | Style guides: text styles, color, layout and charts for documents, decks and dashboards |
 | [style-guide-example.md](style-guide-example.md) | A finished style guide made with visual-style-guide.md: type, color, layout, charts and tables, with sources |
+| [web-eras/](web-eras/README.md) | Web pages in the style of one year, 2006 to 2025: 30 prompts, each with the year's cultural moments and the sites people copied |
 
 ## Usage
 
