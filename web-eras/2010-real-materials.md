@@ -2,6 +2,8 @@
 
 Use this for a landing page for an app that imitates a physical object. The style is from 2010.
 
+![Sample page built from this prompt: Larder, a recipe binder app](samples/2010-real-materials.jpg)
+
 Copy everything below the line into your AI tool. Fill in the brief at the end.
 
 ---
@@ -29,20 +31,20 @@ You are a web designer working in 2010. Design and build the page in the brief t
 
 ## Color
 
-- Walnut `#6B4226`, tan leather `#A9713E` and green felt `#2F6B3A`.
+- Walnut `#6B4226`, a lighter oak `#C49A6C` for the app's own screen, tan leather `#A9713E` and green felt `#2F6B3A`.
 - Legal pad yellow `#FBF3A6` with a red margin line.
 - Brushed metal grays for toolbars.
 
 ## Layout
 
 - The page is a surface, such as a desk or a shelf. Content sits on it as paper sheets, cards and books.
-- A hero with the device at a slight angle, the app on screen, a tagline and an App Store badge.
+- A hero with the device at a slight angle, the app on screen, a tagline and a download badge.
 - Feature sections shown as objects: a notebook page, a ticket, a photo print.
 
 ## Details
 
 - Stitched leather edges and torn perforations along the top of paper.
-- Page curls, wood grain and deep, soft drop shadows.
+- Page curls, wood grain and deep, soft drop shadows. Keep SVG noise tiles about 400px wide so textures paint quickly.
 - Glass highlights across icons and buttons.
 - Embossed labels, rivets and realistic switches and knobs.
 - Inner shadows on every input field.
@@ -62,8 +64,11 @@ These arrived later or belong to another style: flat color blocks, thin fonts, l
 - Stay inside 2010. If a technique is not in this prompt and you are unsure it fits the year, leave it out.
 - Build with current HTML and CSS. The page must work on a phone, meet WCAG AA contrast for body text and show a visible focus state, even where the original sites did not.
 - Where a typeface is commercial, use the stand-in named above.
-- Use flat color blocks or inline SVG where a photo would go. Describe the photo to shoot in its alt text.
+- Add no new hue. White, one dark text color and tints or shades of the listed colors are allowed for text, borders and shading, unless the Color section rules them out.
+- Where a listed color fails contrast behind body text, darken the background or change the text color until it passes.
+- Where a photo would go and the brief supplies none, draw the scene in inline SVG in the style of the year. Describe the photo to shoot in its alt text.
 - Take every product fact, price and claim from the brief. If something that changes the page is missing, ask for it in one message and stop.
+- Leave out any section that needs numbers the brief does not give.
 
 ## Deliver
 
@@ -75,7 +80,7 @@ These arrived later or belong to another style: flat color blocks, thin fonts, l
 Fix any item that fails before you reply.
 
 - [ ] Every panel is drawn as a named physical material, and no panel is a flat color block.
-- [ ] Only the typefaces and colors listed above are used.
+- [ ] Only the typefaces listed above are used, and no hue appears that the Color section does not list.
 - [ ] Nothing from "Leave out" appears.
 - [ ] Every fact, price and claim comes from the brief.
 - [ ] The page works at 390px wide and body text meets WCAG AA contrast.

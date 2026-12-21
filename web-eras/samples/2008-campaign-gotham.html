@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Rivers Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{color:#333;font:14px/1.5 Georgia,"Times New Roman",serif;background:#fff;background-image:radial-gradient(ellipse 520px 230px at calc(50% - 250px) 70px,rgba(255,255,255,.98),rgba(255,255,255,0) 72%),radial-gradient(ellipse 900px 300px at 50% 150px,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),linear-gradient(#C7E0F4 0,#D6E8F7 150px,#fff 560px);background-repeat:no-repeat}
+a{color:#1D5FA8}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #0B2A52;outline-offset:2px}
+.g{font-family:Montserrat,"Gotham","Helvetica Neue",Arial,sans-serif;text-transform:uppercase}
+.wrap{width:960px;margin:0 auto;position:relative}
+.topline{height:5px;background:linear-gradient(#1D5FA8,#0B2A52)}
+
+/* ---------- header ---------- */
+#head{height:104px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo svg{filter:drop-shadow(0 2px 3px rgba(11,42,82,.35))}
+.logo b{display:block;font:800 31px/1 Montserrat,Arial,sans-serif;letter-spacing:.6px;color:#0B2A52;text-shadow:0 1px 0 #fff}
+.logo b span{color:#1D5FA8}
+.logo i{display:block;margin-top:6px;font:italic 14px/1 Georgia,serif;color:#31547F}
+.join{width:420px}
+.join h2{margin:0 0 6px;font:700 11px/1 Montserrat,Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#0B2A52;display:flex;align-items:center;gap:6px}
+.join .row{display:flex;gap:6px}
+.in{height:32px;border:1px solid #8FB2D3;border-top-color:#6F97BD;border-radius:4px;background:#fff linear-gradient(#EAF1F8,#fff 8px);box-shadow:inset 0 1px 3px rgba(11,42,82,.18);padding:0 9px;font:13px Arial,Helvetica,sans-serif;color:#333}
+.in::placeholder{color:#7E8FA1}
+.join .in:nth-child(1){flex:1;min-width:0}
+.join .in:nth-child(2){width:86px}
+.btn{display:inline-block;height:32px;padding:0 16px;border:1px solid #154A86;border-radius:4px;background:linear-gradient(#4A93DE 0%,#2A72C2 50%,#1D5FA8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(11,42,82,.35);color:#fff;font:700 12px/30px Montserrat,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:none;text-shadow:0 -1px 0 rgba(11,42,82,.55);cursor:pointer;white-space:nowrap}
+.btn.light{border-color:#8FB2D3;background:linear-gradient(#fff,#D3E5F5);color:#0B2A52;text-shadow:0 1px 0 #fff;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.3)}
+.btn.red{border-color:#8E0B20;background:linear-gradient(#E8425C 0%,#D21A38 50%,#C8102E 51%,#B10E28 100%);text-shadow:0 -1px 0 rgba(90,0,15,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(0,0,0,.35)}
+.join p{margin:5px 0 0;font:italic 11.5px/1.3 Georgia,serif;color:#4B6584}
+
+/* ---------- nav ---------- */
+#nav{height:40px;border:1px solid #081F3E;border-radius:5px;background:linear-gradient(#2468B4 0%,#17498A 48%,#0F376D 52%,#0B2A52 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 5px rgba(11,42,82,.3);display:flex;align-items:stretch;margin:0 0 12px;padding:0;list-style:none}
+#nav li{border-right:1px solid rgba(0,0,0,.3);box-shadow:1px 0 0 rgba(255,255,255,.12)}
+#nav a{display:block;padding:0 19px;font:700 11.5px/38px Montserrat,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff;text-decoration:none;text-shadow:0 -1px 0 rgba(0,0,0,.45)}
+#nav a:hover{background:rgba(255,255,255,.12)}
+#nav .on a{background:linear-gradient(#5BA0E3,#2468B4);border-radius:4px 0 0 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+#nav .don{margin-left:auto;border:0;box-shadow:none;display:flex;align-items:center;padding:0 5px}
+#nav .don a{height:28px;line-height:26px;padding:0 20px;font-size:12px;border-radius:4px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:306px;border:1px solid #0B2A52;border-bottom:0;border-radius:5px 5px 0 0;overflow:hidden;background:#3A2622}
+.hero svg.photo{position:absolute;left:0;top:0;width:958px;height:306px}
+.hero .tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,42,82,.96) 0%,rgba(13,48,94,.9) 24%,rgba(29,95,168,.5) 42%,rgba(29,95,168,0) 58%)}
+.hero .txt{position:absolute;left:30px;top:26px;width:400px;color:#fff}
+.hero h1{margin:0;font:800 51px/.98 Montserrat,Arial,sans-serif;letter-spacing:-.6px;text-transform:uppercase;text-shadow:0 2px 8px rgba(4,18,40,.55)}
+.hero h1 small{display:block;margin-top:9px;font-size:23px;letter-spacing:.3px;color:#C7E0F4}
+.hero p{margin:12px 0 0;font-size:15px;line-height:1.5;color:#fff;max-width:352px;text-shadow:0 1px 3px rgba(4,18,40,.6)}
+.hero .cap{position:absolute;right:12px;bottom:8px;font:italic 11px Georgia,serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);opacity:.9}
+.stripes{position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,#fff 0 3px,rgba(255,255,255,0) 3px 6px);opacity:.3}
+
+.meter{height:84px;border:1px solid #081F3E;border-top:1px solid #6FA5DD;border-radius:0 0 5px 5px;background:radial-gradient(ellipse 380px 110px at 120px 0,rgba(120,175,235,.45),rgba(120,175,235,0)),linear-gradient(#1A4C8B,#0B2A52);box-shadow:0 3px 8px rgba(11,42,82,.3);display:flex;align-items:center;gap:22px;padding:0 20px 0 24px;color:#fff;margin-bottom:14px}
+.count{display:flex;align-items:center;gap:10px;flex:none}
+.count b{font:800 47px/1 Montserrat,Arial,sans-serif;letter-spacing:-1px;text-shadow:0 2px 3px rgba(0,0,0,.4)}
+.count span{font:700 10.5px/1.35 Montserrat,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#C7E0F4}
+.count span em{display:block;font-style:normal;color:#fff;font-size:12.5px}
+.bar{flex:1;position:relative;padding:20px 0 15px}
+.track{height:22px;border-radius:5px;border:1px solid #041428;background:linear-gradient(#051A36,#0D325F);box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.18);position:relative}
+.fill{position:absolute;left:0;top:0;bottom:0;width:72.8%;border-radius:4px 0 0 4px;background-image:linear-gradient(rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 48%,rgba(255,255,255,0) 52%),repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 8px,rgba(255,255,255,0) 8px 16px),linear-gradient(#7DB7EC,#3C86D4);border-right:1px solid #DCEBF8;box-shadow:0 0 10px rgba(125,183,236,.7)}
+.flag{position:absolute;left:72.8%;top:-21px;transform:translateX(-50%);background:linear-gradient(#fff,#D3E5F5);color:#0B2A52;font:800 10px/17px Montserrat,Arial,sans-serif;letter-spacing:.6px;padding:0 7px;border-radius:3px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.flag::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-top-color:#D3E5F5;border-bottom:0}
+.ticks{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font:10px/1 Arial,Helvetica,sans-serif;color:#A9C9E6}
+.togo{flex:none;text-align:right}
+.togo .btn{height:34px;line-height:32px}
+.togo small{display:block;margin-bottom:5px;font:700 10.5px/1 Montserrat,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#C7E0F4}
+
+/* ---------- action boxes ---------- */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.act{height:150px;border:1px solid #0F3A70;border-radius:5px;padding:14px 16px 0;position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse 200px 100px at 30px 0,rgba(150,200,250,.55),rgba(150,200,250,0)),linear-gradient(#2E76C4,#154A86);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 5px rgba(11,42,82,.25)}
+.act h3{margin:0 0 5px;font:800 17px/1.1 Montserrat,Arial,sans-serif;letter-spacing:.4px;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.35);display:flex;align-items:center;gap:6px}
+.act p{margin:0;font-size:13px;line-height:1.42;color:#EAF3FB;max-width:190px;position:relative}
+.act .btn{position:absolute;left:16px;bottom:14px;height:27px;line-height:25px;padding:0 12px;font-size:10.5px}
+.act svg.wm{position:absolute;right:-8px;bottom:-10px;opacity:.2}
+.act.poster p{max-width:120px}
+.act.poster .pst{position:absolute;right:13px;top:13px;width:72px;height:102px;transform:rotate(4deg);box-shadow:0 3px 7px rgba(0,0,0,.45);border:2px solid #fff}
+.act.give{border-color:#8FB2D3;color:#0B2A52;background:radial-gradient(ellipse 200px 90px at 30px 0,#fff,rgba(255,255,255,0)),linear-gradient(#F4F9FD,#C7E0F4);box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(11,42,82,.2)}
+.act.give h3{text-shadow:0 1px 0 #fff}
+.act.give p{color:#27405F}
+.act.give .btn{font-size:12px;height:30px;line-height:28px;padding:0 18px}
+.act.give .amts{position:absolute;right:14px;bottom:17px;font:700 11px/1 Montserrat,Arial,sans-serif;color:#1D5FA8;letter-spacing:.3px}
+
+/* ---------- news and events ---------- */
+.cols{display:grid;grid-template-columns:1fr 316px;gap:26px;padding-bottom:36px}
+.hd{margin:0 0 10px;font:800 15px/1 Montserrat,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#0B2A52;display:flex;align-items:center;gap:8px}
+.hd::after{content:"";flex:1;height:7px;background:repeating-linear-gradient(#C7E0F4 0 1px,rgba(255,255,255,0) 1px 3px)}
+.item{display:flex;gap:13px;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid #DCE8F3}
+.date{flex:none;width:46px;height:48px;border:1px solid #A9C9E6;border-radius:4px;background:linear-gradient(#fff,#DCEBF8);text-align:center;font-family:Montserrat,Arial,sans-serif;color:#0B2A52;box-shadow:inset 0 1px 0 #fff}
+.date small{display:block;font:700 9.5px/16px Montserrat,Arial,sans-serif;letter-spacing:1px;color:#fff;background:linear-gradient(#2E76C4,#1D5FA8);border-radius:3px 3px 0 0;margin:-1px -1px 0}
+.date b{display:block;font:800 21px/30px Montserrat,Arial,sans-serif}
+.item h4{margin:1px 0 2px;font:bold 17px/1.25 Georgia,serif}
+.item h4 a{color:#0B2A52;text-decoration:none}
+.item p{margin:0;font-size:13.5px;color:#444}
+.events{border:1px solid #A9C9E6;border-radius:5px;background:radial-gradient(ellipse 240px 90px at 40px 0,#fff,rgba(255,255,255,0)),linear-gradient(#EEF5FB,#D6E8F7);padding:14px 16px 12px;box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(11,42,82,.12)}
+.events .hd::after{display:none}
+.events .row{display:flex;gap:6px;margin-bottom:10px}
+.events .in{flex:1;min-width:0}
+.events ul{margin:0;padding:0;list-style:none;font-size:13px}
+.events li{padding:7px 0;border-top:1px solid #BFD7EC}
+.events li b{color:#0B2A52}
+.events li span{display:block;font:11px Arial,Helvetica,sans-serif;color:#4B6584}
+
+#foot{background:linear-gradient(#17437C,#0B2A52);border-top:4px solid #1D5FA8;color:#C7E0F4;padding:22px 0 30px;font-size:12.5px}
+#foot .wrap{display:grid;grid-template-columns:repeat(3,1fr) 300px;gap:24px}
+#foot h5{margin:0 0 6px;font:700 11.5px Montserrat,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff}
+#foot a{color:#C7E0F4;display:block;line-height:1.8}
+#foot .paid{border:1px solid #6FA5DD;padding:8px 10px;font:11px/1.45 Arial,Helvetica,sans-serif;color:#fff;text-align:center;align-self:start}
+
+@media (max-width:990px){
+  .wrap{width:auto;margin:0 12px}
+  #head{height:auto;flex-direction:column;align-items:flex-start;gap:14px;padding:16px 0}
+  .logo b{font-size:23px}
+  .join{width:100%}
+  #nav{flex-wrap:wrap;height:auto}
+  #nav a{padding:0 11px}
+  #nav li:nth-child(n+4):not(.don){display:none}
+  .hero{height:auto}
+  .hero svg.photo{width:958px;height:100%;left:auto;right:0}
+  .hero .tint{background:linear-gradient(90deg,rgba(11,42,82,.94),rgba(29,95,168,.6))}
+  .hero .txt{position:relative;left:0;top:0;width:auto;padding:20px 16px 26px}
+  .hero h1{font-size:38px}
+  .hero .cap{display:none}
+  .meter{height:auto;flex-direction:column;align-items:stretch;padding:14px 16px;gap:8px}
+  .togo{text-align:left}
+  .acts{grid-template-columns:1fr}
+  .cols,#foot .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="emg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7E0F4"/><stop offset=".55" stop-color="#5FA2E0"/><stop offset="1" stop-color="#1D5FA8"/></linearGradient>
+    <clipPath id="emc"><circle r="25"/></clipPath>
+    <symbol id="em" viewBox="-32 -32 64 64">
+      <circle r="31.500" fill="#0B2A52"/><circle r="28" fill="#fff"/>
+      <g clip-path="url(#emc)">
+        <rect x="-26" y="-26" width="52" height="52" fill="url(#emg)"/>
+        <polygon points="0,-21 1.9,-15.6 7.6,-15.5 3,-12 4.7,-6.5 0,-9.8 -4.7,-6.5 -3,-12 -7.600,-15.500 -1.900,-15.600" fill="#fff"/>
+        <path d="M-30 2q7.500-7 15 0t15 0 15 0 15 0V30h-60z" fill="#fff"/>
+        <path d="M-30 9q7.500-7 15 0t15 0 15 0 15 0V30h-60z" fill="#1D5FA8"/>
+        <path d="M-30 15.500q7.500-7 15 0t15 0 15 0 15 0V30h-60z" fill="#fff"/>
+        <path d="M-30 22q7.500-7 15 0t15 0 15 0 15 0V30h-60z" fill="#0B2A52"/>
+      </g>
+    </symbol>
+    <symbol id="star" viewBox="-10 -10 20 20"><polygon points="0,-10 2.4,-3.2 9.5,-3.1 3.8,1.2 5.9,8.1 0,4 -5.9,8.1 -3.8,1.2 -9.500,-3.100 -2.400,-3.200"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div id="head">
+    <a class="logo" href="#" aria-label="Clean Rivers Now home">
+      <svg width="70" height="70" aria-hidden="true"><use href="#em" width="70" height="70"/></svg>
+      <span><b>CLEAN RIVERS <span>NOW</span></b><i>Restoring the Alder, one mile at a time.</i></span>
+    </a>
+    <form class="join" action="#" onsubmit="return false">
+      <h2><svg width="12" height="12" fill="#1D5FA8" aria-hidden="true"><use href="#star" width="12" height="12"/></svg>Join 18,204 of us on the mailing list</h2>
+      <div class="row"><input class="in" type="email" placeholder="Email address" aria-label="Email address"><input class="in" type="text" placeholder="ZIP code" aria-label="ZIP code"><button class="btn" type="submit">Join us</button></div>
+      <p>One email a week from the riverbank. We never share your address.</p>
+    </form>
+  </div>
+
+  <ul id="nav">
+    <li class="on"><a href="#">Home</a></li>
+    <li><a href="#">The plan</a></li>
+    <li><a href="#">Our river</a></li>
+    <li><a href="#acts">Volunteer</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#">Store</a></li>
+    <li class="don"><a class="btn red" href="#give">Donate</a></li>
+  </ul>
+
+  <div class="hero">
+    <svg class="photo" viewBox="0 0 958 306" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo to shoot: taken from inside a crowd on the riverbank at golden hour. Backs of heads and shoulders fill the foreground, hands hold up campaign signs and small cameras, and the low sun lights the river, an arched bridge and the city skyline beyond.">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EA4C4"/><stop offset=".32" stop-color="#D9B88C"/><stop offset=".62" stop-color="#F7D592"/><stop offset="1" stop-color="#FCEBB8"/></linearGradient>
+        <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE9AE"/><stop offset=".5" stop-color="#F0BD74"/><stop offset="1" stop-color="#C98550"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFDF2"/><stop offset=".09" stop-color="#FFF4C9"/><stop offset=".3" stop-color="#FFDD8E" stop-opacity=".75"/><stop offset=".62" stop-color="#F8B765" stop-opacity=".28"/><stop offset="1" stop-color="#F8B765" stop-opacity="0"/></radialGradient>
+        <radialGradient id="vig" cx=".62" cy=".4" r=".8"><stop offset=".45" stop-color="#1A0E12" stop-opacity="0"/><stop offset="1" stop-color="#1A0E12" stop-opacity=".62"/></radialGradient>
+        <linearGradient id="ssh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1608" stop-opacity=".12"/><stop offset="1" stop-color="#2A1608" stop-opacity=".42"/></linearGradient>
+        <filter id="b1"><feGaussianBlur stdDeviation=".7"/></filter>
+        <filter id="b2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.6"/></filter>
+        <filter id="b3"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .32  0 0 0 .55 0"/></filter>
+        <g id="pn"><path d="M50 4c11 0 19 9 19 21 0 8-3 15-8 19v7c0 3 2 5 6 7l18 7c9 4 15 11 15 21v260H0V86c0-10 6-17 15-21l18-7c4-2 6-4 6-7v-7c-5-4-8-11-8-19C31 13 39 4 50 4z"/><path d="M34 20C36 11 42 6 50 6s14 5 16 14" fill="none" stroke="#FFD9A0" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/></g>
+        <g id="p"><path d="M50 4c11 0 19 9 19 21 0 8-3 15-8 19v7c0 3 2 5 6 7l18 7c9 4 15 11 15 21v260H0V86c0-10 6-17 15-21l18-7c4-2 6-4 6-7v-7c-5-4-8-11-8-19C31 13 39 4 50 4z"/><path d="M32 23C33 11 41 5 50 5s17 6 18 18" fill="none" stroke="#FFE7B0" stroke-opacity=".85" stroke-width="2.600" stroke-linecap="round"/><path d="M5 78c2-6 6-10 11-12l15-6M95 78c-2-6-6-10-11-12l-15-6" fill="none" stroke="#FFD08A" stroke-opacity=".5" stroke-width="2.200" stroke-linecap="round"/></g>
+      </defs>
+      <rect width="958" height="306" fill="url(#sky)"/>
+      <ellipse cx="300" cy="46" rx="210" ry="9" fill="#FCE3B4" opacity=".55" filter="url(#b3)"/>
+      <ellipse cx="760" cy="30" rx="170" ry="7" fill="#FBD9A2" opacity=".6" filter="url(#b3)"/>
+      <ellipse cx="640" cy="76" rx="150" ry="5" fill="#FFF0CC" opacity=".7" filter="url(#b3)"/>
+      <rect x="0" y="134" width="958" height="60" fill="url(#riv)"/>
+      <g fill="#FFFBE6"><ellipse cx="610" cy="140" rx="46" ry="1.500"/><ellipse cx="612" cy="146" rx="60" ry="1.800" opacity=".9"/><ellipse cx="606" cy="153" rx="40" ry="1.800" opacity=".85"/><ellipse cx="615" cy="160" rx="72" ry="2.200" opacity=".8"/><ellipse cx="604" cy="168" rx="54" ry="2.400" opacity=".7"/><ellipse cx="760" cy="150" rx="30" ry="1.200" opacity=".5"/><ellipse cx="470" cy="157" rx="34" ry="1.300" opacity=".5"/><ellipse cx="850" cy="164" rx="40" ry="1.500" opacity=".45"/></g>
+      <circle cx="610" cy="104" r="250" fill="url(#sun)"/>
+<g fill="#B9825C" opacity=".62" filter="url(#b1)"><rect x="-5" y="125.3" width="15.6" height="10.7"/><rect x="14.1" y="119.9" width="13.2" height="16.1"/><rect x="31.5" y="113.6" width="14.3" height="22.4"/><rect x="45" y="117" width="19.7" height="19"/><rect x="69.4" y="106.8" width="19.3" height="29.2"/><rect x="91.5" y="104.9" width="18.3" height="31.1"/><rect x="108.3" y="120.6" width="23.9" height="15.4"/><rect x="132.6" y="114.5" width="17.7" height="21.5"/><rect x="151.7" y="124.5" width="15.1" height="11.5"/><rect x="166.7" y="97.3" width="18.8" height="38.7"/><rect x="185.9" y="119.7" width="13" height="16.3"/><rect x="201.7" y="112.1" width="15.8" height="23.9"/><rect x="217.2" y="125.6" width="24.3" height="10.4"/><rect x="239.8" y="109.3" width="17.1" height="26.7"/><rect x="258.2" y="90.7" width="11.6" height="45.3"/><rect x="273.6" y="125.3" width="11.1" height="10.7"/><rect x="284.6" y="113.8" width="9.8" height="22.2"/><rect x="295.1" y="119.2" width="11.9" height="16.8"/><rect x="309.5" y="118.5" width="14.9" height="17.5"/><rect x="325.2" y="125.4" width="14.3" height="10.6"/><rect x="331.7" y="117.4" width="1.200" height="9"/><rect x="343.3" y="117.3" width="24.9" height="18.7"/><rect x="372" y="116.7" width="25.6" height="19.3"/><rect x="399.1" y="111.4" width="9.8" height="24.6"/><rect x="411.7" y="110.4" width="24.1" height="25.6"/><rect x="435.1" y="127.7" width="23.8" height="8.3"/><rect x="457.6" y="105.9" width="22.9" height="30.1"/><rect x="482.1" y="95.9" width="14.4" height="40.1"/><rect x="497.5" y="101" width="12.4" height="35"/><rect x="509.9" y="119.7" width="20.7" height="16.3"/><rect x="530.1" y="106.3" width="19" height="29.7"/><rect x="550" y="88.2" width="18.1" height="47.8"/><rect x="567.7" y="116.4" width="16.9" height="19.6"/><rect x="583.4" y="119.8" width="25.1" height="16.2"/><rect x="595.3" y="111.8" width="1.200" height="9"/><rect x="607.8" y="109.8" width="20.9" height="26.2"/><rect x="633.6" y="109.6" width="13.7" height="26.4"/><rect x="651.2" y="110.8" width="19.4" height="25.2"/><rect x="675.5" y="107.6" width="25.5" height="28.4"/><rect x="702.4" y="111.3" width="22.7" height="24.7"/><rect x="713.1" y="103.3" width="1.200" height="9"/><rect x="724.5" y="112.4" width="20.5" height="23.6"/><rect x="748.7" y="98.3" width="20" height="37.7"/><rect x="773" y="111.5" width="18.8" height="24.5"/><rect x="792.9" y="118.4" width="12.1" height="17.6"/><rect x="806.1" y="127.3" width="18.7" height="8.7"/><rect x="829" y="114.5" width="19.1" height="21.5"/><rect x="847.3" y="114.3" width="23.9" height="21.7"/><rect x="858.6" y="106.3" width="1.200" height="9"/><rect x="871.8" y="125.4" width="18.8" height="10.6"/><rect x="893.7" y="117.7" width="18.4" height="18.3"/><rect x="912.6" y="110.6" width="12.9" height="25.4"/><rect x="926.6" y="126.9" width="10.3" height="9.1"/><rect x="940.3" y="120.4" width="12.7" height="15.6"/><rect x="954.6" y="104.9" width="21.1" height="31.1"/></g>
+<g fill="none" stroke="#8C5F45" stroke-width="2" opacity=".78" filter="url(#b1)"><path d="M560 127H965" stroke-width="3.500"/><path d="M560 122H965" stroke-width="1"/><path d="M560 139q29-19 58 0"/><path d="M560 122v17" stroke-width="2.500"/><path d="M618 139q29-19 58 0"/><path d="M618 122v17" stroke-width="2.500"/><path d="M676 139q29-19 58 0"/><path d="M676 122v17" stroke-width="2.500"/><path d="M734 139q29-19 58 0"/><path d="M734 122v17" stroke-width="2.500"/><path d="M792 139q29-19 58 0"/><path d="M792 122v17" stroke-width="2.500"/><path d="M850 139q29-19 58 0"/><path d="M850 122v17" stroke-width="2.500"/><path d="M908 139q29-19 58 0"/><path d="M908 122v17" stroke-width="2.500"/><path d="M566 122v5" stroke-width=".6"/><path d="M575.6 122v5" stroke-width=".6"/><path d="M585.2 122v5" stroke-width=".6"/><path d="M594.8 122v5" stroke-width=".6"/><path d="M604.4 122v5" stroke-width=".6"/><path d="M614 122v5" stroke-width=".6"/><path d="M623.6 122v5" stroke-width=".6"/><path d="M633.2 122v5" stroke-width=".6"/><path d="M642.8 122v5" stroke-width=".6"/><path d="M652.4 122v5" stroke-width=".6"/><path d="M662 122v5" stroke-width=".6"/><path d="M671.6 122v5" stroke-width=".6"/><path d="M681.2 122v5" stroke-width=".6"/><path d="M690.8 122v5" stroke-width=".6"/><path d="M700.4 122v5" stroke-width=".6"/><path d="M710 122v5" stroke-width=".6"/><path d="M719.6 122v5" stroke-width=".6"/><path d="M729.2 122v5" stroke-width=".6"/><path d="M738.8 122v5" stroke-width=".6"/><path d="M748.4 122v5" stroke-width=".6"/><path d="M758 122v5" stroke-width=".6"/><path d="M767.6 122v5" stroke-width=".6"/><path d="M777.2 122v5" stroke-width=".6"/><path d="M786.8 122v5" stroke-width=".6"/><path d="M796.4 122v5" stroke-width=".6"/><path d="M806 122v5" stroke-width=".6"/><path d="M815.6 122v5" stroke-width=".6"/><path d="M825.2 122v5" stroke-width=".6"/><path d="M834.8 122v5" stroke-width=".6"/><path d="M844.4 122v5" stroke-width=".6"/><path d="M854 122v5" stroke-width=".6"/><path d="M863.6 122v5" stroke-width=".6"/><path d="M873.2 122v5" stroke-width=".6"/><path d="M882.8 122v5" stroke-width=".6"/><path d="M892.4 122v5" stroke-width=".6"/><path d="M902 122v5" stroke-width=".6"/><path d="M911.6 122v5" stroke-width=".6"/><path d="M921.2 122v5" stroke-width=".6"/><path d="M930.8 122v5" stroke-width=".6"/><path d="M940.4 122v5" stroke-width=".6"/><path d="M950 122v5" stroke-width=".6"/><path d="M959.6 122v5" stroke-width=".6"/></g>
+<g opacity=".9"><use href="#p" transform="translate(-4.5,166.6) scale(0.21)" fill="#7A5140"/><use href="#p" transform="translate(13.1,168) scale(0.23)" fill="#7A5140"/><use href="#p" transform="translate(24.4,165.2) scale(0.23)" fill="#6B4636"/><use href="#p" transform="translate(58.6,163.4) scale(0.22)" fill="#6B4636"/><use href="#p" transform="translate(68.2,165.3) scale(0.22)" fill="#84594A"/><use href="#p" transform="translate(89.5,166.7) scale(0.23)" fill="#7A5140"/><use href="#p" transform="translate(119.1,168.9) scale(0.20)" fill="#6B4636"/><use href="#p" transform="translate(142.3,165.5) scale(0.22)" fill="#6B4636"/><use href="#p" transform="translate(162.3,166.4) scale(0.24)" fill="#7A5140"/><use href="#p" transform="translate(176.2,166.7) scale(0.21)" fill="#84594A"/><use href="#p" transform="translate(206.2,164.2) scale(0.21)" fill="#84594A"/><use href="#p" transform="translate(219.3,163.8) scale(0.22)" fill="#6B4636"/><use href="#p" transform="translate(250.4,165.4) scale(0.23)" fill="#84594A"/><use href="#p" transform="translate(260.6,165) scale(0.24)" fill="#6B4636"/><use href="#p" transform="translate(291.7,163.4) scale(0.23)" fill="#6B4636"/><use href="#p" transform="translate(314.6,167.5) scale(0.23)" fill="#7A5140"/><use href="#p" transform="translate(326.7,168) scale(0.25)" fill="#84594A"/><use href="#p" transform="translate(349,165) scale(0.21)" fill="#6B4636"/><use href="#p" transform="translate(370.7,165) scale(0.21)" fill="#84594A"/><use href="#p" transform="translate(389.3,164.6) scale(0.21)" fill="#7A5140"/><use href="#p" transform="translate(406.6,167.9) scale(0.24)" fill="#84594A"/><use href="#p" transform="translate(433.2,168) scale(0.21)" fill="#6B4636"/><use href="#p" transform="translate(451.8,166.4) scale(0.24)" fill="#6B4636"/><use href="#p" transform="translate(483.5,164.4) scale(0.20)" fill="#7A5140"/><use href="#p" transform="translate(500.8,164.9) scale(0.24)" fill="#7A5140"/><use href="#p" transform="translate(517,165) scale(0.22)" fill="#84594A"/><use href="#p" transform="translate(550.5,167.8) scale(0.24)" fill="#6B4636"/><use href="#p" transform="translate(567.1,163.5) scale(0.23)" fill="#6B4636"/><use href="#p" transform="translate(584.9,166.6) scale(0.23)" fill="#7A5140"/><use href="#p" transform="translate(608.5,164.7) scale(0.23)" fill="#6B4636"/><use href="#p" transform="translate(633.3,166.4) scale(0.21)" fill="#7A5140"/><use href="#p" transform="translate(647.9,164.6) scale(0.23)" fill="#84594A"/><use href="#p" transform="translate(667.2,168.6) scale(0.23)" fill="#6B4636"/><use href="#p" transform="translate(688.8,167.5) scale(0.24)" fill="#7A5140"/><use href="#p" transform="translate(710.3,165.7) scale(0.22)" fill="#84594A"/><use href="#p" transform="translate(735.2,166.1) scale(0.20)" fill="#6B4636"/><use href="#p" transform="translate(761.6,167.5) scale(0.21)" fill="#6B4636"/><use href="#p" transform="translate(784.4,167.8) scale(0.22)" fill="#7A5140"/><use href="#p" transform="translate(796.7,163.9) scale(0.22)" fill="#7A5140"/><use href="#p" transform="translate(822.6,164.1) scale(0.22)" fill="#84594A"/><use href="#p" transform="translate(845.6,164.3) scale(0.23)" fill="#7A5140"/><use href="#p" transform="translate(865.1,164.6) scale(0.24)" fill="#7A5140"/><use href="#p" transform="translate(878.9,167.6) scale(0.21)" fill="#84594A"/><use href="#p" transform="translate(912.7,164.4) scale(0.25)" fill="#7A5140"/><use href="#p" transform="translate(924.3,165.4) scale(0.21)" fill="#6B4636"/><use href="#p" transform="translate(947,168.2) scale(0.23)" fill="#84594A"/></g>
+<use href="#p" transform="translate(-6.9,172.2) scale(0.40)" fill="#3F3140"/><path d="M49.3 200.2L54.2 160.9" stroke="#55372E" stroke-width="5.5" stroke-linecap="round"/><circle cx="54.2" cy="158.7" r="3.3" fill="#55372E"/><use href="#p" transform="translate(17.1,176) scale(0.37)" fill="#55372E"/><use href="#p" transform="translate(56,172.8) scale(0.35)" fill="#3F3140"/><use href="#p" transform="translate(87.4,171.3) scale(0.39)" fill="#55372E"/><use href="#p" transform="translate(113.2,179.8) scale(0.39)" fill="#3F3140"/><path d="M187.7 208.1L189.8 172.1" stroke="#4A2F2A" stroke-width="6.3" stroke-linecap="round"/><circle cx="189.8" cy="169.6" r="3.8" fill="#4A2F2A"/><use href="#p" transform="translate(150.8,180.4) scale(0.42)" fill="#4A2F2A"/><use href="#p" transform="translate(194.1,173.1) scale(0.35)" fill="#4A2F2A"/><path d="M240.3 201.1L242.7 165.8" stroke="#4A2F2A" stroke-width="5.5" stroke-linecap="round"/><circle cx="242.7" cy="163.6" r="3.3" fill="#4A2F2A"/><use href="#p" transform="translate(208,176.9) scale(0.37)" fill="#4A2F2A"/><use href="#p" transform="translate(238.6,179.4) scale(0.37)" fill="#3F3140"/><use href="#p" transform="translate(291.7,180.9) scale(0.40)" fill="#55372E"/><use href="#p" transform="translate(323.3,177.8) scale(0.36)" fill="#55372E"/><use href="#p" transform="translate(356.1,181) scale(0.36)" fill="#5E3D30"/><path d="M423.8 198.3L425.8 159.3" stroke="#4A2F2A" stroke-width="6.1" stroke-linecap="round"/><circle cx="425.8" cy="156.8" r="3.7" fill="#4A2F2A"/><use href="#p" transform="translate(388.1,171.6) scale(0.41)" fill="#4A2F2A"/><path d="M443.9 199.6L448.6 159.7" stroke="#55372E" stroke-width="6.3" stroke-linecap="round"/><circle cx="448.6" cy="157.2" r="3.8" fill="#55372E"/><use href="#p" transform="translate(407,171.9) scale(0.42)" fill="#55372E"/><use href="#p" transform="translate(431.2,180.5) scale(0.39)" fill="#55372E"/><use href="#p" transform="translate(472.1,179.3) scale(0.41)" fill="#55372E"/><path d="M514.4 200.3L510.6 167.2" stroke="#4A2F2A" stroke-width="5.7" stroke-linecap="round"/><circle cx="510.6" cy="164.9" r="3.4" fill="#4A2F2A"/><rect x="506.4" y="158.1" width="8.4" height="5.7" rx="0.8" fill="#20242B"/><rect x="507.5" y="159" width="6.1" height="3.8" fill="#CFE7FA"/><use href="#p" transform="translate(509.8,175.1) scale(0.38)" fill="#4A2F2A"/><use href="#p" transform="translate(547,172.7) scale(0.35)" fill="#3F3140"/><use href="#p" transform="translate(572.2,180) scale(0.35)" fill="#3F3140"/><path transform="translate(572.2,180) scale(0.35)" d="M29 22c0-13 9-20 21-20s21 7 21 20c-8-3-34-3-42 0z" fill="#E9E2D0"/><use href="#p" transform="translate(614.7,172.8) scale(0.36)" fill="#3F3140"/><use href="#p" transform="translate(634.1,175.4) scale(0.38)" fill="#5E3D30"/><use href="#p" transform="translate(680.3,171.5) scale(0.40)" fill="#55372E"/><path d="M729.6 207.7L735.8 164.2" stroke="#55372E" stroke-width="6.2" stroke-linecap="round"/><circle cx="735.8" cy="161.7" r="3.7" fill="#55372E"/><use href="#p" transform="translate(693.1,180.3) scale(0.42)" fill="#55372E"/><use href="#p" transform="translate(743.7,176.2) scale(0.38)" fill="#3F3140"/><path d="M784.3 199.5L779.1 157.5" stroke="#4A2F2A" stroke-width="5.8" stroke-linecap="round"/><circle cx="779.1" cy="155.2" r="3.5" fill="#4A2F2A"/><use href="#p" transform="translate(779.7,173.9) scale(0.39)" fill="#4A2F2A"/><use href="#p" transform="translate(804.6,172.7) scale(0.42)" fill="#4A2F2A"/><path transform="translate(804.6,172.7) scale(0.42)" d="M29 22c0-13 9-20 21-20s21 7 21 20c-8-3-34-3-42 0z" fill="#0B2A52"/><use href="#p" transform="translate(826.6,173) scale(0.35)" fill="#5E3D30"/><path d="M900.2 197L904.9 156.7" stroke="#5E3D30" stroke-width="5.6" stroke-linecap="round"/><circle cx="904.9" cy="154.5" r="3.3" fill="#5E3D30"/><use href="#p" transform="translate(867.4,172.4) scale(0.37)" fill="#5E3D30"/><path d="M899.8 201.8L897.6 161.9" stroke="#4A2F2A" stroke-width="5.6" stroke-linecap="round"/><circle cx="897.6" cy="159.7" r="3.3" fill="#4A2F2A"/><rect x="893.5" y="153" width="8.2" height="5.6" rx="0.7" fill="#20242B"/><rect x="894.6" y="153.9" width="5.9" height="3.7" fill="#CFE7FA"/><use href="#p" transform="translate(895.3,177.3) scale(0.37)" fill="#4A2F2A"/><use href="#p" transform="translate(941,180.1) scale(0.40)" fill="#5E3D30"/>
+<g>
+<g transform="rotate(4 735 200)"><rect x="732.500" y="150" width="5" height="170" fill="#4A3426"/><rect x="671" y="94" width="128" height="68" rx="2" fill="#1D5FA8"/><text x="735" y="121" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="14.500" letter-spacing=".5" fill="#fff">CLEAN RIVERS</text><text x="735" y="151" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="30" letter-spacing="2" fill="#C7E0F4">NOW</text><rect x="671" y="94" width="128" height="68" rx="2" fill="url(#ssh)"/><path d="M672 94.800h126" stroke="#FFE7B0" stroke-width="1.600" opacity=".9"/></g>
+<g transform="rotate(-6 500 200)"><rect x="497.500" y="150" width="5" height="170" fill="#4A3426"/><rect x="448" y="108" width="104" height="58" rx="2" fill="#EFE6D2"/><text x="500" y="132" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="15" fill="#0B2A52">OUR RIVER</text><text x="500" y="153" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="15" fill="#1D5FA8">OUR CITY</text><rect x="448" y="108" width="104" height="58" rx="2" fill="url(#ssh)"/><path d="M449 108.800h102" stroke="#FFF6DC" stroke-width="1.600"/></g>
+<g transform="rotate(3 868 200)"><rect x="865.500" y="140" width="5" height="180" fill="#4A3426"/><use href="#em" x="830" y="80" width="76" height="76"/><circle cx="868" cy="118" r="37" fill="url(#ssh)"/></g>
+
+</g>
+<use href="#p" transform="translate(-12,195.2) scale(0.69)" fill="#262232"/><use href="#p" transform="translate(22.4,187.6) scale(0.70)" fill="#262232"/><path d="M171.7 231.9L174.7 172.6" stroke="#3A2622" stroke-width="9.4" stroke-linecap="round"/><circle cx="174.7" cy="168.8" r="5.6" fill="#3A2622"/><rect x="167.8" y="157.6" width="13.8" height="9.4" rx="1.3" fill="#20242B"/><rect x="169.7" y="159.1" width="10" height="6.3" fill="#CFE7FA"/><use href="#p" transform="translate(116.6,190.5) scale(0.63)" fill="#3A2622"/><use href="#p" transform="translate(165.3,193.7) scale(0.71)" fill="#34211F"/><use href="#p" transform="translate(208.4,194.2) scale(0.66)" fill="#3A2622"/><use href="#p" transform="translate(282.5,191.3) scale(0.68)" fill="#3A2622"/><path d="M380.2 246.8L389.7 170.8" stroke="#2B1C1E" stroke-width="11.1" stroke-linecap="round"/><circle cx="389.7" cy="166.3" r="6.6" fill="#2B1C1E"/><rect x="381.5" y="153.1" width="16.2" height="11.1" rx="1.5" fill="#20242B"/><rect x="383.7" y="154.9" width="11.8" height="7.4" fill="#CFE7FA"/><use href="#p" transform="translate(315.2,198.1) scale(0.74)" fill="#2B1C1E"/><path d="M407.8 235.6L404 169.2" stroke="#34211F" stroke-width="9.4" stroke-linecap="round"/><circle cx="404" cy="165.4" r="5.7" fill="#34211F"/><rect x="397.1" y="154.1" width="13.8" height="9.4" rx="1.3" fill="#20242B"/><rect x="399" y="155.6" width="10.1" height="6.3" fill="#CFE7FA"/><use href="#p" transform="translate(400.2,194.1) scale(0.63)" fill="#34211F"/><path d="M435.2 241.9L430.3 177.4" stroke="#262232" stroke-width="10.1" stroke-linecap="round"/><circle cx="430.3" cy="173.4" r="6.1" fill="#262232"/><rect x="422.8" y="161.2" width="14.9" height="10.1" rx="1.4" fill="#20242B"/><rect x="424.8" y="162.9" width="10.8" height="6.8" fill="#CFE7FA"/><use href="#p" transform="translate(427.1,197.3) scale(0.68)" fill="#262232"/><use href="#p" transform="translate(515.2,195.8) scale(0.70)" fill="#262232"/><use href="#p" transform="translate(577.8,201.3) scale(0.63)" fill="#3A2622"/><use href="#p" transform="translate(600.9,187.9) scale(0.74)" fill="#3A2622"/><path transform="translate(600.9,187.9) scale(0.74)" d="M29 22c0-13 9-20 21-20s21 7 21 20c-8-3-34-3-42 0z" fill="#1D5FA8"/><path d="M744.4 234.5L747.8 168.7" stroke="#262232" stroke-width="9.7" stroke-linecap="round"/><circle cx="747.8" cy="164.8" r="5.8" fill="#262232"/><use href="#p" transform="translate(687.4,191.8) scale(0.65)" fill="#262232"/><use href="#p" transform="translate(761.8,194) scale(0.71)" fill="#3A2622"/><use href="#p" transform="translate(801.7,200.4) scale(0.73)" fill="#262232"/><use href="#p" transform="translate(872.3,194.1) scale(0.65)" fill="#262232"/><use href="#p" transform="translate(900.7,193.6) scale(0.70)" fill="#2B1C1E"/>
+<g filter="url(#b2)"><use href="#pn" transform="translate(-33.5,212.3) scale(1.73)" fill="#15101A"/><use href="#pn" transform="translate(23,211.1) scale(1.83)" fill="#190F12"/><use href="#pn" transform="translate(193.1,222.2) scale(1.55)" fill="#1E1315"/><use href="#pn" transform="translate(360,220.7) scale(1.56)" fill="#190F12"/><use href="#pn" transform="translate(460.3,208.6) scale(1.60)" fill="#190F12"/><use href="#pn" transform="translate(618.1,201.9) scale(1.52)" fill="#15101A"/><use href="#pn" transform="translate(772.8,218.6) scale(1.79)" fill="#1E1315"/><use href="#pn" transform="translate(905.3,203.7) scale(1.50)" fill="#1E1315"/></g>
+      <circle cx="610" cy="104" r="170" fill="url(#sun)" opacity=".55"/>
+      <rect width="958" height="306" fill="url(#vig)"/>
+      <rect width="958" height="306" filter="url(#gr)" opacity=".5" style="mix-blend-mode:overlay"/>
+    </svg>
+    <div class="tint"></div>
+    <div class="txt">
+      <h1>This is<br>our river.<small>Let's bring it back.</small></h1>
+      <p>For forty years the Alder has run brown through the middle of our city. We are the neighbors who will change that. Stand with us.</p>
+    </div>
+    <div class="cap">Harbor Bridge rally, October 4</div>
+  </div>
+
+  <div class="meter">
+    <div class="count"><b class="g">18,204</b><span><em>of us so far</em>Goal: 25,000<br>supporters</span></div>
+    <div class="bar" role="img" aria-label="18,204 of 25,000 supporters, 73 percent of our goal">
+      <div class="track"><div class="fill"></div><div class="flag">73% OF THE WAY</div></div>
+      <div class="ticks"><span>0</span><span>5,000</span><span>10,000</span><span>15,000</span><span>20,000</span><span>25,000</span></div>
+    </div>
+    <div class="togo"><small>6,796 to go</small><a class="btn light" href="#head">Add your name</a></div>
+  </div>
+
+  <div class="acts" id="acts">
+    <div class="act">
+      <h3>Volunteer</h3>
+      <p>Give one Saturday to the east bank. We bring the gloves, the boots and the coffee.</p>
+      <a class="btn light" href="#">Sign up &raquo;</a>
+      <svg class="wm" width="92" height="92" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M24 44V20"/><path d="M24 28c-9 1-14-4-14-12 9-1 14 4 14 12z" fill="#fff"/><path d="M24 20c8 1 13-3 13-11-8-1-13 3-13 11z" fill="#fff"/><path d="M8 44h32"/></svg>
+    </div>
+    <div class="act">
+      <h3>Make calls</h3>
+      <p>Call ten neighbors from your kitchen table. We give you the list and the words.</p>
+      <a class="btn light" href="#">Start calling &raquo;</a>
+      <svg class="wm" width="88" height="88" viewBox="0 0 34 34" aria-hidden="true"><path d="M7 3C4 4.500 3 7 4 10.500c3 10 10 17 20 20 3.500 1 6-.5 7-3l1-3.500-7-4.500-3.500 3.500c-4.500-2-8-5.500-10-10L15 9.500 10.500 2.500z" fill="#fff"/></svg>
+    </div>
+    <div class="act poster">
+      <h3>Organize</h3>
+      <p>Print the heron poster. Tape it in your window.</p>
+      <a class="btn light" href="#">Print it &raquo;</a>
+      <svg class="pst" viewBox="0 0 72 102" role="img" aria-label="Campaign poster in three flat colors: a heron standing in the river under the word Restore">
+        <rect width="72" height="102" fill="#C7E0F4"/>
+        <path d="M0 0h72v60H0z" fill="#1D5FA8"/>
+        <g fill="#C7E0F4" opacity=".5"><path d="M36 48L-10 0h14zM36 48L20 0h10zM36 48L44 0h10zM36 48L70 0h14zM36 48L-10 26v-12zM36 48L82 26V14z"/></g>
+        <path d="M0 60q9-5 18 0t18 0 18 0 18 0v10H0z" fill="#0B2A52"/>
+        <path d="M0 68q9-5 18 0t18 0 18 0 18 0v10H0z" fill="#1D5FA8"/>
+        <path d="M0 76q9-5 18 0t18 0 18 0 18 0v26H0z" fill="#0B2A52"/>
+        <g fill="#0B2A52"><path d="M22 50c2-7 9-11.500 18-10.500 5.500.6 9 3.500 9 7.500 0 5-5.500 8.500-13 8.500-6.500 0-11.500-1.500-14-5.500z"/><path d="M23 49l-9 6.500 10.500-1.500z"/><path d="M43.500 42.500c4.500-5 3.500-9.500.5-12.500-3.500-3.500-3.500-7.500-.5-10.500l3.500 1.500c-2 2.500-2 5 1 8 3.500 4 4.500 9.500.5 15z"/><ellipse cx="46.500" cy="18.500" rx="4.300" ry="3.400"/><path d="M49.500 16.600l13.500 2.600-13.500 1.900z"/><path d="M43.500 17l-9-3.500 8.500.8z"/><path d="M35 55h1.500v14H35zM40.500 55H42v14h-1.500z"/></g>
+        <path d="M27 49c3-4.500 8.500-6.500 14.500-5.500-1 5.500-6.500 8.500-14.500 5.500z" fill="#C7E0F4"/>
+        <text x="36" y="96" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#C7E0F4">RESTORE</text>
+      </svg>
+    </div>
+    <div class="act give" id="give">
+      <h3><svg width="15" height="15" fill="#1D5FA8" aria-hidden="true"><use href="#star" width="15" height="15"/></svg>Donate</h3>
+      <p>$25 plants two willows on the bank. 9,410 of us have given so far.</p>
+      <a class="btn red" href="#">Give $25</a>
+      <span class="amts">$10 &nbsp;$50 &nbsp;$100</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div id="news">
+      <h2 class="hd"><svg width="14" height="14" fill="#1D5FA8" aria-hidden="true"><use href="#star" width="14" height="14"/></svg>News from the river</h2>
+      <div class="item"><div class="date"><small>OCT</small><b>14</b></div><div><h4><a href="#">Council votes 7 to 2 to fund the first mile</a></h4><p>We filled the chamber and the hallway outside it. Work on the Mill Street outfall starts in spring.</p></div></div>
+      <div class="item"><div class="date"><small>OCT</small><b>4</b></div><div><h4><a href="#">1,200 of us walked Harbor Bridge together</a></h4><p>Grandparents, rowing clubs and three school bands. See the photos and add your own.</p></div></div>
+      <div class="item"><div class="date"><small>SEP</small><b>27</b></div><div><h4><a href="#">The herons are back at Tanner's Bend</a></h4><p>Our volunteers counted eleven this month. Two years ago we counted none.</p></div></div>
+    </div>
+    <div id="events">
+      <div class="events">
+        <h2 class="hd"><svg width="14" height="14" fill="#1D5FA8" aria-hidden="true"><use href="#star" width="14" height="14"/></svg>Find an event near you</h2>
+        <form class="row" action="#" onsubmit="return false"><input class="in" type="text" placeholder="Your ZIP code" aria-label="Your ZIP code"><button class="btn" type="submit">Search</button></form>
+        <ul>
+          <li><b>East Bank cleanup</b><span>Saturday, October 18, 9:00 am. Ferry Street landing.</span></li>
+          <li><b>Phone bank and potluck</b><span>Tuesday, October 21, 6:30 pm. Union Hall, Room 2.</span></li>
+          <li><b>Walk the river with us</b><span>Sunday, October 26, 2:00 pm. Harbor Bridge, north end.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="foot">
+  <div class="wrap">
+    <div><h5>The campaign</h5><a href="#">The ten-year plan</a><a href="#">Who we are</a><a href="#">Our partners</a></div>
+    <div><h5>Take action</h5><a href="#">Volunteer</a><a href="#">Make calls</a><a href="#">Host a cleanup</a></div>
+    <div><h5>Stay close</h5><a href="#">Join the mailing list</a><a href="#">News</a><a href="#">Contact us</a></div>
+    <div class="paid">Paid for by Clean Rivers Now, a citizens' campaign. We are funded by our neighbors.</div>
+  </div>
+</div>
+
+</body>
+</html>

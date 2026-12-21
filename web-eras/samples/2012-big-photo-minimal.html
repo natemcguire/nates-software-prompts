@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tillr: take card payments at your stall</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Mulish:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Mulish, "Proxima Nova", "Helvetica Neue", Arial, sans-serif; color: #222222; background: #FFFFFF; -webkit-font-smoothing: antialiased; }
+  a { color: #2B8ED6; text-decoration: none; }
+  a:focus, .btn:focus { outline: 2px solid #2B8ED6; outline-offset: 3px; }
+  .hero a:focus, header:not(.small) a:focus { outline-color: #FFFFFF; }
+  h1, h2, h3, p { margin: 0; font-weight: 300; }
+
+  /* header */
+  header { position: fixed; left: 0; right: 0; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 30px 56px; transition: padding .3s ease, background .3s ease, box-shadow .3s ease; }
+  header .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 27px; letter-spacing: -.5px; color: #FFFFFF; line-height: 1; }
+  header .logo svg { width: 26px; height: 26px; }
+  header nav a { margin-left: 38px; font-size: 15px; font-weight: 400; letter-spacing: .2px; color: #FFFFFF; }
+  header nav a:hover { opacity: .75; }
+  header.small { padding: 14px 56px; background: rgba(255,255,255,.97); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+  header.small .logo, header.small nav a { color: #222222; }
+  header.small .logo svg rect, header.small .logo svg path { stroke: #222222; }
+
+  /* hero */
+  .hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: #3b3a33; }
+  .hero svg.photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero .overlay { position: absolute; inset: 0; background: rgba(0,0,0,.36); }
+  .hero .copy { position: absolute; left: 0; right: 0; top: 47%; transform: translateY(-50%); text-align: center; color: #FFFFFF; padding: 0 24px; animation: fade 1.2s ease both; }
+  .hero h1 { font-size: 57px; line-height: 1.15; letter-spacing: -.8px; font-weight: 300; }
+  .hero p { margin-top: 16px; font-family: Lora, Georgia, serif; font-size: 22px; line-height: 1.5; color: #FFFFFF; }
+  .btn { display: inline-block; margin-top: 34px; padding: 17px 34px 18px; background: #2B8ED6; color: #FFFFFF; font-size: 19px; font-weight: 700; letter-spacing: .1px; border-radius: 3px; border: 1px solid #2B8ED6; transition: background .2s ease; }
+  .btn:hover { background: #2580c3; }
+  .btn.line { background: transparent; color: #2B8ED6; }
+  .btn.line:hover { background: #2B8ED6; color: #FFFFFF; }
+  .down { position: absolute; left: 50%; bottom: 26px; margin-left: -17px; width: 34px; height: 34px; opacity: .85; }
+  .down svg { display: block; width: 34px; height: 34px; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* sections */
+  section.band { padding: 120px 24px; text-align: center; }
+  section.band h2 { font-size: 48px; line-height: 1.2; letter-spacing: -.5px; }
+  section.band p.read { max-width: 640px; margin: 22px auto 0; font-family: Lora, Georgia, serif; font-size: 21px; line-height: 1.6; color: #444444; }
+  .shot { display: block; width: 520px; max-width: 100%; margin: 64px auto 0; }
+  .three { display: flex; justify-content: center; gap: 80px; max-width: 980px; margin: 70px auto 0; }
+  .three div { width: 260px; }
+  .three svg { width: 56px; height: 56px; }
+  .three h3 { margin-top: 18px; font-size: 22px; font-weight: 400; }
+  .three p { margin-top: 8px; font-family: Lora, Georgia, serif; font-size: 18px; line-height: 1.55; color: #555555; }
+  section.grey { background: #F6F6F4; }
+  .fee { font-size: 120px; font-weight: 300; letter-spacing: -4px; line-height: 1; color: #222222; }
+  footer { padding: 44px 24px 56px; text-align: center; font-size: 14px; color: #6B6B6B; border-top: 1px solid #EAEAEA; }
+  footer a { margin: 0 12px; }
+
+  @media (max-width: 760px) {
+    header { padding: 18px 20px; }
+    header.small { padding: 12px 20px; }
+    header nav a { margin-left: 18px; font-size: 14px; }
+    header nav a:nth-child(-n+2) { display: none; }
+    .hero h1 { font-size: 40px; }
+    .hero p { font-size: 19px; }
+    section.band { padding: 72px 20px; }
+    section.band h2 { font-size: 34px; }
+    .three { flex-direction: column; align-items: center; gap: 44px; }
+    .fee { font-size: 80px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero .copy { animation: none; }
+    header { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <a class="logo" href="#">
+    <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1.5" y="6.5" width="23" height="15" rx="3" stroke="#fff" stroke-width="1.6"/><path d="M1.5 12h23M13 2v4.5" stroke="#fff" stroke-width="1.6"/></svg>
+    tillr
+  </a>
+  <nav>
+    <a href="#how">How it works</a><a href="#fees">Fees</a><a href="#">Help</a><a href="#">Sign in</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <svg class="photo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo to shoot: a wooden market stall counter in late morning sun. A phone stands in a wooden block with the small white Tillr reader plugged into the top, and a customer's hand swipes a card through it. The stall holder in an apron, crates of apples and jars of honey are out of focus behind.">
+    <defs>
+      <filter id="b40" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="b22" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300"><feGaussianBlur stdDeviation="22"/></filter>
+      <filter id="b12" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300"><feGaussianBlur stdDeviation="12"/></filter>
+      <filter id="b7" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="b3" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300"><feGaussianBlur stdDeviation="3"/></filter>
+      <filter id="b1" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300"><feGaussianBlur stdDeviation=".7"/></filter>
+      <filter id="b1b" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300"><feGaussianBlur stdDeviation="1.6"/></filter>
+      <filter id="mb" filterUnits="userSpaceOnUse" x="900" y="100" width="700" height="500"><feGaussianBlur stdDeviation="5 1"/></filter>
+      <filter id="grainF" filterUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9"/>
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+      </filter>
+      <filter id="woodF" filterUnits="userSpaceOnUse" x="0" y="600" width="1440" height="300">
+        <feTurbulence type="fractalNoise" baseFrequency=".004 .22" numOctaves="4" seed="14"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .22  0 0 0 0 .13  0 0 0 0 .06  0 0 0 1.5 -.5"/>
+      </filter>
+
+      <linearGradient id="air" x1="0" y1="0" x2="1" y2=".9"><stop offset="0" stop-color="#F7E6BE"/><stop offset=".35" stop-color="#C9C08F"/><stop offset=".7" stop-color="#7E8C62"/><stop offset="1" stop-color="#46553A"/></linearGradient>
+      <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9C9D6"/><stop offset=".45" stop-color="#8298AD"/><stop offset="1" stop-color="#4F6479"/></linearGradient>
+      <linearGradient id="apron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A5C74"/><stop offset=".5" stop-color="#2D3B50"/><stop offset="1" stop-color="#1D2836"/></linearGradient>
+      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4B592"/><stop offset="1" stop-color="#A66F4E"/></linearGradient>
+      <linearGradient id="skin2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDC2A2"/><stop offset=".6" stop-color="#D19C79"/><stop offset="1" stop-color="#9C6646"/></linearGradient>
+      <radialGradient id="apple" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#F0795A"/><stop offset=".45" stop-color="#C23A28"/><stop offset="1" stop-color="#6E1C15"/></radialGradient>
+      <radialGradient id="apple2" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#E6E08A"/><stop offset=".5" stop-color="#A9B44A"/><stop offset="1" stop-color="#5E6B22"/></radialGradient>
+      <linearGradient id="crate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9B078"/><stop offset="1" stop-color="#9B6F42"/></linearGradient>
+      <linearGradient id="honey" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6C861"/><stop offset=".25" stop-color="#E9A22B"/><stop offset=".7" stop-color="#B96A16"/><stop offset="1" stop-color="#7C420C"/></linearGradient>
+      <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C39764"/><stop offset=".3" stop-color="#A97C4F"/><stop offset="1" stop-color="#6F4A2C"/></linearGradient>
+      <linearGradient id="counterL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE6B0" stop-opacity=".5"/><stop offset=".5" stop-color="#FFE6B0" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="block" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8B080"/><stop offset="1" stop-color="#9C7044"/></linearGradient>
+      <linearGradient id="phone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A3A3A"/><stop offset=".08" stop-color="#161616"/><stop offset=".92" stop-color="#0C0C0C"/><stop offset="1" stop-color="#262626"/></linearGradient>
+      <linearGradient id="reader" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#ECE9E2"/><stop offset="1" stop-color="#BDB8AC"/></linearGradient>
+      <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E6A8C"/><stop offset=".5" stop-color="#22425F"/><stop offset="1" stop-color="#132638"/></linearGradient>
+      <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DB95"/><stop offset="1" stop-color="#B38E3A"/></linearGradient>
+      <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="flare" cx=".1" cy=".06" r=".75"><stop offset="0" stop-color="#FFF3D2" stop-opacity=".85"/><stop offset=".35" stop-color="#FFD99A" stop-opacity=".3"/><stop offset="1" stop-color="#FFD99A" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vig" cx=".5" cy=".48" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      <linearGradient id="sign" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F1E3"/><stop offset="1" stop-color="#D8CDB6"/></linearGradient>
+      <clipPath id="scr"><rect x="1104" y="486" width="140" height="232"/></clipPath>
+    </defs>
+
+    <!-- far background: street, trees, other stalls -->
+    <rect width="1440" height="900" fill="url(#air)"/>
+    <g filter="url(#b40)">
+      <ellipse cx="230" cy="150" rx="430" ry="290" fill="#FFF2CF"/>
+      <ellipse cx="1140" cy="150" rx="400" ry="230" fill="#4C6842"/>
+      <ellipse cx="820" cy="40" rx="260" ry="150" fill="#6E8B52"/>
+      <ellipse cx="1400" cy="360" rx="230" ry="230" fill="#33482F"/>
+      <path d="M600 330L780 250L980 330V600H600Z" fill="#EFE8D8"/>
+      <rect x="960" y="372" width="330" height="240" fill="#B4503A"/>
+      <rect x="0" y="380" width="240" height="250" fill="#D8C49A"/>
+      <ellipse cx="800" cy="575" rx="150" ry="46" fill="#E38B2A"/>
+      <ellipse cx="1060" cy="580" rx="150" ry="44" fill="#7C9F45"/>
+      <ellipse cx="1300" cy="590" rx="120" ry="40" fill="#C9483A"/>
+    </g>
+    <g filter="url(#b22)">
+      <rect x="742" y="318" width="74" height="300" rx="34" fill="#39424E"/><circle cx="779" cy="292" r="32" fill="#B88868"/>
+      <rect x="850" y="350" width="62" height="270" rx="28" fill="#8A4A3E"/><circle cx="881" cy="326" r="27" fill="#D2A584"/>
+      <rect x="1296" y="300" width="84" height="320" rx="38" fill="#E7DFCD"/><circle cx="1338" cy="270" r="34" fill="#6B4A36"/>
+    </g>
+
+    <!-- bokeh from sun through the trees -->
+    <g style="mix-blend-mode:screen" filter="url(#b1b)">
+      <circle cx="930" cy="110" r="46" fill="#F9F0C4" opacity=".28"/><circle cx="1010" cy="196" r="30" fill="#E9F0B0" opacity=".26"/><circle cx="1096" cy="96" r="38" fill="#FFF6D8" opacity=".3"/>
+      <circle cx="1190" cy="190" r="52" fill="#D9E8A4" opacity=".2"/><circle cx="1284" cy="100" r="34" fill="#FFF3C8" opacity=".3"/><circle cx="1372" cy="210" r="44" fill="#E6EDB4" opacity=".2"/>
+      <circle cx="846" cy="214" r="24" fill="#FFF6D8" opacity=".3"/><circle cx="1130" cy="270" r="26" fill="#FFF6D8" opacity=".22"/><circle cx="1250" cy="282" r="20" fill="#F3F0B8" opacity=".3"/>
+      <circle cx="700" cy="120" r="36" fill="#FFF6D8" opacity=".22"/><circle cx="620" cy="210" r="22" fill="#FFF6D8" opacity=".25"/><circle cx="1040" cy="330" r="18" fill="#FFF0C0" opacity=".25"/>
+      <circle cx="1400" cy="76" r="28" fill="#FFF6D8" opacity=".25"/><circle cx="980" cy="40" r="22" fill="#E9F0B0" opacity=".3"/><circle cx="1180" cy="30" r="30" fill="#FFF6D8" opacity=".18"/>
+      <g fill="none" stroke="#FFF8DC" stroke-width="2" opacity=".12"><circle cx="930" cy="110" r="45"/><circle cx="1096" cy="96" r="37"/><circle cx="1190" cy="190" r="51"/><circle cx="1284" cy="100" r="33"/><circle cx="1372" cy="210" r="43"/><circle cx="1010" cy="196" r="29"/></g>
+    </g>
+
+    <!-- bunting between the stalls -->
+    <g filter="url(#b7)">
+      <path d="M560 250C800 330 1150 330 1440 236" fill="none" stroke="#F3EBD8" stroke-width="3"/>
+      <path d="M610 268l44 10-30 50z" fill="#D9573F"/><path d="M700 292l44 8-28 52z" fill="#F3EBD8"/><path d="M792 308l44 5-26 54z" fill="#3F7C86"/><path d="M886 318l44 2-24 55z" fill="#E7B544"/><path d="M982 320l44-2-20 56z" fill="#D9573F"/><path d="M1078 316l44-6-18 56z" fill="#F3EBD8"/><path d="M1172 304l44-9-14 56z" fill="#3F7C86"/><path d="M1264 288l44-12-10 54z" fill="#E7B544"/><path d="M1352 266l44-13-6 52z" fill="#D9573F"/>
+    </g>
+
+    <!-- the stall's own awning, in shade at the top of the frame -->
+    <g filter="url(#b12)">
+      <rect x="-40" y="-60" width="1520" height="170" fill="#2C4636"/>
+      <g fill="#3A5A47"><rect x="60" y="-60" width="110" height="170"/><rect x="280" y="-60" width="110" height="170"/><rect x="500" y="-60" width="110" height="170"/><rect x="720" y="-60" width="110" height="170"/><rect x="940" y="-60" width="110" height="170"/><rect x="1160" y="-60" width="110" height="170"/><rect x="1380" y="-60" width="110" height="170"/></g>
+      <path d="M-40 108h1520v14c-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0-18 30-92 30-110 0z" fill="#25392C"/>
+      <path d="M-40 110h1520" stroke="#E9DFC6" stroke-width="5" opacity=".7"/>
+    </g>
+
+    <!-- stall holder, cropped at the shoulders -->
+    <g filter="url(#b12)">
+      <ellipse cx="392" cy="-6" rx="62" ry="70" fill="url(#skin)"/>
+      <path d="M150 620C150 470 140 300 140 190C140 90 220 40 320 30L392 70L464 30C560 40 640 90 644 190C648 300 640 470 636 620Z" fill="url(#shirt)"/>
+      <path d="M330 26L392 96L454 26" fill="none" stroke="#6E8499" stroke-width="16"/>
+      <path d="M164 150C120 240 110 330 132 400L300 596" fill="none" stroke="url(#shirt)" stroke-width="112" stroke-linecap="round"/>
+      <path d="M196 470L310 590" fill="none" stroke="url(#skin)" stroke-width="72" stroke-linecap="round"/>
+      <path d="M622 150C680 240 700 330 684 420L640 590" fill="none" stroke="#566B80" stroke-width="108" stroke-linecap="round"/>
+      <path d="M672 480L640 596" fill="none" stroke="#B37C5A" stroke-width="70" stroke-linecap="round"/>
+      <path d="M306 20L300 170M478 20L486 170" stroke="#2D3B50" stroke-width="26"/>
+      <path d="M292 160H494L524 340L566 640H214L258 340Z" fill="url(#apron)"/>
+      <rect x="330" y="420" width="130" height="96" fill="none" stroke="#18212D" stroke-width="5"/>
+      <path d="M258 340H524" stroke="#18212D" stroke-width="4" opacity=".6"/>
+    </g>
+
+    <!-- crate of apples and a chalk price board, left -->
+    <g filter="url(#b7)">
+      <g>
+        <circle cx="70" cy="452" r="48" fill="url(#apple)"/><circle cx="166" cy="444" r="50" fill="url(#apple2)"/><circle cx="262" cy="452" r="48" fill="url(#apple)"/>
+        <circle cx="20" cy="506" r="50" fill="url(#apple2)"/><circle cx="118" cy="500" r="50" fill="url(#apple)"/><circle cx="216" cy="504" r="50" fill="url(#apple)"/><circle cx="312" cy="508" r="48" fill="url(#apple2)"/>
+        <ellipse cx="100" cy="476" rx="12" ry="8" fill="#fff" opacity=".6"/><ellipse cx="198" cy="480" rx="12" ry="8" fill="#fff" opacity=".6"/><ellipse cx="148" cy="418" rx="12" ry="8" fill="#fff" opacity=".6"/>
+      </g>
+      <rect x="-20" y="528" width="380" height="118" fill="url(#crate)"/>
+      <rect x="-20" y="562" width="380" height="8" fill="#5C3D22"/><rect x="-20" y="604" width="380" height="8" fill="#5C3D22"/>
+      <rect x="340" y="520" width="22" height="126" fill="#8A6038"/>
+      <g transform="rotate(-7 300 390)"><rect x="296" y="420" width="8" height="110" fill="#8A6038"/><rect x="232" y="338" width="136" height="92" rx="4" fill="#262A2E"/><path d="M252 372c10-14 22 12 34-2s20 10 30 0M258 402h60M330 366l18 30M348 366l-18 30" stroke="#F1EEE6" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    </g>
+
+    <!-- counter -->
+    <g>
+      <rect x="-20" y="622" width="1480" height="300" fill="url(#counter)"/>
+      <rect x="-20" y="622" width="1480" height="300" fill="url(#counterL)"/>
+      <rect x="0" y="622" width="1440" height="278" filter="url(#woodF)" opacity=".75"/>
+      <g stroke="#4B301A" stroke-opacity=".55"><path d="M0 662H1440" stroke-width="1.5"/><path d="M0 716H1440" stroke-width="2"/><path d="M0 792H1440" stroke-width="2.5"/><path d="M0 890H1440" stroke-width="3"/></g>
+      <g stroke="#F3D7A6" stroke-opacity=".35"><path d="M0 664H1440" stroke-width="1"/><path d="M0 718.5H1440" stroke-width="1"/><path d="M0 794.500H1440" stroke-width="1.2"/></g>
+      <g filter="url(#b22)" fill="#FFE9B5"><ellipse cx="250" cy="700" rx="280" ry="34" opacity=".5"/><ellipse cx="720" cy="770" rx="210" ry="26" opacity=".35"/><ellipse cx="520" cy="850" rx="260" ry="30" opacity=".3"/><ellipse cx="1010" cy="690" rx="120" ry="16" opacity=".3"/></g>
+      <rect x="-20" y="606" width="1480" height="34" fill="#C39764" filter="url(#b7)" opacity=".9"/>
+      <rect x="-20" y="610" width="1480" height="10" fill="#3C2A19" filter="url(#b7)" opacity=".55"/>
+    </g>
+
+    <!-- honey jars, just behind the focal plane -->
+    <g filter="url(#b3)">
+      <ellipse cx="900" cy="668" rx="150" ry="12" fill="#2A1A0C" opacity=".5"/>
+      <g><rect x="772" y="566" width="76" height="98" rx="12" fill="url(#honey)"/><rect x="768" y="548" width="84" height="24" rx="5" fill="#9A7A3A"/><rect x="784" y="600" width="52" height="40" fill="#F4EEDD"/><rect x="779" y="574" width="7" height="82" rx="3" fill="#fff" opacity=".65"/></g>
+      <g><rect x="864" y="556" width="82" height="108" rx="12" fill="url(#honey)"/><rect x="860" y="536" width="90" height="26" rx="5" fill="#9A7A3A"/><rect x="878" y="594" width="54" height="44" fill="#F4EEDD"/><rect x="871" y="564" width="7" height="92" rx="3" fill="#fff" opacity=".65"/></g>
+      <g><rect x="960" y="570" width="72" height="94" rx="12" fill="url(#honey)"/><rect x="956" y="552" width="80" height="24" rx="5" fill="#9A7A3A"/><rect x="972" y="602" width="48" height="38" fill="#F4EEDD"/><rect x="967" y="578" width="6" height="78" rx="3" fill="#fff" opacity=".65"/></g>
+    </g>
+
+    <!-- shadows on the counter -->
+    <ellipse cx="1250" cy="832" rx="190" ry="15" fill="#1E1209" opacity=".55" filter="url(#b7)"/>
+    <ellipse cx="1010" cy="806" rx="96" ry="9" fill="#1E1209" opacity=".5" filter="url(#b7)"/>
+
+    <!-- in focus: folded sign, phone in a wooden block, reader -->
+    <g filter="url(#b1)">
+      <g transform="rotate(3 970 760)">
+        <path d="M900 800L916 690H1028L1046 800Z" fill="url(#sign)"/>
+        <path d="M1028 690L1046 800L1060 792L1040 690Z" fill="#B7AC94"/>
+        <text x="972" y="738" text-anchor="middle" font-family="Lora, Georgia, serif" font-style="italic" font-size="25" fill="#2A2A2A">Cards</text>
+        <text x="972" y="768" text-anchor="middle" font-family="Lora, Georgia, serif" font-style="italic" font-size="25" fill="#2A2A2A">welcome</text>
+        <path d="M934 780h78" stroke="#2A2A2A" stroke-width="1.2"/>
+      </g>
+
+      <!-- hand behind the card -->
+      <path d="M1396 208C1420 190 1450 184 1480 184V470C1444 462 1414 436 1402 404Z" fill="url(#skin2)" filter="url(#mb)"/>
+
+      <!-- reader back lip -->
+      <rect x="1164" y="354" width="116" height="76" rx="16" fill="url(#reader)" stroke="#A9A498" stroke-width="1"/>
+
+      <!-- card and thumb, moving -->
+      <g filter="url(#mb)">
+        <g transform="rotate(-2 1220 400)">
+          <rect x="1146" y="238" width="262" height="166" rx="13" fill="url(#card)"/>
+          <rect x="1146" y="238" width="262" height="166" rx="13" fill="url(#glare)" opacity=".5"/>
+          <rect x="1176" y="292" width="42" height="32" rx="6" fill="url(#chip)"/>
+          <path d="M1176 308h42M1190 292v32M1204 292v32" stroke="#8C6B22" stroke-width="1.2"/>
+          <g fill="#E9EEF2" opacity=".85"><rect x="1176" y="344" width="44" height="9" rx="2"/><rect x="1230" y="344" width="44" height="9" rx="2"/><rect x="1284" y="344" width="44" height="9" rx="2"/><rect x="1338" y="344" width="44" height="9" rx="2"/><rect x="1176" y="370" width="92" height="6" rx="2" opacity=".7"/></g>
+          <path d="M1360 262l22 0-11 18z" fill="#E9EEF2" opacity=".9"/>
+        </g>
+        <path d="M1480 262C1420 258 1362 282 1338 314C1330 334 1344 350 1368 346C1408 338 1450 334 1480 334Z" fill="url(#skin2)"/>
+        <ellipse cx="1356" cy="322" rx="15" ry="11" fill="#F3D9C6" opacity=".85" transform="rotate(-24 1356 322)"/>
+        <path d="M1480 334C1450 334 1408 338 1368 346" stroke="#7E5038" stroke-width="3" opacity=".5" fill="none"/>
+      </g>
+
+      <!-- reader front lip -->
+      <path d="M1164 392H1280V414C1280 423 1273 430 1264 430H1180C1171 430 1164 423 1164 414Z" fill="url(#reader)" stroke="#A9A498" stroke-width="1"/>
+      <path d="M1164 392H1280" stroke="#77736A" stroke-width="2.2"/>
+      <rect x="1166" y="416" width="112" height="6" fill="#2B8ED6"/>
+      <text x="1182" y="410" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="13" fill="#444">tillr</text>
+      <circle cx="1265" cy="404" r="3.4" fill="#5FD068"/>
+      <rect x="1216" y="430" width="12" height="12" fill="#C9C9C9" stroke="#8A8A8A" stroke-width=".8"/>
+
+      <!-- wooden block -->
+      <path d="M1056 770L1072 746H1282L1298 770Z" fill="#E6C293"/>
+      <rect x="1056" y="770" width="242" height="54" fill="url(#block)"/>
+      <path d="M1056 770H1298" stroke="#F6DDB5" stroke-width="1.5"/>
+      <path d="M1056 790c60-4 120 5 242-2M1056 808c80 4 160-6 242 0" stroke="#7E5631" stroke-width="1" opacity=".5" fill="none"/>
+      <rect x="1086" y="752" width="178" height="10" rx="3" fill="#3A2715"/>
+
+      <!-- phone -->
+      <rect x="1092" y="438" width="166" height="322" rx="25" fill="url(#phone)"/>
+      <rect x="1092.500" y="438.500" width="165" height="321" rx="24.500" fill="none" stroke="#6E6E6E" stroke-width="1.2"/>
+      <path d="M1094 466V734" stroke="#F3E6CB" stroke-width="2.2" opacity=".75"/>
+      <rect x="1159" y="458" width="32" height="5" rx="2.500" fill="#2E2E2E"/><circle cx="1140" cy="460.500" r="3" fill="#1F2733"/>
+      <rect x="1104" y="486" width="142" height="232" fill="#F8F8F6"/>
+      <g clip-path="url(#scr)">
+        <rect x="1104" y="486" width="142" height="13" fill="#2A2A2A"/>
+        <rect x="1104" y="499" width="142" height="30" fill="#2B8ED6"/>
+        <text x="1175" y="519" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="13" fill="#fff">tillr</text>
+        <text x="1175" y="556" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="700" font-size="8" letter-spacing="1.5" fill="#8A8A8A">TOTAL</text>
+        <text x="1175" y="596" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="300" font-size="38" fill="#222">£6.50</text>
+        <path d="M1118 616H1232" stroke="#DCDCDC" stroke-width="1"/>
+        <text x="1118" y="634" font-family="Mulish, Arial, sans-serif" font-size="9" fill="#555">2 jars heather honey</text>
+        <text x="1232" y="634" text-anchor="end" font-family="Mulish, Arial, sans-serif" font-size="9" fill="#555">5.00</text>
+        <text x="1118" y="650" font-family="Mulish, Arial, sans-serif" font-size="9" fill="#555">1 lb apples</text>
+        <text x="1232" y="650" text-anchor="end" font-family="Mulish, Arial, sans-serif" font-size="9" fill="#555">1.50</text>
+        <rect x="1116" y="670" width="118" height="34" rx="3" fill="#3FA651"/>
+        <text x="1175" y="691" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="700" font-size="11" fill="#fff">Swipe card now</text>
+        <path d="M1104 486H1246V560L1104 700Z" fill="url(#glare)" opacity=".55"/>
+      </g>
+      <circle cx="1175" cy="738" r="11" fill="none" stroke="#3C3C3C" stroke-width="1.6"/>
+    </g>
+
+    <!-- light, vignette, grain -->
+    <rect width="1440" height="900" fill="url(#flare)" style="mix-blend-mode:screen"/>
+    <rect width="1440" height="900" fill="#FFB35C" opacity=".07"/>
+    <rect width="1440" height="900" fill="url(#vig)"/>
+    <rect width="1440" height="900" filter="url(#grainF)" opacity=".22" style="mix-blend-mode:overlay"/>
+  </svg>
+  <div class="overlay"></div>
+
+  <div class="copy">
+    <h1>Take card payments at your stall.</h1>
+    <p>Plug the Tillr reader into your phone and take your first card today.</p>
+    <a class="btn" href="#get">Get your free reader</a>
+  </div>
+
+  <a class="down" href="#how" aria-label="Scroll to how it works">
+    <svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="1"><path d="M6 11l9 9 9-9"/></svg>
+  </a>
+</div>
+
+<section class="band" id="how">
+  <h2>It works with the phone in your pocket.</h2>
+  <p class="read">The reader plugs into the headphone socket. Open the Tillr app, type the amount and swipe the card.</p>
+  <svg class="shot" viewBox="0 0 520 300" role="img" aria-label="Product photo to shoot: the white Tillr card reader on a white surface, seen from the front with its headphone plug pointing down.">
+    <defs>
+      <linearGradient id="r2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EFEDE8"/><stop offset="1" stop-color="#C9C5BB"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A9A9A"/><stop offset=".4" stop-color="#F4F4F4"/><stop offset="1" stop-color="#8A8A8A"/></linearGradient>
+      <filter id="sh2"><feGaussianBlur stdDeviation="12"/></filter>
+    </defs>
+    <ellipse cx="260" cy="268" rx="170" ry="12" fill="#000" opacity=".22" filter="url(#sh2)"/>
+    <rect x="244" y="196" width="32" height="70" rx="5" fill="url(#m2)"/>
+    <path d="M244 222h32M244 240h32" stroke="#555" stroke-width="2"/>
+    <rect x="120" y="30" width="280" height="176" rx="34" fill="url(#r2)" stroke="#BEB9AD" stroke-width="1.5"/>
+    <path d="M120 112H400" stroke="#77736A" stroke-width="4"/>
+    <rect x="120" y="176" width="280" height="12" fill="#2B8ED6"/>
+    <text x="164" y="156" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="30" fill="#444">tillr</text>
+    <circle cx="362" cy="146" r="7" fill="#5FD068"/>
+  </svg>
+</section>
+
+<section class="band grey">
+  <h2>Three steps, then you are open.</h2>
+  <div class="three">
+    <div>
+      <svg viewBox="0 0 56 56" fill="none" stroke="#222" stroke-width="1"><rect x="18" y="6" width="20" height="16" rx="3"/><path d="M28 22v10M22 32h12v8a6 6 0 0 1-12 0zM28 46v6"/></svg>
+      <h3>Plug in</h3>
+      <p>The reader arrives by post in three days.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 56 56" fill="none" stroke="#222" stroke-width="1"><rect x="6" y="14" width="44" height="28" rx="3"/><path d="M6 23h44M12 34h12"/></svg>
+      <h3>Swipe</h3>
+      <p>Take any credit or debit card at the stall.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 56 56" fill="none" stroke="#222" stroke-width="1"><path d="M6 22L28 8l22 14zM10 22v20M22 22v20M34 22v20M46 22v20M6 46h44"/></svg>
+      <h3>Get paid</h3>
+      <p>The money reaches your bank the next working day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fees">
+  <p class="fee">2.75%</p>
+  <p class="read">That is the whole price list. One fee per swipe, no monthly charge and no contract.</p>
+</section>
+
+<section class="band grey" id="get">
+  <h2>The reader is free.</h2>
+  <p class="read">Tell us where to send it and you can take cards at next week's market.</p>
+  <a class="btn" href="#">Get your free reader</a>
+  &nbsp;&nbsp;
+  <a class="btn line" href="#how">See how it works</a>
+</section>
+
+<footer>
+  <a href="#">Help</a><a href="#">Fees</a><a href="#">Privacy</a><a href="#">Terms</a>
+  <p style="margin-top:14px;font-weight:400">&copy; 2012 Tillr</p>
+</footer>
+
+<script>
+  var hd = document.getElementById('hd');
+  window.addEventListener('scroll', function () { hd.className = window.pageYOffset > 60 ? 'small' : ''; }, { passive: true });
+</script>
+</body>
+</html>

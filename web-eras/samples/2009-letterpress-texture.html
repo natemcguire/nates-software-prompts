@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly by Fig &amp; Anvil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=League+Gothic&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .06 0 0 0 1 -.36'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='1' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .95 0 0 0 .9 -.34'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23a)'/%3E%3Crect width='220' height='220' filter='url(%23b)'/%3E%3C/svg%3E");
+  --fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .35' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#2B2B2B;color:#2B2B2B;font:15px/1.6 Georgia,"Times New Roman",serif}
+a{color:#3A5A78}
+a:focus-visible,button:focus-visible{outline:2px solid #B5442E;outline-offset:3px}
+.wrap{width:960px;margin:0 auto;position:relative}
+.lg{font-family:"League Gothic","Arial Narrow",Impact,sans-serif;text-transform:uppercase;font-weight:400}
+.slab{font-family:Arvo,"Museo Slab","Rockwell",Georgia,serif}
+.lp{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+/* ---------- header: charcoal linen ---------- */
+#head{height:64px;position:relative;z-index:3;background-color:#2B2B2B;background-image:linear-gradient(rgba(20,20,20,.3),rgba(20,20,20,.5)),var(--noise),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(#3A3A3A,#262626);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px rgba(0,0,0,.5);border-bottom:1px solid #111}
+#head::after{content:"";position:absolute;left:0;right:0;bottom:5px;border-top:1px dashed rgba(244,239,228,.32)}
+#head .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.studio{display:flex;align-items:center;gap:10px;text-decoration:none;color:#F4EFE4;font:400 25px/1 "League Gothic","Arial Narrow",sans-serif;letter-spacing:2.5px;text-transform:uppercase;text-shadow:0 -1px 0 #000}
+.studio small{font:italic 12.5px Georgia,serif;letter-spacing:0;text-transform:none;color:#A9A294;margin-left:4px}
+#head ul{display:flex;gap:4px;margin:0;padding:0;list-style:none;align-items:center}
+#head li a{display:block;padding:5px 13px 4px;font:400 18px/1 "League Gothic","Arial Narrow",sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#D8D1C2;text-decoration:none;text-shadow:0 -1px 0 #000;border-radius:4px}
+#head li.on a{color:#F4EFE4;background:rgba(0,0,0,.35);box-shadow:inset 0 1px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.1)}
+#head li.cta a{margin-left:10px;color:#F4EFE4;background:linear-gradient(#C65A42,#A33A26);border:1px solid #6E2416;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(0,0,0,.5);text-shadow:0 -1px 0 rgba(0,0,0,.45)}
+
+/* ---------- hero: cream paper ---------- */
+#hero{position:relative;background-color:#F4EFE4;background-image:var(--noise),var(--fiber),radial-gradient(ellipse 900px 520px at 42% 34%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),linear-gradient(rgba(140,115,65,.16),rgba(140,115,65,.26));box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+#hero .wrap{height:614px}
+.title{position:absolute;left:0;top:46px;display:flex;gap:26px;align-items:center}
+.icon{width:156px;height:156px;flex:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35)) drop-shadow(0 12px 14px rgba(60,45,20,.38))}
+.title h1{margin:0;font:700 76px/1 Arvo,Rockwell,Georgia,serif;letter-spacing:-2px;color:#2B2B2B;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.title .sub{margin:8px 0 0;font-size:25px;line-height:1;letter-spacing:2.6px;color:#3A5A78;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.title .ver{display:inline-block;margin-top:11px;padding:3px 9px 2px;font-size:14px;letter-spacing:1.6px;color:#6B6455;border:1px dashed #A99F88;border-radius:3px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.pitch{position:absolute;left:0;top:240px;width:540px}
+.pitch h2{margin:0 0 14px;font:400 29px/1.27 Arvo,Rockwell,Georgia,serif;letter-spacing:-.4px;color:#2B2B2B;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.pitch h2 em{font-style:normal;color:#B5442E}
+.pitch p{margin:0;width:510px;font-size:15px;line-height:1.62;color:#3E3A33;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.buyrow{position:absolute;left:0;top:428px;width:560px;height:120px}
+.buy{position:absolute;left:0;top:14px;width:262px;height:68px;border-radius:9px;border:1px solid #1F3346;background-color:#3A5A78;background-image:var(--noise),repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(#56809F,#33526E);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 rgba(255,255,255,.7),0 4px 8px rgba(40,30,10,.35);text-decoration:none;text-align:center;color:#F4EFE4;display:block}
+.buy::before{content:"";position:absolute;inset:4px;border:1px dashed rgba(244,239,228,.55);border-radius:6px}
+.buy b{display:block;margin-top:11px;font:700 23px/1.1 Arvo,Rockwell,Georgia,serif;text-shadow:0 -1px 0 rgba(0,0,0,.55)}
+.buy span{display:block;margin-top:3px;font:400 14.5px/1 "League Gothic","Arial Narrow",sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#D5E0EA;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+.badge{position:absolute;left:402px;top:-12px;width:112px;height:112px;transform:rotate(-11deg);filter:drop-shadow(0 1px 0 rgba(255,255,255,.6)) drop-shadow(0 4px 5px rgba(60,40,10,.35))}
+.arrow{position:absolute;left:272px;top:22px;width:128px;height:60px}
+.note{position:absolute;left:292px;top:82px;font:italic 13px/1.2 Georgia,serif;color:#5A5346;transform:rotate(-3deg);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.facts{position:absolute;left:0;top:552px;margin:0;padding:0;list-style:none;display:flex;gap:22px;font-size:16px;letter-spacing:1.6px;color:#5A5346;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.facts li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;background:#B5442E;transform:rotate(45deg) translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* phone */
+.phone{position:absolute;right:26px;top:36px;width:300px;height:556px;border-radius:50px;padding:5px;background:linear-gradient(135deg,#FAFAFA 0%,#9A9A9A 16%,#EDEDED 34%,#7C7C7C 55%,#E2E2E2 76%,#6E6E6E 100%);box-shadow:0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(0,0,0,.5),0 26px 30px -8px rgba(60,45,20,.55),0 50px 60px -20px rgba(60,45,20,.35)}
+.face{position:relative;width:290px;height:546px;border-radius:45px;background:linear-gradient(#232323,#0A0A0A 30%,#050505);box-shadow:inset 0 0 0 1px #000,inset 0 2px 2px rgba(255,255,255,.12);overflow:hidden}
+.face::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(118deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 36%,rgba(255,255,255,0) 36.3%);pointer-events:none}
+.ear{position:absolute;left:115px;top:36px;width:60px;height:7px;border-radius:4px;background:linear-gradient(#000,#2C2C2C);box-shadow:0 1px 0 rgba(255,255,255,.18),inset 0 1px 2px #000}
+.cam{position:absolute;left:92px;top:35px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3D4F6B,#0A0D14 70%);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.key{position:absolute;left:109px;bottom:24px;width:72px;height:38px;border-radius:19px;background:linear-gradient(#050505,#262626);box-shadow:0 1px 0 rgba(255,255,255,.2),inset 0 2px 4px #000}
+.key::after{content:"";position:absolute;left:27px;top:14px;width:18px;height:10px;border:1.5px solid #6E6E6E;border-radius:3px}
+.screen{position:absolute;left:20px;top:76px;width:250px;height:376px;background:#F4EFE4;overflow:hidden;box-shadow:0 0 0 1px #1D1D1D;font-family:Helvetica,Arial,sans-serif}
+.sb{height:18px;background:linear-gradient(#4A4A4A,#1C1C1C);color:#EDEDED;font:bold 10.5px/18px Helvetica,Arial,sans-serif;display:flex;justify-content:space-between;padding:0 6px;text-shadow:0 -1px 0 #000}
+.sb i{display:inline-block;width:3px;background:#EDEDED;margin-right:1px;vertical-align:-1px}
+.sb .bat{display:inline-block;width:19px;height:9px;border:1px solid #EDEDED;border-radius:2px;vertical-align:-1px;position:relative;margin-left:3px}
+.sb .bat::before{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:12px;background:#EDEDED}
+.nb{height:44px;position:relative;background-color:#3A5A78;background-image:var(--noise),repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(#5E88A8,#34536F);border-top:1px solid #7FA3BF;border-bottom:1px solid #1B2D3E;text-align:center}
+.nb::after{content:"";position:absolute;left:0;right:0;bottom:3px;border-top:1px dashed rgba(244,239,228,.5)}
+.nb b{font:700 16.5px/40px Arvo,Georgia,serif;color:#F4EFE4;text-shadow:0 -1px 0 rgba(0,0,0,.6)}
+.nb .k{position:absolute;top:7px;width:32px;height:27px;border-radius:5px;border:1px solid #1B2D3E;background:linear-gradient(#56809F,#2E4A63);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 rgba(255,255,255,.25);color:#F4EFE4;font:bold 17px/24px Helvetica,Arial,sans-serif;text-shadow:0 -1px 0 rgba(0,0,0,.6)}
+.nb .k.l{left:7px}.nb .k.r{right:7px;background:linear-gradient(#D46A50,#A33A26);border-color:#6E2416;font-size:20px;line-height:23px}
+.tot{height:70px;position:relative;padding:9px 12px 0;background-color:#FBF8F0;background-image:linear-gradient(rgba(251,248,240,.6),rgba(251,248,240,.6)),var(--noise);box-shadow:0 2px 4px rgba(0,0,0,.28);z-index:2}
+.tot::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;background:linear-gradient(135deg,#FBF8F0 3.5px,rgba(0,0,0,0) 0) 0 0/7px 5px,linear-gradient(225deg,#FBF8F0 3.5px,rgba(0,0,0,0) 0) 0 0/7px 5px}
+.tot small{display:block;font:400 12.5px/1 "League Gothic","Arial Narrow",sans-serif;letter-spacing:1.4px;color:#857D6C;text-transform:uppercase}
+.tot b{display:block;font:700 27px/1.15 Arvo,Georgia,serif;letter-spacing:-.5px;color:#2B2B2B;text-shadow:0 1px 0 #fff}
+.tot .g{position:absolute;left:12px;right:12px;bottom:8px;height:7px;border-radius:4px;background:#D9D0BD;box-shadow:inset 0 1px 2px rgba(0,0,0,.35),0 1px 0 #fff}
+.tot .g i{display:block;width:71%;height:100%;border-radius:4px;background:linear-gradient(#D46A50,#A33A26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.tot em{position:absolute;right:12px;top:11px;font:italic 10.5px Georgia,serif;color:#857D6C;text-align:right;line-height:1.3}
+.rows{background-color:#F4EFE4;background-image:linear-gradient(rgba(244,239,228,.6),rgba(244,239,228,.6)),var(--noise);padding-top:5px}
+.rw{height:47px;display:flex;align-items:center;gap:9px;padding:0 10px;border-bottom:1px solid #D4CAB4;box-shadow:0 1px 0 rgba(255,255,255,.85)}
+.rw .c{flex:none;width:28px;height:28px;border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}
+.rw .n{flex:1;min-width:0;font:bold 12.5px/1.2 Helvetica,Arial,sans-serif;color:#2B2B2B;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.rw .n small{text-shadow:none;display:block;font:italic 10.5px/1.3 Georgia,serif;color:#857D6C}
+.rw .a{font:700 13.5px/1 Arvo,Georgia,serif;color:#2B2B2B;text-shadow:0 1px 0 #fff}
+.rw .a::after{content:"\203A";margin-left:6px;color:#B0A691;font:bold 15px Helvetica,Arial,sans-serif}
+.tb{position:absolute;left:0;right:0;bottom:0;height:49px;background:linear-gradient(#444 0%,#2B2B2B 49%,#1A1A1A 50%,#111 100%);border-top:1px solid #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.22);display:flex;padding:2px 2px 0}
+.tb div{flex:1;text-align:center;font:bold 9.5px/1 Helvetica,Arial,sans-serif;color:#9A9A9A;padding-top:5px;border-radius:4px;margin:1px}
+.tb svg{display:block;margin:0 auto 3px}
+.tb .on{color:#fff;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+
+/* ---------- features: denim ---------- */
+#feat{position:relative;background-color:#3A5A78;background-image:linear-gradient(rgba(30,52,74,.2),rgba(30,52,74,.38)),var(--noise),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.1) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#456A8C,#31506C);border-top:1px solid #1B2D3E;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 12px 16px -10px rgba(0,0,0,.45);padding:0 0 56px}
+#feat::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:1px dashed rgba(244,239,228,.42)}
+.banner{position:relative;width:330px;height:46px;margin:0 auto;top:-17px;background-color:#B5442E;background-image:var(--noise),linear-gradient(#C9583F,#A53B27);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.4);text-align:center;font:400 25px/46px "League Gothic","Arial Narrow",sans-serif;letter-spacing:3px;text-transform:uppercase;color:#F4EFE4;text-shadow:0 -1px 0 rgba(0,0,0,.45);z-index:2}
+.banner::before{content:"";position:absolute;left:8px;right:8px;top:4px;bottom:4px;border-top:1px dashed rgba(244,239,228,.6);border-bottom:1px dashed rgba(244,239,228,.6)}
+.banner i{position:absolute;top:12px;width:44px;height:46px;background-color:#8E3220;background-image:var(--noise);z-index:-1;box-shadow:0 3px 5px rgba(0,0,0,.35)}
+.banner i.l{left:-28px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 50%)}
+.banner i.r{right:-28px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%)}
+.banner s{position:absolute;bottom:-12px;width:16px;height:12px;background:#5E1E12}
+.banner s.l{left:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.banner s.r{right:0;clip-path:polygon(0 0,100% 0,0 100%)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:2px}
+.card{position:relative;min-height:236px;padding:22px 24px 22px;border-radius:6px;border:1px solid #1F3346;background-color:#F4EFE4;background-image:var(--noise),linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0) 60px);box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(255,255,255,.2),0 5px 12px rgba(0,0,0,.4)}
+.card::before{content:"";position:absolute;inset:6px;border:1px dashed #B8AC93;border-radius:4px;pointer-events:none}
+.card h3{margin:10px 0 5px;font:400 29px/1 "League Gothic","Arial Narrow",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#2B2B2B;text-shadow:0 1px 0 #fff}
+.card p{margin:0;font-size:14.5px;line-height:1.55;color:#3E3A33;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.card .pic{display:block;filter:drop-shadow(0 1px 0 #fff)}
+.rib{position:absolute;right:-7px;top:-7px;width:104px;height:104px;overflow:hidden;z-index:2}
+.rib::before,.rib::after{content:"";position:absolute;border:4px solid #5E1E12}
+.rib::before{left:8px;top:0;border-top-color:transparent;border-left-color:transparent}
+.rib::after{right:0;bottom:8px;border-top-color:transparent;border-right-color:transparent}
+.rib span{position:absolute;left:-12px;top:27px;width:160px;transform:rotate(45deg);background-color:#B5442E;background-image:var(--noise),linear-gradient(#C9583F,#A53B27);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.35);text-align:center;font:400 16px/27px "League Gothic","Arial Narrow",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#F4EFE4;text-shadow:0 -1px 0 rgba(0,0,0,.45);outline:1px dashed rgba(244,239,228,.6);outline-offset:-4px}
+
+/* ---------- price ---------- */
+#price{background-color:#F4EFE4;background-image:var(--noise),var(--fiber),linear-gradient(rgba(120,100,60,.14),rgba(120,100,60,.2));box-shadow:inset 0 1px 0 #fff;border-top:1px solid #1B2D3E;padding:46px 0 52px;text-align:center}
+#price h2{margin:0 0 6px;font:700 40px/1.1 Arvo,Georgia,serif;letter-spacing:-1px;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+#price p{margin:0 auto 22px;max-width:520px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#price .buy{position:relative;display:inline-block;top:0}
+
+/* ---------- footer ---------- */
+#foot{background-color:#2B2B2B;background-image:linear-gradient(rgba(20,20,20,.3),rgba(20,20,20,.5)),var(--noise),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,0) 1px 3px);border-top:1px solid #111;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);padding:40px 0 46px;color:#B8B1A3;position:relative;font-size:14px}
+#foot::before{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px dashed rgba(244,239,228,.3)}
+#foot .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+#foot h4{margin:0 0 8px;font:400 20px/1 "League Gothic","Arial Narrow",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#F4EFE4;text-shadow:0 -1px 0 #000}
+#foot a{display:block;color:#C9D6E2;line-height:1.9}
+#foot p{margin:0}
+
+@media (max-width:990px){
+  .wrap{width:auto;margin:0 16px}
+  #head ul li:not(.cta){display:none}
+  .studio small{display:none}
+  #hero .wrap{height:auto;padding:30px 0 40px}
+  .title,.pitch,.buyrow,.facts,.phone{position:relative;left:0;top:0;right:0}
+  .title{gap:14px}.icon{width:84px;height:84px}
+  .title h1{font-size:44px}.title .sub{font-size:17px;letter-spacing:1.4px}
+  .pitch{width:auto;margin-top:24px}.pitch p{width:auto}.pitch h2{font-size:23px}
+  .buyrow{width:auto;height:130px;margin-top:10px}
+  .badge{left:auto;right:0;top:54px;width:84px;height:84px}
+  .arrow,.note{display:none}
+  .facts{flex-direction:column;gap:6px;margin-top:6px}
+  .phone{margin:34px auto 0}
+  .cards,#foot .wrap{grid-template-columns:1fr}
+  .banner{width:240px}
+}
+</style>
+</head>
+<body>
+
+<div id="head">
+  <div class="wrap">
+    <a class="studio" href="#">
+      <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M3 9h21c0 3 2 5 7 5v2c-5 0-9 1-12 4v4h6v3H7v-3h6v-4c-2-3-5-5-10-6z" fill="#F4EFE4"/><path d="M12 3c2-2 5-2 6 0 1 2 0 4-3 5-3-1-4-3-3-5z" fill="#B5442E"/><path d="M15 3.200V1" stroke="#F4EFE4" stroke-width="1.200"/></svg>
+      Fig &amp; Anvil <small>makers of small, sturdy apps</small>
+    </a>
+    <ul>
+      <li class="on"><a href="#">Ledgerly</a></li>
+      <li><a href="#feat">Features</a></li>
+      <li><a href="#">Screenshots</a></li>
+      <li><a href="#">Support</a></li>
+      <li><a href="#">Blog</a></li>
+      <li class="cta"><a href="#price">Buy $2.99</a></li>
+    </ul>
+  </div>
+</div>
+
+<div id="hero">
+  <div class="wrap">
+    <div class="title">
+      <svg class="icon" viewBox="0 0 512 512" role="img" aria-label="Ledgerly app icon: a denim blue ledger book with a cream label and a red ribbon bookmark">
+        <defs>
+          <linearGradient id="lc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C86AB"/><stop offset="1" stop-color="#294560"/></linearGradient>
+          <linearGradient id="igl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+          <linearGradient id="ish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1B28" stop-opacity="0"/><stop offset="1" stop-color="#0E1B28" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E3220"/><stop offset=".2" stop-color="#C9583F"/><stop offset=".8" stop-color="#B5442E"/><stop offset="1" stop-color="#7E2A1A"/></linearGradient>
+          <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8F0"/><stop offset="1" stop-color="#E6DDC8"/></linearGradient>
+          <filter id="inz" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
+          <clipPath id="ic"><rect width="512" height="512" rx="94"/></clipPath>
+        </defs>
+        <g clip-path="url(#ic)">
+          <rect width="512" height="512" fill="url(#lc)"/>
+          <rect width="512" height="512" filter="url(#inz)" opacity=".55"/>
+          <rect width="78" height="512" fill="#1F364C" opacity=".75"/>
+          <rect x="78" width="4" height="512" fill="#fff" opacity=".2"/><rect x="72" width="6" height="512" fill="#000" opacity=".28"/>
+          <g fill="#E3D6B4"><rect y="84" width="78" height="12"/><rect y="104" width="78" height="4"/><rect y="404" width="78" height="4"/><rect y="416" width="78" height="12"/></g>
+          <rect x="112" y="36" width="364" height="440" rx="30" fill="none" stroke="#132332" stroke-opacity=".5" stroke-width="6" stroke-dasharray="20 13" stroke-linecap="round" transform="translate(0,3)"/>
+          <rect x="112" y="36" width="364" height="440" rx="30" fill="none" stroke="#EFE5CD" stroke-width="6" stroke-dasharray="20 13" stroke-linecap="round"/>
+          <rect x="154" y="130" width="280" height="252" rx="16" fill="#0E1B28" opacity=".45" transform="translate(0,7)"/>
+          <rect x="154" y="130" width="280" height="252" rx="16" fill="url(#pl)" stroke="#B9AD92" stroke-width="2"/>
+          <path d="M176 166h236M176 176h236M176 336h236M176 346h236" stroke="#B5442E" stroke-width="4"/>
+          <text x="294" y="318" text-anchor="middle" font-family="Arvo,Rockwell,Georgia,serif" font-weight="700" font-size="170" fill="#fff">L</text>
+          <text x="294" y="314" text-anchor="middle" font-family="Arvo,Rockwell,Georgia,serif" font-weight="700" font-size="170" fill="#2B2B2B">L</text>
+          <path d="M366 0h62v176l-31-30-31 30z" fill="#0E1B28" opacity=".4" transform="translate(5,6)"/>
+          <path d="M366 0h62v176l-31-30-31 30z" fill="url(#rb)"/>
+          <path d="M375 0v154M419 0v154" stroke="#F4EFE4" stroke-opacity=".6" stroke-width="2.500" stroke-dasharray="9 7"/>
+          <path d="M0 0h512v206C384 262 128 262 0 206z" fill="url(#igl)"/>
+          <rect y="400" width="512" height="112" fill="url(#ish)"/>
+        </g>
+        <rect x="1.500" y="1.500" width="509" height="509" rx="93" fill="none" stroke="#132332" stroke-opacity=".6" stroke-width="3"/>
+        <rect x="5" y="5" width="502" height="502" rx="90" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
+      </svg>
+      <div>
+        <h1>Ledgerly</h1>
+        <p class="sub lg">Expense tracking for your phone</p>
+        <span class="ver lg">Version 1.2 &nbsp;&bull;&nbsp; Out now</span>
+      </div>
+    </div>
+
+    <div class="pitch">
+      <h2>Every coffee, cab and client lunch, written down <em>before the receipt fades.</em></h2>
+      <p>We built Ledgerly because the two of us kept a shoebox of receipts and dreaded every April. Two taps log an expense. Tag it, photograph the receipt, and send yourself a tidy report at the end of the month.</p>
+    </div>
+
+    <div class="buyrow">
+      <a class="buy" href="#price"><b>Buy Ledgerly</b><span>For your phone &nbsp;&bull;&nbsp; One price, no extras</span></a>
+      <svg class="arrow" viewBox="0 0 128 60" fill="none" stroke="#2B2B2B" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M122 12c-14-8-30-7-40 2-7 7-4 17 4 16 8-1 8-12-2-14-14-3-32 3-46 14-8 6-16 9-26 9"/><path d="M26 28l-15 11 17 6"/></svg>
+      <span class="note">less than a latte</span>
+      <svg class="badge" viewBox="0 0 100 100" role="img" aria-label="Only $2.99">
+        <defs><radialGradient id="bd" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#CC5C43"/><stop offset="1" stop-color="#9E3824"/></radialGradient></defs>
+        <path fill="url(#bd)" stroke="#6E2416" stroke-width=".8" d="M97.0,50.0A6.6,6.6 0 0 1 95.4,62.2A6.6,6.6 0 0 1 90.7,73.5A6.6,6.6 0 0 1 83.2,83.2A6.6,6.6 0 0 1 73.5,90.7A6.6,6.6 0 0 1 62.2,95.4A6.6,6.6 0 0 1 50.0,97.0A6.6,6.6 0 0 1 37.8,95.4A6.6,6.6 0 0 1 26.5,90.7A6.6,6.6 0 0 1 16.8,83.2A6.6,6.6 0 0 1 9.3,73.5A6.6,6.6 0 0 1 4.6,62.2A6.6,6.6 0 0 1 3.0,50.0A6.6,6.6 0 0 1 4.6,37.8A6.6,6.6 0 0 1 9.3,26.5A6.6,6.6 0 0 1 16.8,16.8A6.6,6.6 0 0 1 26.5,9.3A6.6,6.6 0 0 1 37.8,4.6A6.6,6.6 0 0 1 50.0,3.0A6.6,6.6 0 0 1 62.2,4.6A6.6,6.6 0 0 1 73.5,9.3A6.6,6.6 0 0 1 83.2,16.8A6.6,6.6 0 0 1 90.7,26.5A6.6,6.6 0 0 1 95.4,37.8A6.6,6.6 0 0 1 97.0,50.0Z"/>
+        <rect width="100" height="100" filter="url(#inz)" opacity=".35" clip-path="circle(47px at 50px 50px)"/>
+        <circle cx="50" cy="50" r="39" fill="none" stroke="#F4EFE4" stroke-opacity=".75" stroke-width="1" stroke-dasharray="3.200 2.600"/>
+        <text x="50" y="35" text-anchor="middle" font-family="League Gothic,Arial Narrow,sans-serif" font-size="13" letter-spacing="2.500" fill="#F4EFE4">ONLY</text>
+        <text x="50" y="60.800" text-anchor="middle" font-family="Arvo,Georgia,serif" font-weight="700" font-size="25" fill="#5E1E12">$2.99</text>
+        <text x="50" y="59.800" text-anchor="middle" font-family="Arvo,Georgia,serif" font-weight="700" font-size="25" fill="#F4EFE4">$2.99</text>
+        <text x="50" y="75" text-anchor="middle" font-family="League Gothic,Arial Narrow,sans-serif" font-size="10.500" letter-spacing="2" fill="#F4EFE4">ONE TIME</text>
+      </svg>
+    </div>
+
+    <ul class="facts lg"><li>Exports to CSV and PDF</li><li>Passcode lock</li><li>31 currencies</li></ul>
+
+    <div class="phone" role="img" aria-label="Photo to shoot: a black smartphone with a silver rim, straight on, showing the Ledgerly ledger for October with a monthly total and a list of expenses">
+      <div class="face">
+        <div class="cam"></div><div class="ear"></div>
+        <div class="screen">
+          <div class="sb"><span><i style="height:3px"></i><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px;opacity:.4"></i> Carrier</span><span>9:42 AM</span><span>82%<span class="bat"></span></span></div>
+          <div class="nb"><span class="k l">&lsaquo;</span><b>October 2009</b><span class="k r">+</span></div>
+          <div class="tot"><small>Spent this month</small><b>$1,284.60</b><em>71% of budget<br>$515.40 left</em><div class="g"><i></i></div></div>
+          <div class="rows">
+            <div class="rw"><span class="c" style="background:linear-gradient(#B98A5A,#7D5530)"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M2 5h9v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M11 6h1.500a1.500 1.500 0 0 1 0 3H11" fill="none" stroke="#fff" stroke-width="1.400"/><path d="M1 14.500h11" stroke="#fff" stroke-width="1.300"/></svg></span><span class="n">Flat white<small>Today, Brewhouse</small></span><span class="a">$3.40</span></div>
+            <div class="rw"><span class="c" style="background:linear-gradient(#E0B13C,#B07F12)"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M3 6l1.500-3h7L13 6c1 0 2 1 2 2v3h-2v2h-2v-2H5v2H3v-2H1V8c0-1 1-2 2-2z"/><circle cx="4.500" cy="9" r="1.100" fill="#B07F12"/><circle cx="11.500" cy="9" r="1.100" fill="#B07F12"/></svg></span><span class="n">Cab to the airport<small>Yesterday, client trip</small></span><span class="a">$28.00</span></div>
+            <div class="rw"><span class="c" style="background:linear-gradient(#C9583F,#9A3320)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"><path d="M4.500 2v5M3 2v3a1.500 1.500 0 0 0 3 0V2M4.500 7v7M11.500 14V2c-2 1-2.500 4-2 7h2"/></svg></span><span class="n">Client lunch<small>Oct 12, Harbor Grill</small></span><span class="a">$46.75</span></div>
+            <div class="rw"><span class="c" style="background:linear-gradient(#5E88A8,#34536F)"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M4 2h8v3H4zM2 6h12v6h-2v2H4v-2H2z"/><path d="M5 10h6v3H5z" fill="#34536F"/></svg></span><span class="n">Printer ink<small>Oct 11, office</small></span><span class="a">$19.99</span></div>
+            <div class="rw"><span class="c" style="background:linear-gradient(#7E9A5B,#4F6B31)"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M4 1.500h8a2 2 0 0 1 2 2V11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3.500a2 2 0 0 1 2-2z"/><path d="M4 4h8v3.500H4z" fill="#4F6B31"/><circle cx="5" cy="10.300" r="1" fill="#4F6B31"/><circle cx="11" cy="10.300" r="1" fill="#4F6B31"/><path d="M4.500 13l-1.500 2M11.500 13l1.500 2" stroke="#fff" stroke-width="1.300"/></svg></span><span class="n">Train ticket<small>Oct 9, travel</small></span><span class="a">$12.50</span></div>
+          </div>
+          <div class="tb">
+            <div class="on"><svg width="22" height="20" viewBox="0 0 22 20" fill="#fff"><path d="M4 1h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4z"/><path d="M4 1v18" stroke="#888" stroke-width="2"/><path d="M8 6h7M8 10h7M8 14h5" stroke="#555" stroke-width="1.400"/></svg>Ledger</div>
+            <div><svg width="22" height="20" viewBox="0 0 22 20" fill="#9A9A9A"><path d="M3 18V10h3v8zM9.500 18V3h3v15zM16 18V7h3v11z"/></svg>Reports</div>
+            <div><svg width="22" height="20" viewBox="0 0 22 20" fill="#9A9A9A"><path d="M5 1h12v18l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500-2 1.500z"/><path d="M8 6h6M8 9.500h6M8 13h4" stroke="#222" stroke-width="1.300"/></svg>Receipts</div>
+            <div><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="#9A9A9A"><circle cx="11" cy="10" r="6.500" stroke-width="4" stroke-dasharray="2.550 2.550"/><circle cx="11" cy="10" r="4.500" fill="#9A9A9A" stroke="none"/><circle cx="11" cy="10" r="2" fill="#1A1A1A" stroke="none"/></svg>Settings</div>
+          </div>
+        </div>
+        <div class="key"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="feat">
+  <div class="wrap">
+    <div class="banner"><i class="l"></i><i class="r"></i><s class="l"></s><s class="r"></s>What it does, nicely</div>
+    <div class="cards">
+      <div class="card">
+        <div class="rib"><span>New in 1.2</span></div>
+        <svg class="pic" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M12 4h28v44l-4.700-3.500-4.700 3.500-4.600-3.500-4.700 3.500-4.600-3.500L12 48z" fill="#FBF8F0" stroke="#2B2B2B" stroke-width="2.200" stroke-linejoin="round"/><path d="M18 14h16M18 21h16M18 28h10" stroke="#3A5A78" stroke-width="2.200" stroke-linecap="round"/><path d="M29 36h6" stroke="#B5442E" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <h3 class="lg">Snap the receipt</h3>
+        <p>Photograph it once and bin the paper. We crop it, straighten it and pin it to the expense.</p>
+      </div>
+      <div class="card">
+        <svg class="pic" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="#3A5A78" stroke="#2B2B2B" stroke-width="2.200"/><path d="M26 26V6a20 20 0 0 1 19 26z" fill="#B5442E" stroke="#2B2B2B" stroke-width="2.200" stroke-linejoin="round"/><path d="M26 26l19 6a20 20 0 0 1-12 12.700z" fill="#FBF8F0" stroke="#2B2B2B" stroke-width="2.200" stroke-linejoin="round"/></svg>
+        <h3 class="lg">See where it went</h3>
+        <p>A pie chart we redrew eleven times. Tap a slice to see every expense inside it.</p>
+      </div>
+      <div class="card">
+        <svg class="pic" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 12h36v28H8z" fill="#FBF8F0" stroke="#2B2B2B" stroke-width="2.200" stroke-linejoin="round"/><path d="M8 13l18 14 18-14" fill="none" stroke="#2B2B2B" stroke-width="2.200" stroke-linejoin="round"/><circle cx="40" cy="14" r="7" fill="#B5442E" stroke="#2B2B2B" stroke-width="2"/></svg>
+        <h3 class="lg">Send a tidy report</h3>
+        <p>One button emails a month of expenses as CSV or PDF. Your accountant will send flowers.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="price">
+  <div class="wrap">
+    <h2 class="slab">$2.99. That is the whole price list.</h2>
+    <p>No accounts, no upgrades and no adverts. Updates are free, and we read every email ourselves.</p>
+    <a class="buy" href="#"><b>Buy Ledgerly</b><span>Version 1.2 &nbsp;&bull;&nbsp; $2.99</span></a>
+  </div>
+</div>
+
+<div id="foot">
+  <div class="wrap">
+    <div><h4>Fig &amp; Anvil</h4><p>Two people, one small studio above a bakery. We make small, sturdy apps and answer our own support mail.</p></div>
+    <div><h4>Ledgerly</h4><a href="#">Features</a><a href="#">Screenshots</a><a href="#">Release notes</a></div>
+    <div><h4>Help</h4><a href="#">Support</a><a href="#">Questions</a><a href="#">Press kit</a></div>
+    <div><h4>Small print</h4><p>&copy; 2009 Fig &amp; Anvil. No receipts were harmed in the making of this app, though several were lost.</p></div>
+  </div>
+</div>
+
+</body>
+</html>

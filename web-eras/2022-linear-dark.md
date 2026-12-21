@@ -2,6 +2,8 @@
 
 Use this for a marketing site for business software aimed at product and engineering teams. The style is from 2022.
 
+![Sample page built from this prompt: Cadence, an issue tracker](samples/2022-linear-dark.jpg)
+
 Copy everything below the line into your AI tool. Fill in the brief at the end.
 
 ---
@@ -40,13 +42,13 @@ You are a web designer working in 2022. Design and build the page in the brief t
 
 - A sticky navigation bar with blur and a hairline under it.
 - A centered hero: a small pill that announces something new, the headline, one line and two buttons.
-- A product screenshot tilted back in 3D that fades into the dark, with a line of light along its top edge.
+- A product screenshot tilted back in 3D that fades into the dark, with a line of light along its top edge. Start from `rotateX(30deg)` with a perspective near 2300px.
 - A grid of feature cards with thin borders.
 - Customer logos in gray, a changelog and a large closing call to action.
 
 ## Details
 
-- A radial glow at the top center of the page.
+- A radial glow at the top center of the page. Keep every glow behind the hero text and buttons, or it tints them.
 - A dot or line grid in the background that fades out toward the edges.
 - Cards with a faint highlight along the top edge.
 - A film grain layer.
@@ -69,8 +71,11 @@ These arrived later or belong to another style: stock photos, illustrated people
 - Stay inside 2022. If a technique is not in this prompt and you are unsure it fits the year, leave it out.
 - Build with current HTML and CSS. The page must work on a phone, meet WCAG AA contrast for body text and show a visible focus state, even where the original sites did not.
 - Where a typeface is commercial, use the stand-in named above.
-- Use flat color blocks or inline SVG where a photo would go. Describe the photo to shoot in its alt text.
+- Add no new hue. White, one dark text color and tints or shades of the listed colors are allowed for text, borders and shading, unless the Color section rules them out.
+- Where a listed color fails contrast behind body text, darken the background or change the text color until it passes.
+- Where a photo would go and the brief supplies none, draw the scene in inline SVG in the style of the year. Describe the photo to shoot in its alt text.
 - Take every product fact, price and claim from the brief. If something that changes the page is missing, ask for it in one message and stop.
+- Leave out any section that needs numbers the brief does not give.
 
 ## Deliver
 
@@ -81,8 +86,8 @@ These arrived later or belong to another style: stock photos, illustrated people
 
 Fix any item that fails before you reply.
 
-- [ ] The page is near-black with hairline borders, one glow, a tilted product shot and gray body text that still passes contrast.
-- [ ] Only the typefaces and colors listed above are used.
+- [ ] The page is near-black with hairline borders, glows in one violet and blue family, a tilted product shot and gray body text that still passes contrast.
+- [ ] Only the typefaces listed above are used, and no hue appears that the Color section does not list.
 - [ ] Nothing from "Leave out" appears.
 - [ ] Every fact, price and claim comes from the brief.
 - [ ] The page works at 390px wide and body text meets WCAG AA contrast.

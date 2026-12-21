@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence. Issue tracking and sprint planning for software teams.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #08090A;
+    --panel: #101113;
+    --line: rgba(255,255,255,.08);
+    --line2: rgba(255,255,255,.12);
+    --text: #F7F8F8;
+    --dim: #8A8F98;
+    --indigo: #5E6AD2;
+    --violet: #7C5CFF;
+    --blue: #4EA8FF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--page); color: var(--text); font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; font-feature-settings: "cv01", "ss03"; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* background */
+  .bg { position: absolute; left: 0; right: 0; top: 0; height: 1100px; pointer-events: none; overflow: hidden; }
+  .bg .glow { position: absolute; left: 50%; top: -420px; width: 1300px; height: 860px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(124,92,255,.34), rgba(78,168,255,.14) 55%, transparent 100%); }
+  .bg .grid { position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.2px); background-size: 28px 28px; background-position: 50% 0;
+    -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 22%, #000 10%, transparent 75%); mask-image: radial-gradient(ellipse 58% 60% at 50% 22%, #000 10%, transparent 75%); }
+  .grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* load animation */
+  .rise { opacity: 0; transform: translateY(8px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 90ms); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 40; background: rgba(8,9,10,.72); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid var(--line); }
+  .nav .wrap { height: 56px; display: flex; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; letter-spacing: -.01em; }
+  .nav nav { display: flex; gap: 28px; margin: 0 auto; font-size: 14px; color: var(--dim); }
+  .nav nav a:hover { color: var(--text); }
+  .nav .right { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+  .nav .right .login { color: var(--dim); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 8px; font-size: 15px; font-weight: 500; border: 1px solid transparent; transition: background .15s ease, border-color .15s ease; white-space: nowrap; }
+  .btn.white { background: #FFFFFF; color: #08090A; box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 8px 30px rgba(124,92,255,.25); }
+  .btn.white:hover { background: #E6E7EA; }
+  .btn.ghost { background: rgba(255,255,255,.02); border-color: var(--line2); color: var(--text); }
+  .btn.ghost:hover { background: rgba(255,255,255,.06); }
+  .btn.sm { height: 32px; padding: 0 12px; font-size: 13px; }
+  kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 4px; font: 500 10.500px/1 "Inter", sans-serif; color: var(--dim); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 -1px 0 rgba(255,255,255,.1); }
+
+  /* hero */
+  .hero { position: relative; padding-top: 54px; text-align: center; }
+  .announce { display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px 0 5px; border-radius: 999px; font-size: 13px; color: #C9CCD1; background: rgba(255,255,255,.04); border: 1px solid var(--line2); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .announce b { height: 22px; padding: 0 9px; display: inline-flex; align-items: center; border-radius: 999px; font-weight: 500; font-size: 12px; color: #fff; background: var(--indigo); }
+  .announce span.arr { color: var(--dim); }
+  h1 { margin: 22px auto 0; max-width: 960px; font-size: 68px; line-height: 1.06; font-weight: 500; letter-spacing: -.028em;
+    background: linear-gradient(180deg, #FFFFFF 20%, rgba(255,255,255,.7) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+  .lede { margin: 16px auto 0; max-width: 610px; font-size: 19px; line-height: 1.5; color: var(--dim); }
+  .cta { margin-top: 30px; display: flex; justify-content: center; gap: 12px; }
+
+  /* tilted product */
+  .scene { position: relative; z-index: 1; margin-top: 52px; height: 560px; perspective: 2300px; perspective-origin: 50% 0; }
+  .tilt { position: relative; width: 1180px; margin: 0 auto; transform-origin: 50% 0; transform: rotateX(31deg); transform-style: flat; }
+  .halo { position: absolute; left: 50%; top: -150px; width: 1000px; height: 300px; transform: translateX(-50%); border-radius: 50%; filter: blur(60px);
+    background: linear-gradient(90deg, rgba(124,92,255,.5), rgba(78,168,255,.42)); opacity: .75; }
+  .beam { position: absolute; z-index: 3; left: 6%; right: 6%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #7C5CFF 22%, #FFFFFF 50%, #4EA8FF 78%, transparent); box-shadow: 0 0 14px 1px rgba(255,255,255,.55), 0 0 26px 2px rgba(124,92,255,.95), 0 0 70px 6px rgba(78,168,255,.6); }
+  .beam::after { content: ""; position: absolute; left: 22%; right: 22%; top: -1px; height: 3px; background: linear-gradient(90deg, transparent, #fff, transparent); filter: blur(1.500px); }
+  .app { position: relative; z-index: 2; display: grid; grid-template-columns: 216px 1fr 268px; height: 720px; text-align: left;
+    background: var(--panel); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; font-size: 13px; line-height: 1.3;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 40px 120px rgba(0,0,0,.6);
+    -webkit-mask-image: linear-gradient(to bottom, #000 24%, transparent 80%); mask-image: linear-gradient(to bottom, #000 24%, transparent 80%); }
+
+  .side { border-right: 1px solid var(--line); padding: 12px 10px; background: #0C0D0F; display: flex; flex-direction: column; gap: 2px; }
+  .ws { display: flex; align-items: center; gap: 8px; padding: 4px 6px 10px; font-weight: 500; }
+  .ws i { width: 20px; height: 20px; border-radius: 5px; background: var(--indigo); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 600; }
+  .ws svg { margin-left: auto; }
+  .find { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; margin-bottom: 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--dim); background: rgba(255,255,255,.02); }
+  .find kbd { margin-left: auto; }
+  .item { display: flex; align-items: center; gap: 9px; height: 28px; padding: 0 8px; border-radius: 6px; color: #C9CCD1; }
+  .item svg { flex: none; color: var(--dim); }
+  .item.on { background: rgba(255,255,255,.07); color: var(--text); }
+  .item.sub { padding-left: 30px; color: #AEB2B9; }
+  .item .n { margin-left: auto; font-size: 11px; color: var(--dim); }
+  .item .badge { margin-left: auto; min-width: 18px; height: 16px; padding: 0 5px; border-radius: 8px; background: var(--indigo); color: #fff; font-size: 10.500px; font-weight: 600; display: grid; place-items: center; }
+  .cap { margin: 14px 8px 4px; font-size: 11.500px; color: var(--dim); }
+  .sq { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+  .newissue { margin-top: auto; }
+
+  .main { min-width: 0; display: flex; flex-direction: column; }
+  .bar { height: 44px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+  .bar .crumb { color: var(--dim); }
+  .bar .crumb b { color: var(--text); font-weight: 500; }
+  .tabs { display: flex; gap: 2px; margin-left: 14px; padding: 2px; border-radius: 7px; background: rgba(255,255,255,.04); }
+  .tabs span { padding: 3px 10px; border-radius: 5px; color: var(--dim); font-size: 12px; }
+  .tabs .on { background: rgba(255,255,255,.09); color: var(--text); }
+  .bar .tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .chipbtn { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--line2); color: #C9CCD1; font-size: 12px; }
+  .sprint { flex: none; display: grid; grid-template-columns: auto 1fr auto; gap: 8px 20px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .sprint h4 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .sprint .when { color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .meter { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); display: flex; overflow: hidden; }
+  .meter i:nth-child(1) { width: 45%; background: var(--indigo); }
+  .meter i:nth-child(2) { width: 11%; background: var(--blue); }
+  .meter i:nth-child(3) { width: 21%; background: var(--violet); }
+  .legend { display: flex; gap: 14px; margin-top: 7px; font-size: 11.500px; color: var(--dim); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 6px; height: 6px; border-radius: 50%; }
+  .ontrack { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(94,106,210,.18); border: 1px solid rgba(94,106,210,.5); font-size: 12px; color: #C7CCF5; }
+  .ontrack i { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+  .group { flex: none; display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 16px; background: rgba(255,255,255,.03); border-bottom: 1px solid var(--line); font-weight: 500; }
+  .group span { color: var(--dim); font-weight: 400; }
+  .group .plus { margin-left: auto; color: var(--dim); }
+  .row { flex: none; display: grid; grid-template-columns: 16px 62px 16px minmax(0,1fr) auto 26px 46px 20px; gap: 0 10px; align-items: center; height: 35px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,.045); }
+  .row .id { color: var(--dim); font-size: 12px; font-feature-settings: "tnum"; }
+  .row .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #E6E7EA; }
+  .row.sel { background: rgba(94,106,210,.13); box-shadow: inset 2px 0 0 var(--indigo); }
+  .tags { display: flex; gap: 5px; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line2); font-size: 11px; color: #C9CCD1; white-space: nowrap; }
+  .tag i { width: 6px; height: 6px; border-radius: 50%; }
+  .pts { color: var(--dim); font-size: 12px; text-align: right; font-feature-settings: "tnum"; }
+  .due { color: var(--dim); font-size: 12px; white-space: nowrap; }
+  .av { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 600; color: #fff; }
+  .av.a { background: #5E6AD2; } .av.b { background: #7C5CFF; } .av.c { background: #3A7FC4; } .av.d { background: #4B4F58; } .av.e { background: #2E3350; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .stack { display: flex; } .stack .av { margin-left: -5px; box-shadow: 0 0 0 2px var(--panel); } .stack .av:first-child { margin-left: 0; }
+
+  .detail { border-left: 1px solid var(--line); padding: 14px 16px; background: #0D0E10; }
+  .detail h5 { font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .burn { display: block; width: 100%; height: 132px; }
+  .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 16px; }
+  .kv div { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .kv b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+  .kv span { font-size: 11px; color: var(--dim); }
+  .who { display: grid; grid-template-columns: 20px 1fr 62px 24px; gap: 8px; align-items: center; height: 30px; font-size: 12px; color: #C9CCD1; }
+  .who .mini { height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .who .mini i { display: block; height: 100%; background: var(--indigo); border-radius: 2px; }
+  .who .v { color: var(--dim); text-align: right; font-feature-settings: "tnum"; }
+
+  /* sections */
+  .logos { position: relative; padding: 40px 0 0; text-align: center; }
+  .logos p { font-size: 14px; color: var(--dim); }
+  .logos .rowl { margin-top: 22px; display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; color: #6B7079; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  .logos .rowl span { display: inline-flex; align-items: center; gap: 8px; }
+  .sect { padding: 120px 0 0; }
+  .sect h2 { font-size: 48px; line-height: 1.1; font-weight: 500; letter-spacing: -.022em; max-width: 720px; background: linear-gradient(180deg, #fff, rgba(255,255,255,.7)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sect > .wrap > p { margin-top: 14px; max-width: 520px; font-size: 18px; color: var(--dim); }
+  .cards { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { position: relative; padding: 24px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); border: 1px solid var(--line); overflow: hidden; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); }
+  .card h3 { font-size: 18px; font-weight: 500; letter-spacing: -.01em; }
+  .card p { margin-top: 6px; font-size: 15px; color: var(--dim); }
+  .card .keys { margin-top: 18px; display: flex; gap: 5px; align-items: center; font-size: 12px; color: var(--dim); }
+  .log { margin-top: 44px; border-top: 1px solid var(--line); }
+  .log a { display: grid; grid-template-columns: 120px 110px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .log time { color: var(--dim); font-size: 14px; }
+  .log .v { font-size: 12px; color: #C7CCF5; border: 1px solid rgba(94,106,210,.5); background: rgba(94,106,210,.15); border-radius: 999px; padding: 2px 10px; justify-self: start; }
+  .log .go { color: var(--dim); }
+  .final { padding: 140px 0 120px; text-align: center; position: relative; }
+  .final h2 { font-size: 60px; line-height: 1.05; font-weight: 500; letter-spacing: -.025em; background: linear-gradient(180deg, #fff, rgba(255,255,255,.7)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .final p { margin-top: 14px; font-size: 18px; color: var(--dim); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; color: var(--dim); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 1260px) {
+    .scene { height: auto; perspective: none; padding: 0 16px; }
+    .tilt { width: 100%; transform: none; }
+    .app { grid-template-columns: 1fr; height: 620px; }
+    .side, .detail { display: none; }
+  }
+  @media (max-width: 760px) {
+    .nav nav, .nav .login { display: none; }
+    .nav .right { margin-left: auto; }
+    h1 { font-size: 40px; }
+    .lede { font-size: 17px; }
+    .cta { flex-direction: column; padding: 0 24px; }
+    .row { grid-template-columns: 16px 16px minmax(0,1fr) 20px; }
+    .row .id, .row .tags, .row .pts, .row .due { display: none; }
+    .tabs, .bar .tools { display: none; }
+    .sprint { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .sect { padding-top: 80px; }
+    .sect h2 { font-size: 34px; }
+    .log a { grid-template-columns: 1fr auto; }
+    .log time, .log .v { grid-column: 1; }
+    .final h2 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p3" viewBox="0 0 16 16"><rect x="2" y="9" width="3" height="5" rx="1" fill="currentColor"/><rect x="6.500" y="6" width="3" height="8" rx="1" fill="currentColor"/><rect x="11" y="3" width="3" height="11" rx="1" fill="currentColor"/></symbol>
+  <symbol id="p2" viewBox="0 0 16 16"><rect x="2" y="9" width="3" height="5" rx="1" fill="currentColor"/><rect x="6.500" y="6" width="3" height="8" rx="1" fill="currentColor"/><rect x="11" y="3" width="3" height="11" rx="1" fill="currentColor" opacity=".3"/></symbol>
+  <symbol id="p1" viewBox="0 0 16 16"><rect x="2" y="9" width="3" height="5" rx="1" fill="currentColor"/><rect x="6.500" y="6" width="3" height="8" rx="1" fill="currentColor" opacity=".3"/><rect x="11" y="3" width="3" height="11" rx="1" fill="currentColor" opacity=".3"/></symbol>
+  <symbol id="pu" viewBox="0 0 16 16"><rect x="1.500" y="1.500" width="13" height="13" rx="3.500" fill="#7C5CFF"/><path d="M8 4.500v4.500" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/><circle cx="8" cy="11.500" r="1" fill="#fff"/></symbol>
+  <symbol id="s-prog" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.250" fill="none" stroke="#7C5CFF" stroke-width="1.500"/><path d="M8 4.250a3.750 3.750 0 0 1 0 7.500z" fill="#7C5CFF"/></symbol>
+  <symbol id="s-rev" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.250" fill="none" stroke="#4EA8FF" stroke-width="1.500"/><path d="M8 4.250A3.750 3.750 0 1 1 4.250 8H8z" fill="#4EA8FF"/></symbol>
+  <symbol id="s-todo" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.250" fill="none" stroke="#8A8F98" stroke-width="1.500"/></symbol>
+  <symbol id="s-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#5E6AD2"/><path d="M5 8.200l2.100 2.100L11 6.200" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Cadence home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#5E6AD2"/><path d="M6 13v-4M9.300 15.500v-9M12.700 14v-6M16 12.500v-3" stroke="#fff" stroke-width="1.900" stroke-linecap="round"/></svg>
+      Cadence
+    </a>
+    <nav aria-label="Main">
+      <a href="#">Features</a><a href="#">Method</a><a href="#">Customers</a><a href="#">Changelog</a><a href="#">Pricing</a><a href="#">Docs</a>
+    </nav>
+    <div class="right">
+      <a class="login" href="#">Log in</a>
+      <a class="btn ghost sm" href="#">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="bg" aria-hidden="true"><div class="glow"></div><div class="grid"></div></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <a class="announce rise" style="--i:0" href="#"><b>New</b>Sprints 2.0: unfinished work rolls over by itself<span class="arr">›</span></a>
+    <h1 class="rise" style="--i:1">Issue tracking and sprints<br>for teams that ship weekly</h1>
+    <p class="lede rise" style="--i:2">Cadence keeps issues, sprints and the roadmap in one fast tool. Plan on Monday. Know by Wednesday what ships on Friday.</p>
+    <div class="cta rise" style="--i:3">
+      <a class="btn white" href="#">Get started</a>
+      <a class="btn ghost" href="#">See the changelog <span aria-hidden="true" style="color:#8A8F98">›</span></a>
+    </div>
+  </div>
+
+  <div class="scene rise" style="--i:4">
+    <div class="tilt">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="app" role="img" aria-label="The Cadence app showing Sprint 24 for the Platform team: a list of issues grouped by status, with a burndown chart on the right">
+        <aside class="side">
+          <div class="ws"><i>N</i>Northlight<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#8A8F98" stroke-width="1.500" stroke-linecap="round"><path d="M3 4.500L6 7.500l3-3"/></svg></div>
+          <div class="find"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.500"><circle cx="6" cy="6" r="4.250"/><path d="M9.200 9.200L13 13"/></svg>Search<kbd>/</kbd></div>
+          <div class="item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.400"><path d="M1.500 8.500l2-6h7l2 6v3h-11zM1.500 8.500h3.200l.8 1.500h3l.8-1.500h3.200"/></svg>Inbox<span class="badge">4</span></div>
+          <div class="item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.400"><circle cx="7" cy="7" r="5.500"/><circle cx="7" cy="7" r="1.800" fill="currentColor"/></svg>My issues<span class="n">7</span></div>
+          <div class="item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.400"><path d="M2 3.500h10M2 7h10M2 10.500h6"/></svg>Views</div>
+          <div class="item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.400"><path d="M2 11.500l3.500-4 2.500 2 4-5.500"/></svg>Roadmap</div>
+          <div class="cap">Your teams</div>
+          <div class="item"><span class="sq" style="background:#5E6AD2"></span>Platform</div>
+          <div class="item sub">Issues<span class="n">64</span></div>
+          <div class="item sub on">Active sprint<span class="n">24</span></div>
+          <div class="item sub">Backlog<span class="n">118</span></div>
+          <div class="item sub">Sprints</div>
+          <div class="item"><span class="sq" style="background:#4EA8FF"></span>Mobile</div>
+          <div class="item"><span class="sq" style="background:#7C5CFF"></span>Growth</div>
+          <div class="item"><span class="sq" style="background:#4B4F58"></span>Design</div>
+          <div class="item newissue"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"><path d="M7 2.500v9M2.500 7h9"/></svg>New issue<kbd style="margin-left:auto">C</kbd></div>
+        </aside>
+
+        <div class="main">
+          <div class="bar">
+            <span class="crumb">Platform <span style="opacity:.5">/</span> <b>Sprint 24</b></span>
+            <div class="tabs"><span class="on">List</span><span>Board</span><span>Timeline</span></div>
+            <div class="tools">
+              <span class="chipbtn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round"><path d="M1.500 3h9M3.500 6h5M5 9h2"/></svg>Filter<kbd>F</kbd></span>
+              <span class="chipbtn">Group: Status</span>
+              <div class="stack"><span class="av a">MK</span><span class="av b">AL</span><span class="av c">RS</span><span class="av d">+4</span></div>
+            </div>
+          </div>
+          <div class="sprint">
+            <div><h4>Sprint 24</h4><div class="when">Oct 10 to Oct 21 · day 6 of 10</div></div>
+            <div>
+              <div class="meter"><i></i><i></i><i></i></div>
+              <div class="legend"><span><i style="background:#5E6AD2"></i>Done 17 pts</span><span><i style="background:#4EA8FF"></i>In review 4</span><span><i style="background:#7C5CFF"></i>In progress 8</span><span><i style="background:#4B4F58"></i>Todo 9</span></div>
+            </div>
+            <span class="ontrack"><i></i>On track for Friday</span>
+          </div>
+
+          <div class="group"><svg width="14" height="14"><use href="#s-prog"/></svg>In Progress <span>4</span><span class="plus">+</span></div>
+          <div class="row"><svg width="14" height="14"><use href="#pu"/></svg><span class="id">CAD-412</span><svg width="14" height="14"><use href="#s-prog"/></svg><span class="t">Webhook retries drop events after three attempts</span><span class="tags"><span class="tag"><i style="background:#7C5CFF"></i>Bug</span><span class="tag"><i style="background:#4EA8FF"></i>API</span></span><span class="pts">3</span><span class="due">Oct 18</span><span class="av a">MK</span></div>
+          <div class="row sel"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p3"/></svg><span class="id">CAD-398</span><svg width="14" height="14"><use href="#s-prog"/></svg><span class="t">Move sprint rollover to a background job</span><span class="tags"><span class="tag"><i style="background:#5E6AD2"></i>Performance</span></span><span class="pts">5</span><span class="due">Oct 19</span><span class="av b">AL</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p2"/></svg><span class="id">CAD-421</span><svg width="14" height="14"><use href="#s-prog"/></svg><span class="t">Keyboard shortcut for “Assign to me”</span><span class="tags"><span class="tag"><i style="background:#8A8F98"></i>Editor</span></span><span class="pts">1</span><span class="due">Oct 19</span><span class="av c">RS</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p2"/></svg><span class="id">CAD-407</span><svg width="14" height="14"><use href="#s-prog"/></svg><span class="t">Cache board queries per team</span><span class="tags"><span class="tag"><i style="background:#5E6AD2"></i>Performance</span></span><span class="pts">3</span><span class="due">Oct 20</span><span class="av e">JT</span></div>
+
+          <div class="group"><svg width="14" height="14"><use href="#s-rev"/></svg>In Review <span>3</span><span class="plus">+</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p3"/></svg><span class="id">CAD-389</span><svg width="14" height="14"><use href="#s-rev"/></svg><span class="t">Burndown ignores issues added after the sprint starts</span><span class="tags"><span class="tag"><i style="background:#7C5CFF"></i>Bug</span></span><span class="pts">2</span><span class="due">Oct 17</span><span class="av a">MK</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p2"/></svg><span class="id">CAD-415</span><svg width="14" height="14"><use href="#s-rev"/></svg><span class="t">Rate limit the public API at 600 requests a minute</span><span class="tags"><span class="tag"><i style="background:#4EA8FF"></i>API</span></span><span class="pts">3</span><span class="due">Oct 18</span><span class="av d">DN</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p1"/></svg><span class="id">CAD-402</span><svg width="14" height="14"><use href="#s-rev"/></svg><span class="t">Label chips fail contrast in the dark theme</span><span class="tags"><span class="tag"><i style="background:#8A8F98"></i>Design</span></span><span class="pts">1</span><span class="due">Oct 18</span><span class="av c">RS</span></div>
+
+          <div class="group"><svg width="14" height="14"><use href="#s-todo"/></svg>Todo <span>6</span><span class="plus">+</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p3"/></svg><span class="id">CAD-430</span><svg width="14" height="14"><use href="#s-todo"/></svg><span class="t">Map SAML groups to teams</span><span class="tags"><span class="tag"><i style="background:#4EA8FF"></i>Auth</span></span><span class="pts">5</span><span class="due">Oct 20</span><span class="av b">AL</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p2"/></svg><span class="id">CAD-426</span><svg width="14" height="14"><use href="#s-todo"/></svg><span class="t">Add a goals field to sprint planning</span><span class="tags"><span class="tag"><i style="background:#5E6AD2"></i>Planning</span></span><span class="pts">3</span><span class="due">Oct 20</span><span class="av e">JT</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p2"/></svg><span class="id">CAD-428</span><svg width="14" height="14"><use href="#s-todo"/></svg><span class="t">Timeline: drag an edge to change sprint dates</span><span class="tags"><span class="tag"><i style="background:#8A8F98"></i>Editor</span></span><span class="pts">3</span><span class="due">Oct 21</span><span class="av c">RS</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p1"/></svg><span class="id">CAD-424</span><svg width="14" height="14"><use href="#s-todo"/></svg><span class="t">Import estimates from CSV</span><span class="tags"><span class="tag"><i style="background:#8A8F98"></i>Import</span></span><span class="pts">2</span><span class="due">Oct 21</span><span class="av d">DN</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p1"/></svg><span class="id">CAD-419</span><svg width="14" height="14"><use href="#s-todo"/></svg><span class="t">Show blocked issues at the top of each group</span><span class="tags"><span class="tag"><i style="background:#5E6AD2"></i>Planning</span></span><span class="pts">2</span><span class="due">Oct 21</span><span class="av a">MK</span></div>
+          <div class="row"><svg width="14" height="14" style="color:#C9CCD1"><use href="#p1"/></svg><span class="id">CAD-433</span><svg width="14" height="14"><use href="#s-todo"/></svg><span class="t">Archive completed sprints after 90 days</span><span class="tags"><span class="tag"><i style="background:#8A8F98"></i>Cleanup</span></span><span class="pts">1</span><span class="due">Oct 21</span><span class="av e">JT</span></div>
+          <div class="group"><svg width="14" height="14"><use href="#s-done"/></svg>Done <span>11</span><span class="plus">+</span></div>
+        </div>
+
+        <aside class="detail">
+          <h5><span>Burndown</span><span>38 pts scope</span></h5>
+          <svg class="burn" viewBox="0 0 236 132" aria-hidden="true">
+            <defs><linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E6AD2" stop-opacity=".45"/><stop offset="1" stop-color="#5E6AD2" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="rgba(255,255,255,.07)" stroke-width="1"><path d="M0 12.500H236M0 46.500H236M0 80.500H236M0 114.500H236"/></g>
+            <path d="M0 12L236 114" stroke="#8A8F98" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+            <path d="M0 12H26V20H52V20H78V36H104V52H130V69L130 114H0Z" fill="url(#bf)"/>
+            <path d="M0 12H26V20H52H78V36H104V52H130V69" fill="none" stroke="#7C83E6" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M130.500 4V114" stroke="#4EA8FF" stroke-width="1" stroke-dasharray="2 3"/>
+            <circle cx="130" cy="69" r="3.500" fill="#101113" stroke="#F7F8F8" stroke-width="1.500"/>
+            <g font-family="Inter, sans-serif" font-size="9" fill="#8A8F98"><text x="0" y="128">Oct 10</text><text x="118" y="128" fill="#C9CCD1">Today</text><text x="206" y="128">Oct 21</text></g>
+          </svg>
+          <div class="kv"><div><b>17</b><span>Done</span></div><div><b>21</b><span>Left</span></div><div><b>4.2</b><span>Pts a day</span></div></div>
+          <h5><span>Assignees</span><span>Points</span></h5>
+          <div class="who"><span class="av a">MK</span><span>M. Kessler</span><span class="mini"><i style="width:80%"></i></span><span class="v">10</span></div>
+          <div class="who"><span class="av b">AL</span><span>A. Lindqvist</span><span class="mini"><i style="width:72%"></i></span><span class="v">9</span></div>
+          <div class="who"><span class="av c">RS</span><span>R. Sato</span><span class="mini"><i style="width:56%"></i></span><span class="v">7</span></div>
+          <div class="who"><span class="av e">JT</span><span>J. Tamm</span><span class="mini"><i style="width:56%"></i></span><span class="v">7</span></div>
+          <div class="who"><span class="av d">DN</span><span>D. Nwosu</span><span class="mini"><i style="width:40%"></i></span><span class="v">5</span></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos">
+  <div class="wrap">
+    <p>Product and engineering teams at 4,000 companies plan their week in Cadence</p>
+    <div class="rowl">
+      <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="2.500"/></svg>Halden</span>
+      <span><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 16L9 2l7 14z" fill="currentColor"/></svg>Vantry</span>
+      <span><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="2" width="6" height="14" fill="currentColor"/><rect x="10" y="7" width="6" height="9" fill="currentColor"/></svg>Brightloop</span>
+      <span><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 9h14M9 2v14" stroke="currentColor" stroke-width="3"/></svg>Parcelle</span>
+      <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="6" cy="9" r="5" fill="currentColor"/><circle cx="12" cy="9" r="5" fill="currentColor" opacity=".6"/></svg>Kestrel</span>
+      <span><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 2h14v14H2z" fill="none" stroke="currentColor" stroke-width="2.500"/></svg>Monolith</span>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <h2>Opinionated about how good teams work</h2>
+    <p>Cadence has a point of view. Sprints are short. Issues have one owner. Scope is visible to everyone.</p>
+    <div class="cards">
+      <div class="card"><h3>Sprints</h3><p>Two weeks by default. Unfinished work rolls into the next one, with a note on why.</p></div>
+      <div class="card"><h3>Triage</h3><p>New issues land in one inbox per team. Accept, assign or decline in one keystroke.</p><div class="keys"><kbd>1</kbd> Accept <kbd>2</kbd> Assign <kbd>3</kbd> Decline</div></div>
+      <div class="card"><h3>Roadmap</h3><p>Projects sit on a timeline built from real sprint data, so the dates move when the work does.</p></div>
+      <div class="card"><h3>Commands</h3><p>Every action has a shortcut. Open the command menu and type what you want.</p><div class="keys"><kbd>⌘</kbd><kbd>K</kbd> Command menu</div></div>
+      <div class="card"><h3>Estimates</h3><p>Points, shirt sizes or none. Cadence learns each team's pace and flags a sprint that is overbooked.</p></div>
+      <div class="card"><h3>Sync</h3><p>Changes reach every open window in under 50ms. Works offline and catches up later.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <h2>Shipped this month</h2>
+    <p>We release every week. Here are the last four.</p>
+    <div class="log">
+      <a href="#"><time>Oct 14, 2022</time><span class="v">2022.41</span><span>Sprints 2.0: automatic rollover and sprint goals</span><span class="go">›</span></a>
+      <a href="#"><time>Oct 7, 2022</time><span class="v">2022.40</span><span>Timeline view for projects</span><span class="go">›</span></a>
+      <a href="#"><time>Sep 30, 2022</time><span class="v">2022.39</span><span>CSV import, and list rendering that is 2x faster</span><span class="go">›</span></a>
+      <a href="#"><time>Sep 23, 2022</time><span class="v">2022.38</span><span>SAML sign-in and audit log export</span><span class="go">›</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Find your team's rhythm</h2>
+    <p>Free for teams of up to 10. Set up takes about five minutes.</p>
+    <div class="cta"><a class="btn white" href="#">Get started</a><a class="btn ghost" href="#">See the changelog</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2022 Cadence Labs, Inc.</span><span>Features · Changelog · Pricing · Docs · Status · Privacy</span></div></footer>
+</body>
+</html>

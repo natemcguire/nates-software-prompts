@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notewell. Notes and reminders.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:20px;color:rgba(0,0,0,.87);background:#FAFAFA;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg.i{width:24px;height:24px;fill:currentColor;display:block;flex:none}
+:focus{outline:2px solid #FF4081;outline-offset:2px}
+.z2{box-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 3px 1px -2px rgba(0,0,0,.2),0 1px 5px 0 rgba(0,0,0,.12)}
+.z4{box-shadow:0 4px 5px 0 rgba(0,0,0,.14),0 1px 10px 0 rgba(0,0,0,.12),0 2px 4px -1px rgba(0,0,0,.2)}
+.z6{box-shadow:0 6px 10px 0 rgba(0,0,0,.14),0 1px 18px 0 rgba(0,0,0,.12),0 3px 5px -1px rgba(0,0,0,.2)}
+
+/* header sheet */
+.sheet{position:relative;background:#3F51B5;color:#fff;height:408px;z-index:2}
+.appbar{height:64px;display:flex;align-items:center;padding:0 24px}
+.appbar .ttl{font-size:20px;font-weight:500;margin-left:32px;letter-spacing:.1px}
+.appbar nav{margin-left:auto;display:flex;align-items:center}
+.appbar nav a.t{height:36px;line-height:36px;padding:0 16px;font-size:14px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;border-radius:2px}
+.appbar nav a.ic{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.appbar nav a.t.on{box-shadow:inset 0 -2px 0 #FF4081;border-radius:0;height:64px;line-height:64px}
+.col{position:relative;max-width:1184px;margin:0 auto;padding:0 24px}
+.sheet .col{height:344px}
+.intro{position:absolute;left:24px;bottom:56px;width:540px}
+.intro .over{font-size:14px;font-weight:500;color:rgba(255,255,255,.7);letter-spacing:.1px}
+.intro h1{margin-top:12px;font-size:34px;line-height:40px;font-weight:400}
+.intro p{margin-top:16px;font-size:16px;line-height:24px;color:rgba(255,255,255,.78);max-width:500px}
+.btns{margin-top:28px;display:flex;align-items:center}
+.btn{position:relative;overflow:hidden;display:inline-block;height:36px;min-width:88px;padding:0 16px;border:0;border-radius:2px;font:500 14px/36px Roboto,Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-align:center;cursor:pointer;background:none;color:inherit;transition:box-shadow .2s cubic-bezier(.4,0,.2,1),background .2s cubic-bezier(.4,0,.2,1)}
+.btn.raised{background:#FF4081;color:#fff}
+.btn.raised:hover{box-shadow:0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12),0 5px 5px -3px rgba(0,0,0,.2)}
+.btn.flat:hover{background:rgba(153,153,153,.2)}
+.btns .btn+.btn{margin-left:8px}
+.intro small{display:block;margin-top:16px;font-size:12px;line-height:16px;color:rgba(255,255,255,.7)}
+.art{position:absolute;right:112px;bottom:0;width:500px;height:320px;display:block}
+.fab{position:absolute;right:48px;bottom:-28px;width:56px;height:56px;border-radius:50%;background:#FF4081;color:#fff;display:flex;align-items:center;justify-content:center;z-index:3;overflow:hidden;transition:box-shadow .25s cubic-bezier(.4,0,.2,1)}
+.fab:hover{box-shadow:0 12px 17px 2px rgba(0,0,0,.14),0 5px 22px 4px rgba(0,0,0,.12),0 7px 8px -4px rgba(0,0,0,.2)}
+.ink{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);pointer-events:none;animation:ink .5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ink{to{transform:scale(1);opacity:0}}
+
+/* cards */
+.sub{height:56px;display:flex;align-items:center;font-size:14px;font-weight:500;color:rgba(0,0,0,.54)}
+.sub span{margin-left:auto;margin-right:120px;display:flex;align-items:center;font-weight:400}
+.sub span svg{margin-left:16px}
+.grid{display:flex;align-items:flex-start;margin:0 -8px}
+.grid>div{flex:1;padding:0 8px;min-width:0}
+.card{background:#fff;border-radius:2px;margin-bottom:16px;overflow:hidden}
+.card .pad{padding:16px 16px 8px}
+.card h2{font-size:20px;line-height:28px;font-weight:500}
+.card h2+p{margin-top:4px}
+.card p{color:rgba(0,0,0,.54)}
+.checks{list-style:none;margin-top:8px}
+.checks li{display:flex;align-items:center;height:32px}
+.checks svg{margin-right:16px;color:rgba(0,0,0,.54)}
+.checks li.done{color:rgba(0,0,0,.38);text-decoration:line-through}
+.checks li.done svg{color:#3F51B5}
+.chip{display:inline-flex;align-items:center;height:24px;margin:8px 0 8px;padding:0 8px 0 4px;border-radius:2px;background:rgba(0,0,0,.08);font-size:12px;color:rgba(0,0,0,.87)}
+.chip svg{width:16px;height:16px;margin-right:4px;color:rgba(0,0,0,.54)}
+.acts{display:flex;align-items:center;height:52px;padding:0 8px;border-top:1px solid rgba(0,0,0,.12)}
+.acts .btn{min-width:64px;padding:0 8px}
+.acts .btn.p{color:#3F51B5}
+.acts .btn.a{color:#FF4081}
+.acts .sp{margin-left:auto;display:flex;color:rgba(0,0,0,.54)}
+.acts .sp a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.media{display:block;width:100%;height:auto}
+.list{list-style:none}
+.list .hd{height:48px;line-height:48px;padding:0 16px;font-weight:500;color:rgba(0,0,0,.54)}
+.list li.it{display:flex;align-items:center;height:72px;padding:0 16px;position:relative}
+.list li.it+li.it:before{content:"";position:absolute;left:72px;right:0;top:0;height:1px;background:rgba(0,0,0,.12)}
+.av{width:40px;height:40px;border-radius:50%;background:#3F51B5;color:#fff;display:flex;align-items:center;justify-content:center;margin-right:16px;flex:none}
+.av.a{background:#FF4081}
+.it b{display:block;font-size:16px;line-height:24px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it div span{display:block;color:rgba(0,0,0,.54)}
+.it div{min-width:0}
+.field{position:relative;margin-top:20px;padding-top:16px}
+.field label{position:absolute;left:0;top:0;font-size:12px;line-height:16px;color:#3F51B5}
+.field input{display:block;width:100%;height:32px;border:0;border-bottom:2px solid #3F51B5;background:none;font:400 16px/24px Roboto,Arial,sans-serif;color:rgba(0,0,0,.87);padding:0 0 6px;outline:0;border-radius:0}
+.field input::placeholder{color:rgba(0,0,0,.38)}
+.field input:focus{border-bottom-color:#FF4081}
+.field small{display:block;margin-top:8px;font-size:12px;line-height:16px;color:rgba(0,0,0,.54)}
+.card form .btn{margin:20px 0 16px}
+.tag{display:inline-block;height:20px;line-height:20px;padding:0 8px;margin:8px 4px 8px 0;border-radius:2px;background:#FF4081;color:#fff;font-size:12px;font-weight:500}
+.tag.p{background:#3F51B5}
+
+/* below */
+.band{margin-top:32px;background:#fff;border-top:1px solid rgba(0,0,0,.12)}
+.band .col{padding-top:56px;padding-bottom:64px}
+.band h2{font-size:24px;line-height:32px;font-weight:400}
+.three{display:flex;margin:32px -8px 0}
+.three div{flex:1;padding:0 8px}
+.three .av{margin-bottom:16px}
+.three h3{font-size:16px;line-height:24px;font-weight:500}
+.three p{margin-top:4px;color:rgba(0,0,0,.54);max-width:320px}
+footer{background:#303F9F;color:rgba(255,255,255,.78);font-size:12px}
+footer .col{height:64px;display:flex;align-items:center;justify-content:space-between}
+
+@media (max-width:1100px){.art{display:none}.grid{flex-wrap:wrap}.grid>div{flex:0 0 50%}}
+@media (max-width:640px){
+  .appbar{height:56px;padding:0 16px}.appbar nav a.t{display:none}
+  .sheet{height:auto}.sheet .col{height:auto;padding:24px 16px 56px}
+  .intro{position:static;width:auto}
+  .fab{right:16px}
+  .col{padding:0 16px}
+  .grid>div{flex:0 0 100%}
+  .sub span{display:none}
+  .three{flex-direction:column}.three div{margin-bottom:24px}
+  footer .col{height:auto;padding:16px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.910 3 9.5 5.910 16 9.5 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19l-4.990-5zm-6 0C7.010 14 5 11.990 5 9.5S7.010 5 9.5 5 14 7.010 14 9.500 11.990 14 9.500 14z"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></symbol>
+  <symbol id="boxed" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="alarm" viewBox="0 0 24 24"><path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.970 0-9 4.030-9 9s4.020 9 9 9c4.970 0 9-4.030 9-9s-4.030-9-9-9zm0 16c-3.870 0-7-3.130-7-7s3.130-7 7-7 7 3.130 7 7-3.130 7-7 7z"/></symbol>
+  <symbol id="place" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></symbol>
+  <symbol id="call" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></symbol>
+  <symbol id="work" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M4 11h5V5H4v6zm0 7h5v-6H4v6zm6 0h5v-6h-5v6zm6 0h5v-6h-5v6zm-6-7h5V5h-5v6zm6-6v6h5V5h-5z"/></symbol>
+  <symbol id="devices" viewBox="0 0 24 24"><path d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"/></symbol>
+</svg>
+
+<header class="sheet z4">
+  <div class="appbar">
+    <a href="#top" aria-label="Menu"><svg class="i"><use href="#menu"/></svg></a>
+    <span class="ttl">Notewell</span>
+    <nav>
+      <a class="t on" href="#top">Overview</a>
+      <a class="t" href="#how">How it works</a>
+      <a class="t" href="#how">Download</a>
+      <a class="t" href="#start">Sign in</a>
+      <a class="ic" href="#top" aria-label="Search"><svg class="i"><use href="#search"/></svg></a>
+      <a class="ic" href="#top" aria-label="More"><svg class="i"><use href="#more"/></svg></a>
+    </nav>
+  </div>
+  <div class="col" id="top">
+    <div class="intro">
+      <div class="over">Notes and reminders</div>
+      <h1>Notes that come back when you need them</h1>
+      <p>Write a note or a list once. Notewell brings it back at the right time or the right place, on the web and on your phone.</p>
+      <div class="btns">
+        <a class="btn raised z2 rip" href="#start">Get started</a>
+        <a class="btn flat rip" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <svg class="art" viewBox="0 0 500 320" role="img" aria-label="Illustration: a browser window and a phone showing the same notes, with an alarm clock beside them.">
+      <defs>
+        <filter id="e2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".26"/></filter>
+        <filter id="e6" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".3"/></filter>
+        <clipPath id="floor"><rect width="500" height="320"/></clipPath>
+      </defs>
+      <g clip-path="url(#floor)">
+        <circle cx="262" cy="222" r="214" fill="#303F9F"/>
+        <!-- browser sheet -->
+        <g filter="url(#e2)">
+          <rect x="84" y="62" width="332" height="270" rx="2" fill="#FAFAFA"/>
+          <rect x="84" y="62" width="332" height="38" rx="2" fill="#C5CAE9"/>
+          <rect x="84" y="80" width="332" height="20" fill="#C5CAE9"/>
+        </g>
+        <circle cx="102" cy="81" r="5" fill="#7986CB"/><circle cx="118" cy="81" r="5" fill="#7986CB"/><circle cx="134" cy="81" r="5" fill="#7986CB"/>
+        <rect x="152" y="72" width="212" height="18" rx="2" fill="#fff"/>
+        <rect x="84" y="100" width="332" height="34" fill="#3F51B5"/>
+        <rect x="98" y="113" width="14" height="2" fill="#fff"/><rect x="98" y="117" width="14" height="2" fill="#fff"/><rect x="98" y="121" width="14" height="2" fill="#fff"/>
+        <rect x="124" y="113" width="62" height="8" rx="1" fill="#fff"/>
+        <g filter="url(#e2)">
+          <rect x="98" y="148" width="92" height="104" rx="2" fill="#fff"/>
+          <rect x="200" y="148" width="92" height="72" rx="2" fill="#fff"/>
+          <rect x="302" y="148" width="100" height="130" rx="2" fill="#fff"/>
+          <rect x="200" y="230" width="92" height="110" rx="2" fill="#fff"/>
+          <rect x="98" y="262" width="92" height="80" rx="2" fill="#fff"/>
+        </g>
+        <rect x="108" y="158" width="50" height="7" fill="#212121"/>
+        <rect x="108" y="174" width="9" height="9" fill="#3F51B5"/><rect x="123" y="176" width="52" height="5" fill="#BDBDBD"/>
+        <rect x="108" y="190" width="9" height="9" fill="#3F51B5"/><rect x="123" y="192" width="40" height="5" fill="#BDBDBD"/>
+        <rect x="108.750" y="206.750" width="7.500" height="7.500" fill="none" stroke="#757575" stroke-width="1.5"/><rect x="123" y="208" width="56" height="5" fill="#BDBDBD"/>
+        <rect x="108.750" y="222.750" width="7.500" height="7.500" fill="none" stroke="#757575" stroke-width="1.5"/><rect x="123" y="224" width="34" height="5" fill="#BDBDBD"/>
+        <rect x="200" y="148" width="92" height="34" rx="2" fill="#FF4081"/>
+        <rect x="210" y="192" width="56" height="7" fill="#212121"/><rect x="210" y="205" width="70" height="5" fill="#BDBDBD"/>
+        <rect x="312" y="158" width="60" height="7" fill="#212121"/>
+        <rect x="312" y="174" width="78" height="5" fill="#BDBDBD"/><rect x="312" y="185" width="78" height="5" fill="#BDBDBD"/><rect x="312" y="196" width="50" height="5" fill="#BDBDBD"/>
+        <rect x="312" y="212" width="46" height="14" rx="2" fill="#C5CAE9"/>
+        <rect x="210" y="240" width="44" height="7" fill="#212121"/><rect x="210" y="254" width="70" height="5" fill="#BDBDBD"/><rect x="210" y="265" width="60" height="5" fill="#BDBDBD"/>
+        <rect x="108" y="272" width="56" height="7" fill="#212121"/><rect x="108" y="286" width="70" height="5" fill="#BDBDBD"/>
+        <!-- phone -->
+        <g filter="url(#e6)">
+          <rect x="356" y="118" width="118" height="232" rx="10" fill="#212121"/>
+        </g>
+        <rect x="364" y="142" width="102" height="190" fill="#FAFAFA"/>
+        <rect x="364" y="142" width="102" height="8" fill="#303F9F"/>
+        <rect x="364" y="150" width="102" height="26" fill="#3F51B5"/>
+        <rect x="372" y="159" width="10" height="1.600" fill="#fff"/><rect x="372" y="162.200" width="10" height="1.600" fill="#fff"/><rect x="372" y="165.400" width="10" height="1.600" fill="#fff"/>
+        <rect x="390" y="159" width="40" height="7" rx="1" fill="#fff"/>
+        <rect x="398" y="128" width="34" height="4" rx="2" fill="#424242"/>
+        <g filter="url(#e2)">
+          <rect x="370" y="184" width="90" height="58" rx="2" fill="#fff"/>
+          <rect x="370" y="250" width="90" height="44" rx="2" fill="#fff"/>
+          <rect x="370" y="302" width="90" height="40" rx="2" fill="#fff"/>
+        </g>
+        <rect x="378" y="192" width="44" height="6" fill="#212121"/>
+        <rect x="378" y="205" width="7" height="7" fill="#3F51B5"/><rect x="390" y="206" width="48" height="4" fill="#BDBDBD"/>
+        <rect x="378" y="217" width="7" height="7" fill="#3F51B5"/><rect x="390" y="218" width="36" height="4" fill="#BDBDBD"/>
+        <rect x="378.600" y="229.600" width="5.800" height="5.800" fill="none" stroke="#757575" stroke-width="1.2"/><rect x="390" y="230" width="52" height="4" fill="#BDBDBD"/>
+        <rect x="370" y="250" width="5" height="44" fill="#FF4081"/>
+        <rect x="383" y="258" width="50" height="6" fill="#212121"/><rect x="383" y="270" width="66" height="4" fill="#BDBDBD"/><rect x="383" y="279" width="40" height="4" fill="#BDBDBD"/>
+        <rect x="378" y="310" width="40" height="6" fill="#212121"/>
+        <!-- alarm clock -->
+        <g transform="translate(0 22)">
+        <g filter="url(#e6)">
+          <path d="M42 300l12-26h16l-12 26zM138 300l-12-26h-16l12 26z" fill="#303F9F"/>
+          <circle cx="56" cy="184" r="20" fill="#FF4081"/><circle cx="124" cy="184" r="20" fill="#FF4081"/>
+          <rect x="84" y="160" width="12" height="18" rx="2" fill="#C5CAE9"/>
+          <circle cx="90" cy="236" r="60" fill="#FF4081"/>
+        </g>
+        <circle cx="90" cy="236" r="46" fill="#fff"/>
+        <path d="M90 196v6M90 270v6M50 236h6M124 236h6" stroke="#BDBDBD" stroke-width="3"/>
+        <path d="M90 236V208M90 236l22 13" fill="none" stroke="#303F9F" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="90" cy="236" r="5" fill="#303F9F"/>
+        </g>
+      </g>
+    </svg>
+
+    <a class="fab z6 rip" href="#start" aria-label="New note"><svg class="i"><use href="#add"/></svg></a>
+  </div>
+</header>
+
+<main class="col">
+  <div class="sub">Your notes, Wednesday, August 20<span>4 notes, 3 reminders<svg class="i"><use href="#grid"/></svg><svg class="i"><use href="#list"/></svg></span></div>
+  <div class="grid">
+    <div>
+      <article class="card z2">
+        <div class="pad">
+          <h2>Pack for Lisbon</h2>
+          <ul class="checks">
+            <li class="done"><svg class="i"><use href="#boxed"/></svg>Passport and tickets</li>
+            <li class="done"><svg class="i"><use href="#boxed"/></svg>Phone charger</li>
+            <li><svg class="i"><use href="#box"/></svg>Sunscreen</li>
+            <li><svg class="i"><use href="#box"/></svg>Ask Priya to water the plants</li>
+          </ul>
+          <span class="chip"><svg class="i"><use href="#alarm"/></svg>Fri, Aug 22, 6:00 PM</span>
+        </div>
+        <div class="acts">
+          <a class="btn flat p rip" href="#start">Add item</a>
+          <span class="sp"><a href="#start" aria-label="Share"><svg class="i"><use href="#share"/></svg></a><a href="#start" aria-label="More"><svg class="i"><use href="#more"/></svg></a></span>
+        </div>
+      </article>
+      <article class="card z2">
+        <div class="pad">
+          <h2>Gift ideas for Dad</h2>
+          <p>A proper rain jacket. The second book in that sailing series. New strings for the old guitar.</p>
+          <span class="tag p">Family</span>
+        </div>
+      </article>
+    </div>
+
+    <div>
+      <article class="card z2">
+        <svg class="media" viewBox="0 0 272 153" role="img" aria-label="Map of a few city blocks with a pin on Alder Street and a circle around it showing where the reminder will go off.">
+          <rect width="272" height="153" fill="#EEEEEE"/>
+          <g fill="#E0E0E0">
+            <rect x="-6" y="-8" width="78" height="52"/><rect x="88" y="-8" width="66" height="52"/><rect x="170" y="-8" width="110" height="52"/>
+            <rect x="-6" y="60" width="78" height="44"/><rect x="88" y="60" width="66" height="44"/><rect x="170" y="60" width="50" height="44"/><rect x="236" y="60" width="44" height="44"/>
+            <rect x="-6" y="120" width="78" height="40"/><rect x="88" y="120" width="132" height="40"/><rect x="236" y="120" width="44" height="40"/>
+          </g>
+          <rect x="170" y="-8" width="110" height="52" fill="#C5CAE9"/>
+          <path d="M-10 150L282 12" stroke="#fff" stroke-width="11"/>
+          <path d="M30 153V112h50V52h82" fill="none" stroke="#3F51B5" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>
+          <circle cx="30" cy="140" r="5" fill="#fff" stroke="#3F51B5" stroke-width="3"/>
+          <circle cx="162" cy="52" r="34" fill="#FF4081" opacity=".2"/>
+          <circle cx="162" cy="52" r="34" fill="none" stroke="#FF4081" stroke-width="1"/>
+          <g transform="translate(144 20) scale(1.5)" fill="#FF4081"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></g>
+          <text x="96" y="94" font-family="Roboto,Arial,sans-serif" font-size="9" fill="#757575">Alder Street</text>
+          <text x="196" y="22" font-family="Roboto,Arial,sans-serif" font-size="9" fill="#5C6BC0">Mill Park</text>
+        </svg>
+        <div class="pad" style="padding-bottom:16px">
+          <h2>Pick up the dry cleaning</h2>
+          <p>Reminds you when you get to Alder Street. The ticket number is 0417.</p>
+        </div>
+        <div class="acts">
+          <a class="btn flat a rip" href="#start">Done</a>
+          <a class="btn flat p rip" href="#start">Snooze</a>
+        </div>
+      </article>
+      <article class="card z2">
+        <div class="pad">
+          <h2>Book club</h2>
+          <p>Chapters 9 to 14 by Thursday.</p>
+        </div>
+      </article>
+    </div>
+
+    <div>
+      <article class="card z2">
+        <ul class="list">
+          <li class="hd">Reminders today</li>
+          <li class="it"><span class="av"><svg class="i"><use href="#call"/></svg></span><div><b>Call the dentist</b><span>9:30 AM</span></div></li>
+          <li class="it"><span class="av"><svg class="i"><use href="#mail"/></svg></span><div><b>Send the invoice to Harlow</b><span>2:00 PM</span></div></li>
+          <li class="it"><span class="av a"><svg class="i"><use href="#work"/></svg></span><div><b>Buy oat milk</b><span>When you leave work</span></div></li>
+        </ul>
+        <div class="acts">
+          <a class="btn flat p rip" href="#start">Add reminder</a>
+        </div>
+      </article>
+      <article class="card z2">
+        <div class="pad">
+          <h2>Wi-Fi at the cabin</h2>
+          <p>Network: Pinecone. The password is on the fridge.</p>
+        </div>
+      </article>
+    </div>
+
+    <div>
+      <article class="card z2" id="start">
+        <form class="pad" action="#start" onsubmit="return false">
+          <h2>Try it with your own notes</h2>
+          <p>Free for personal use on the web and on your phone.</p>
+          <div class="field">
+            <label for="em">Email address</label>
+            <input id="em" type="email" placeholder="name@example.com" autocomplete="email">
+            <small>We send one sign-in link. There is no password to remember.</small>
+          </div>
+          <button class="btn raised z2 rip" type="submit">Get started</button>
+        </form>
+      </article>
+      <article class="card z2">
+        <div class="pad">
+          <h2>Talk outline</h2>
+          <p>Open with the story about the lost keys. Three points. Finish five minutes early.</p>
+          <span class="tag">Work</span><span class="tag p">Thursday</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<section class="band" id="how">
+  <div class="col">
+    <h2>How it works</h2>
+    <div class="three">
+      <div><span class="av"><svg class="i"><use href="#add"/></svg></span><h3>Write it once</h3><p>Type a note, tick a list or paste a link. Notewell saves as you type.</p></div>
+      <div><span class="av"><svg class="i"><use href="#alarm"/></svg></span><h3>Pick a time or a place</h3><p>Add a reminder to any note. Choose a time, or a place such as home or work.</p></div>
+      <div><span class="av a"><svg class="i"><use href="#devices"/></svg></span><h3>Find it everywhere</h3><p>Your notes stay in step between the web client and the phone client.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="col"><span>© 2014 Notewell</span><span>Help · Privacy · Terms</span></div></footer>
+
+<script>
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.rip');if(!t)return;
+  var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');
+  s.className='ink';s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  t.appendChild(s);setTimeout(function(){s.remove()},520);
+});
+</script>
+</body>
+</html>

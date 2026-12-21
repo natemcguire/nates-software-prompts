@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ferrite(1): a job queue for agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #F4F1EA; --ink: #111111; --acc: #FF4F00; }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  html { background: var(--paper); }
+  body { color: var(--ink); font: 400 14px/1.5 "Geist Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, monospace; -webkit-font-smoothing: antialiased; padding: 20px 64px 0; }
+  a, button { color: inherit; font: inherit; background: none; border: 0; cursor: pointer; text-decoration: none; }
+  a.b:hover, button.b:hover, a.b:focus-visible, button.b:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  pre { font: inherit; line-height: 1.2; white-space: pre; overflow-x: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .a { color: var(--acc); }
+  .p { color: var(--acc); }
+  .inv { background: var(--ink); color: var(--paper); }
+  .dim { color: #5c5a55; }
+
+  .top { display: flex; justify-content: space-between; text-transform: uppercase; }
+  .top nav { display: flex; gap: 2ch; }
+  .hr { overflow: hidden; white-space: nowrap; line-height: 1.2; height: 17px; }
+
+  .cols { display: grid; grid-template-columns: 80ch 68ch; justify-content: space-between; margin-top: 18px; }
+  .logo { font-weight: 400; }
+  h1 { font: 400 64px/.86 "VT323", "Geist Mono", monospace; letter-spacing: 0; margin-top: 26px; text-transform: lowercase; }
+  h1 .a { color: var(--acc); }
+  .lede { margin-top: 18px; max-width: 76ch; }
+  h2 { font: inherit; font-weight: 500; text-transform: uppercase; margin-top: 26px; }
+  h2 + pre, h2 + ul, h2 + .fig { margin-top: 6px; }
+  .btns { display: flex; gap: 2ch; margin-top: 10px; }
+  .cur { color: var(--acc); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cur { animation: none; } }
+  pre.sh { line-height: 1.5; }
+
+  .fig { border: 1px solid var(--ink); line-height: 0; position: relative; }
+  .fig canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .cap { display: flex; justify-content: space-between; margin-top: 6px; }
+  ul.log { list-style: none; }
+  ul.log li { display: grid; grid-template-columns: 7ch 12ch 1fr; }
+
+  .more { margin-top: 72px; max-width: 80ch; padding-bottom: 40px; }
+  footer { margin: 0 -64px; padding: 6px 64px; background: var(--ink); color: var(--paper); display: flex; justify-content: space-between; text-transform: uppercase; }
+
+  @media (max-width: 1340px) {
+    body { padding: 16px 16px 0; }
+    .cols { grid-template-columns: 1fr; gap: 28px; }
+    h1 { font-size: 30px; }
+    .logo { font-size: 6.4px; }
+    .top nav a:not(:last-child) { display: none; }
+    ul.log li { grid-template-columns: 7ch 1fr; } ul.log li span:nth-child(2) { display: none; }
+    footer { margin: 0 -16px; padding: 6px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span>ferrite(1)</span>
+  <nav aria-label="main"><a class="b" href="#docs">[docs]</a><a class="b" href="#changelog">[changelog]</a><a class="b" href="#source">[source]</a><a class="b" href="#install">[install]</a></nav>
+  <span>v0.9.2 <span class="a">■</span> stable</span>
+</header>
+<div class="hr" aria-hidden="true">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</div>
+
+<div class="cols">
+  <main>
+    <pre class="logo" aria-hidden="true">███████╗███████╗██████╗ ██████╗ ██╗████████╗███████╗
+██╔════╝██╔════╝██╔══██╗██╔══██╗██║╚══██╔══╝██╔════╝
+█████╗  █████╗  ██████╔╝██████╔╝██║   ██║   █████╗
+██╔══╝  ██╔══╝  ██╔══██╗██╔══██╗██║   ██║   ██╔══╝
+██║     ███████╗██║  ██║██║  ██║██║   ██║   ███████╗
+╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝   ╚═╝   ╚══════╝</pre>
+    <p class="sr">ferrite</p>
+    <h1>a job queue for agents<br>that live in the terminal<span class="a">_</span></h1>
+    <p class="lede">ferrite is a terminal-first job queue for ai agents. one 9 mb binary, one sqlite file, no broker. jobs survive restarts, retries are explicit, and every step is a line in a log you can grep.</p>
+
+    <h2 id="install">[0] install</h2>
+    <pre>┌─ install ────────────────────────────────────────────────────────────────────┐
+│ <span class="p">$</span> <span id="cmd">curl -fsSL ferrite.example | sh</span><span class="cur" aria-hidden="true">█</span>                                  <button class="b" id="copy" type="button" aria-label="copy the install command">[ copy ]</button> │
+└──────────────────────────────────────────────────────────────────────────────┘</pre>
+    <div class="btns"><a class="b" href="#docs">[ read the docs ]</a><a class="b" href="#source">[ view source ]</a><span class="dim">linux, macos. x86_64, arm64.</span></div>
+
+    <h2>[1] quickstart</h2>
+    <pre class="sh"><span class="p">$</span> ferrite init                                   <span class="dim"># creates ./ferrite.db</span>
+<span class="p">$</span> ferrite push "summarize ./reports/q3-*.pdf" --retries 3
+<span class="p">$</span> ferrite work --concurrency 8                  <span class="dim"># leases jobs to your agents</span>
+<span class="p">$</span> ferrite tail --json | grep failed</pre>
+
+    <h2>[2] queue</h2>
+    <pre>┌────────┬──────────────────────────────────┬────────────┬─────────┬───────────┐
+│ id     │ job                              │ state      │ tries   │ time      │
+├────────┼──────────────────────────────────┼────────────┼─────────┼───────────┤
+│ 0041   │ summarize ./reports/q3-*.pdf     │ done       │ 1/3     │ 12.4 s    │
+│ 0042   │ run tests, fix what fails        │ <span class="a">running</span>    │ 2/3     │ 98.1 s    │
+│ 0043   │ triage issues label:bug          │ leased     │ 1/3     │ 0.4 s     │
+│ 0044   │ draft release notes v0.9.3       │ queued     │ 0/3     │ -         │
+│ 0045   │ reindex docs/                    │ <span class="inv">failed</span>     │ 3/3     │ 44.0 s    │
+└────────┴──────────────────────────────────┴────────────┴─────────┴───────────┘</pre>
+    <p class="dim">5 jobs. 1 done, 1 running, 1 leased, 1 queued, 1 failed. press r to retry 0045.</p>
+  </main>
+
+  <aside>
+    <div class="fig"><canvas id="fig" width="272" height="186" role="img" aria-label="1-bit dithered render of a wound ferrite ring core. photo to shoot: a ferrite toroid with copper windings on a plain surface, hard side light."></canvas></div>
+    <div class="cap"><span>fig. 1  ferrite core, wound</span><span class="dim">1-bit, bayer 8x8, 272x186</span></div>
+
+    <h2>[3] how it works</h2>
+    <pre aria-hidden="true">  agent ──push──┐                           ┌──lease──&gt; worker.1
+  agent ──push──┤   ┌───────────────────┐   ├──lease──&gt; worker.2
+  cron  ──push──┼──&gt;│ ferrite.db        │───┼──lease──&gt; worker.3
+  http  ──push──┘   │ queue ▓▓▓▓▓▓░░░░░ │   └──lease──&gt; worker.n
+                    └─────────┬─────────┘
+                              └──&gt; log ──&gt; ferrite tail</pre>
+    <p class="sr">agents, cron and http push jobs into one sqlite file. workers lease jobs from it. every step is written to a log that ferrite tail prints.</p>
+
+    <h2 id="changelog">[4] changelog</h2>
+    <ul class="log">
+      <li><span>0.9.2</span><span class="dim">2025-10-28</span><span>leases renew on heartbeat. fixes lost jobs.</span></li>
+      <li><span>0.9.1</span><span class="dim">2025-10-09</span><span>ferrite tail --json.</span></li>
+      <li><span>0.9.0</span><span class="dim">2025-09-17</span><span>wal by default. push is 3.1x faster.</span></li>
+      <li><span>0.8.4</span><span class="dim">2025-08-30</span><span>arm64 builds. binary down to 9 mb.</span></li>
+    </ul>
+
+    <pre style="margin-top:22px">┌─ status ─────────────────────────────────────────────────────────┐
+│ <span class="a">■</span> queue ok   3 workers   p50 lease 4 ms   uptime 41 d 06 h       │
+└──────────────────────────────────────────────────────────────────┘</pre>
+  </aside>
+</div>
+
+<section class="more" id="docs">
+  <h2>[5] limits</h2>
+  <p>one machine. about 4,000 pushes per second on a laptop ssd. if you need more than one writer, ferrite is the wrong tool and the docs say which one is right.</p>
+  <h2 id="source">[6] license</h2>
+  <p>mit. no telemetry. no account.</p>
+</section>
+
+<footer><span>ferrite v0.9.2</span><span>queue ok / 3 workers / 0 stuck</span><span>ln 1, col 1</span></footer>
+
+<script>
+  document.getElementById('copy').onclick = function () {
+    var b = this;
+    navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function () {
+      b.textContent = '[ done ]'; setTimeout(function () { b.textContent = '[ copy ]'; }, 1200);
+    });
+  };
+  // fig. 1: ray-marched ring core, ordered dither to 1 bit
+  (function () {
+    var c = document.getElementById('fig'), W = c.width, H = c.height, g = c.getContext('2d');
+    var M = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+    var ca = Math.cos(1.02), sa = Math.sin(1.02), cb = Math.cos(.32), sb = Math.sin(.32);
+    function rot(p) { var y = p[1] * ca - p[2] * sa, z = p[1] * sa + p[2] * ca, x = p[0] * cb - y * sb; return [x, p[0] * sb + y * cb, z]; }
+    function torus(q) { var d = Math.hypot(q[0], q[2]) - 1; return Math.hypot(d, q[1] * .82) - .44; }
+    function sd(p) { return torus(rot(p)); }
+    function scene(p) { return Math.min(sd(p), p[1] + 1.28); }
+    var L = [-.55, .68, -.48];
+    var img = g.createImageData(W, H), d = img.data;
+    for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) {
+      var u = (i - W / 2) / (H / 2) * .92, v = -(j - H / 2) / (H / 2) * .92;
+      var o = [0, .55, -4.6], r = [u, v - .16, 1.9], n = Math.hypot(r[0], r[1], r[2]); r = [r[0] / n, r[1] / n, r[2] / n];
+      var t = 0, hit = 0, p;
+      for (var k = 0; k < 70; k++) { p = [o[0] + r[0] * t, o[1] + r[1] * t, o[2] + r[2] * t]; var s = scene(p); if (s < .002) { hit = 1; break; } t += s; if (t > 14) break; }
+      var b = .97 - Math.max(0, j / H - .1) * .12;
+      if (hit) {
+        var e = .002, f = scene(p);
+        var nx = scene([p[0] + e, p[1], p[2]]) - f, ny = scene([p[0], p[1] + e, p[2]]) - f, nz = scene([p[0], p[1], p[2] + e]) - f, nn = Math.hypot(nx, ny, nz);
+        var dif = Math.max(0, (nx * L[0] + ny * L[1] + nz * L[2]) / nn);
+        var sh = 1, st = .05;
+        for (var m = 0; m < 28; m++) { var h = scene([p[0] + L[0] * st, p[1] + L[1] * st, p[2] + L[2] * st]); sh = Math.min(sh, 7 * h / st); st += Math.max(h, .03); if (sh < .02 || st > 6) break; }
+        sh = Math.max(0, Math.min(1, sh));
+        if (sd(p) < .004) {
+          var q = rot(p), th = Math.atan2(q[2], q[0]);
+          b = .1 + .78 * dif * (.35 + .65 * sh);
+          if (th > -2.5 && th < 1.15) b = (Math.sin(th * 34) > -.15 ? .28 + .72 * dif * (.35 + .65 * sh) : .05);
+          else b = .06 + .5 * dif * (.35 + .65 * sh);
+          b += .5 * Math.pow(dif, 24) * sh;
+        } else {
+          b = (.5 + .46 * sh) * (1 - Math.min(1, t / 16) * .25);
+          if (t > 9) b = Math.max(b, .97 - (14 - t) * .012);
+        }
+      }
+      var ink = b < (M[(j & 7) * 8 + (i & 7)] + .5) / 64;
+      var a = (j * W + i) * 4;
+      d[a] = ink ? 17 : 244; d[a + 1] = ink ? 17 : 241; d[a + 2] = ink ? 17 : 234; d[a + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  })();
+</script>
+</body>
+</html>

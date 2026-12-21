@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wavelength: music, radio and podcasts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #FF0097; --tile: 168px; --gut: 12px; --pad: 72px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  body {
+    font-family: "Segoe WP", "Open Sans", "Segoe UI", sans-serif;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus, button:focus { outline: 2px solid #fff; outline-offset: 3px; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; font-weight: 300; }
+  ul { list-style: none; }
+  .dim { color: #9a9a9a; }
+
+  /* top row */
+  .top { display: flex; align-items: center; height: 76px; padding: 14px var(--pad) 0; }
+  .mark { width: 34px; height: 34px; margin-right: 34px; flex: none; }
+  .top nav a { font-size: 20px; margin-right: 30px; color: #9a9a9a; }
+  .top nav a.on { color: #fff; }
+  .top nav a:hover { color: #fff; }
+  .top .signin { font-size: 20px; color: var(--accent); margin-left: 18px; font-weight: 400; }
+
+  /* panorama title */
+  .title-wrap { overflow: hidden; white-space: nowrap; padding: 0 0 26px calc(var(--pad) - 9px); margin-bottom: -22px; }
+  .title { font-size: 152px; line-height: 1.12; letter-spacing: -4px; font-weight: 300; margin-top: -18px; }
+
+  .panorama {
+    display: flex;
+    gap: 48px;
+    padding: 0 var(--pad) 54px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .panorama::-webkit-scrollbar { display: none; }
+  .pano { flex: none; scroll-snap-align: start; scroll-margin-left: var(--pad); }
+  .pano > h2 { font-size: 40px; line-height: 54px; margin: 0 0 14px -2px; letter-spacing: -.5px; }
+
+  @keyframes turn-in { from { transform: translateX(120px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pano.turn { animation: turn-in .5s cubic-bezier(.1,.9,.2,1) both; }
+
+  /* intro section */
+  .intro { width: 320px; display: flex; flex-direction: column; height: calc(54px + 14px + 3 * var(--tile) + 2 * var(--gut)); }
+  .intro p.lead { font-size: 20px; line-height: 30px; }
+  .cta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 26px; height: 72px; padding: 0 16px 2px 20px;
+    background: var(--accent); color: #fff; font-size: 26px; letter-spacing: -.3px;
+  }
+  .cta svg { width: 40px; height: 40px; }
+  .cta:hover { outline: 3px solid #fff; outline-offset: -3px; }
+  .terms { margin-top: 12px; font-size: 15px; line-height: 22px; color: #9a9a9a; font-weight: 400; }
+  .now { margin-top: auto; }
+  .now .k { font-size: 15px; color: var(--accent); font-weight: 600; }
+  .now .song { font-size: 30px; line-height: 38px; letter-spacing: -.5px; }
+  .now .by { font-size: 17px; color: #9a9a9a; font-weight: 400; }
+  .bar { display: flex; gap: 14px; margin-top: 14px; }
+  .bar button { width: 48px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .bar svg { width: 48px; height: 48px; display: block; }
+
+  /* tiles */
+  .tiles { display: grid; grid-template-columns: repeat(4, var(--tile)); grid-auto-rows: var(--tile); gap: var(--gut); }
+  .tile { position: relative; display: block; background: var(--accent); color: #fff; overflow: hidden; }
+  .tile.wide { grid-column: span 2; }
+  .tile .label { position: absolute; left: 12px; bottom: 8px; right: 12px; font-size: 16px; line-height: 20px; font-weight: 400; }
+  .tile .count { position: absolute; right: 14px; top: 2px; font-size: 62px; line-height: 1.1; letter-spacing: -2px; }
+  .tile .glyph { position: absolute; left: 50%; top: 46%; width: 70px; height: 70px; margin: -35px 0 0 -35px; }
+  .tile .glyph.l { left: 14px; top: 14px; margin: 0; width: 60px; height: 60px; }
+  .tile svg.photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tile.photo .label { text-shadow: none; }
+  .tile .lines { position: absolute; left: 12px; top: 10px; right: 12px; font-size: 22px; line-height: 29px; letter-spacing: -.2px; }
+  .tile .lines span { display: block; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  .tile .lines span + span { opacity: .8; }
+  .tile:hover { outline: 3px solid #fff; outline-offset: -3px; }
+  .tile.dark { background: #1f1f1f; }
+
+  /* flip tile */
+  .flip { perspective: 600px; overflow: visible; background: none; }
+  .flip .face { position: absolute; inset: 0; background: var(--accent); backface-visibility: hidden; transition: transform .5s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+  .flip .back { transform: rotateX(180deg); }
+  .flip:hover .front, .flip:focus .front { transform: rotateX(-180deg); }
+  .flip:hover .back, .flip:focus .back { transform: rotateX(0); }
+
+  /* lists */
+  .list li { margin-bottom: 14px; white-space: nowrap; }
+  .list .n { font-size: 30px; line-height: 36px; letter-spacing: -.5px; display: block; }
+  .list .s { font-size: 16px; line-height: 22px; color: #9a9a9a; font-weight: 400; display: block; }
+  .list .s b { color: var(--accent); font-weight: 600; }
+  .radio { width: 520px; }
+  .radio .tiles { grid-template-columns: repeat(3, var(--tile)); margin-bottom: 22px; }
+  .podcasts { width: 440px; }
+  .market { width: 520px; }
+  .market .tiles { grid-template-columns: repeat(3, var(--tile)); }
+  .price { position: absolute; right: 12px; top: 8px; font-size: 22px; }
+
+  /* lower page */
+  .more { padding: 40px var(--pad) 30px; max-width: 900px; }
+  .more h2 { font-size: 40px; line-height: 54px; letter-spacing: -.5px; margin-bottom: 12px; }
+  .more p { font-size: 20px; line-height: 30px; margin-bottom: 18px; max-width: 640px; }
+  .steps { display: flex; gap: 48px; margin: 30px 0 40px; }
+  .steps div { width: 230px; }
+  .steps .num { font-size: 72px; line-height: 1; color: var(--accent); letter-spacing: -3px; }
+  .steps p { font-size: 18px; line-height: 26px; margin: 6px 0 0; }
+  .more .cta { width: 320px; }
+  footer { padding: 30px var(--pad) 60px; font-size: 15px; color: #9a9a9a; font-weight: 400; }
+  footer a { margin-right: 24px; }
+  footer a:hover { color: #fff; }
+
+  @media (max-width: 700px) {
+    :root { --pad: 20px; --tile: 108px; --gut: 8px; }
+    .top { height: auto; padding-top: 16px; flex-wrap: wrap; }
+    .mark { margin-right: 16px; }
+    .top nav a { font-size: 17px; margin-right: 14px; }
+    .top nav a:nth-child(n+3) { display: none; }
+    .title { font-size: 84px; letter-spacing: -2px; margin-top: 0; }
+    .title-wrap { padding-left: calc(var(--pad) - 4px); }
+    .panorama { gap: 32px; }
+    .intro { width: 300px; height: auto; }
+    .now { margin-top: 30px; }
+    .tiles { grid-template-columns: repeat(3, var(--tile)); }
+    .tile .count { font-size: 40px; }
+    .tile .glyph { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+    .tile .lines { font-size: 17px; line-height: 23px; }
+    .tile .label { font-size: 15px; }
+    .radio, .market { width: 340px; }
+    .podcasts { width: 300px; }
+    .steps { flex-direction: column; gap: 22px; }
+    .more .cta { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pano.turn { animation: none; }
+    .flip .face { transition: none; }
+    .panorama { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="g" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.38"/>
+    </filter>
+    <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="b7"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="b14"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="mark" href="#" aria-label="wavelength home">
+    <svg viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="17" cy="17" r="15.5"/><path d="M7 17c2.5-7 4.5-7 6.6 0s4.2 7 6.6 0 4.3-7 6.8 0" stroke-linecap="square"/></svg>
+  </a>
+  <nav aria-label="sections">
+    <a class="on" href="#music">music</a><a href="#radio">radio</a><a href="#podcasts">podcasts</a><a href="#marketplace">marketplace</a>
+  </nav>
+  <a class="signin" href="#">sign in</a>
+</header>
+
+<main>
+  <div class="title-wrap"><h1 class="title">wavelength music + radio</h1></div>
+
+  <div class="panorama" tabindex="0" aria-label="sections, scroll sideways">
+
+    <section class="pano intro" aria-labelledby="h-start">
+      <h2 id="h-start">listen free</h2>
+      <p class="lead">wavelength plays 14 million songs, live radio and podcasts on your phone, your pc and your tv. one account. no adverts.</p>
+      <a class="cta" href="#trial">start free trial
+        <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2"><circle cx="20" cy="20" r="18"/><path d="M11 20h17M21.5 13l7 7-7 7" stroke-linecap="square"/></svg>
+      </a>
+      <p class="terms">14 days free, then $9.99 a month.<br>cancel any time from settings.</p>
+
+      <div class="now">
+        <p class="k">now playing</p>
+        <p class="song">night ferry</p>
+        <p class="by">the salt lanes</p>
+        <div class="bar">
+          <button aria-label="previous"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2"><circle cx="24" cy="24" r="22"/><path d="M30 16v16l-11-8zM17 16v16" fill="#fff" stroke-width="1.5"/></svg></button>
+          <button aria-label="pause"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2"><circle cx="24" cy="24" r="22"/><path d="M19 16h3.5v16H19zM25.5 16H29v16h-3.5z" fill="#fff" stroke="none"/></svg></button>
+          <button aria-label="next"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2"><circle cx="24" cy="24" r="22"/><path d="M18 16v16l11-8zM31 16v16" fill="#fff" stroke-width="1.5"/></svg></button>
+          <button aria-label="add to collection"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2"><circle cx="24" cy="24" r="22"/><path d="M24 15v18M15 24h18" stroke-width="2.4"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pano" id="music" aria-labelledby="h-music">
+      <h2 id="h-music">music</h2>
+      <div class="tiles">
+
+        <a class="tile wide photo" href="#">
+          <svg class="photo" viewBox="0 0 340 164" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo to shoot: black and white, a singer at a microphone seen from the crowd, back-lit by two stage lights through haze.">
+            <defs>
+              <radialGradient id="hz" cx=".66" cy=".12" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#cfcfcf"/><stop offset=".55" stop-color="#555"/><stop offset="1" stop-color="#0a0a0a"/></radialGradient>
+              <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient>
+            </defs>
+            <rect width="340" height="164" fill="url(#hz)"/>
+            <g filter="url(#b7)" fill="#fff">
+              <polygon points="214,-12 236,-12 150,176 60,176" opacity=".5"/>
+              <polygon points="232,-12 250,-12 338,176 262,176" opacity=".38"/>
+              <polygon points="60,-12 76,-12 40,176 -20,176" opacity=".16"/>
+              <circle cx="226" cy="6" r="16"/>
+            </g>
+            <g fill="#060606">
+              <path d="M196 46c0-12 8-20 18-20s18 8 18 20c0 10-5 18-12 21l2 9c16 3 30 12 34 30l6 62H160l6-60c3-18 16-28 32-31l2-10c-3-3-4-12-4-21z"/>
+              <path d="M172 100c-10-10-18-26-22-44l9-3c5 16 13 28 24 37z"/>
+              <rect x="146" y="38" width="13" height="22" rx="6" transform="rotate(-18 152 49)"/>
+              <path d="M150 60l4 108h-5z"/>
+            </g>
+            <g fill="#020202" filter="url(#b3)">
+              <path d="M-10 170c6-34 26-44 44-40 14 3 20 14 30 12 8-22 30-28 44-18 10 7 12 20 16 46z"/>
+              <path d="M262 170c2-22 14-36 32-34 10-30 30-36 56-20v54z"/>
+              <path d="M86 130l-8-44 9-2 12 40z"/>
+            </g>
+            <rect width="340" height="164" fill="url(#fl)"/>
+            <rect width="340" height="164" filter="url(#g)" opacity=".5"/>
+          </svg>
+          <span class="label">the salt lanes, live at the arches</span>
+        </a>
+
+        <a class="tile" href="#">
+          <span class="count">12</span>
+          <span class="label">new albums</span>
+        </a>
+
+        <a class="tile photo" href="#">
+          <svg class="photo" viewBox="0 0 164 164" role="img" aria-label="Album cover to shoot: a black and white print of overlapping circles on white card.">
+            <rect width="164" height="164" fill="#ecebe7"/>
+            <g fill="none" stroke="#0c0c0c" stroke-width="7">
+              <circle cx="0" cy="164" r="38"/><circle cx="0" cy="164" r="62"/><circle cx="0" cy="164" r="86"/><circle cx="0" cy="164" r="110"/><circle cx="0" cy="164" r="134"/><circle cx="0" cy="164" r="158"/>
+            </g>
+            <circle cx="118" cy="46" r="24" fill="#0c0c0c"/>
+            <rect width="164" height="164" filter="url(#g)" opacity=".35"/>
+          </svg>
+        </a>
+
+        <a class="tile" href="#">
+          <svg class="glyph" viewBox="0 0 70 70" fill="#fff"><circle cx="35" cy="24" r="12"/><path d="M13 62c0-14 9-22 22-22s22 8 22 22z"/></svg>
+          <span class="label">artists</span>
+        </a>
+
+        <a class="tile photo" href="#">
+          <svg class="photo" viewBox="0 0 164 164" role="img" aria-label="Photo to shoot: black and white close-up of a record on a turntable, the tonearm crossing the corner of the frame, window light on the grooves.">
+            <defs>
+              <clipPath id="rec"><circle cx="122" cy="44" r="156"/></clipPath>
+              <linearGradient id="fl4" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+            </defs>
+            <rect width="164" height="164" fill="#8f8f8f"/>
+            <circle cx="122" cy="44" r="156" fill="#0b0b0b"/>
+            <g clip-path="url(#rec)">
+              <g filter="url(#b7)" fill="#fff">
+                <polygon points="122,44 -40,150 -20,196" opacity=".5"/>
+                <polygon points="122,44 250,-60 280,-20" opacity=".4"/>
+                <polygon points="122,44 60,220 96,226" opacity=".16"/>
+              </g>
+            </g>
+            <g fill="none" stroke="#000" stroke-opacity=".55">
+              <circle cx="122" cy="44" r="56" stroke-width="2"/><circle cx="122" cy="44" r="64" stroke-width="1"/><circle cx="122" cy="44" r="72" stroke-width="3"/><circle cx="122" cy="44" r="81" stroke-width="1"/><circle cx="122" cy="44" r="88" stroke-width="2"/><circle cx="122" cy="44" r="97" stroke-width="1"/><circle cx="122" cy="44" r="105" stroke-width="3"/><circle cx="122" cy="44" r="114" stroke-width="1"/><circle cx="122" cy="44" r="122" stroke-width="2"/><circle cx="122" cy="44" r="131" stroke-width="1"/><circle cx="122" cy="44" r="139" stroke-width="2"/><circle cx="122" cy="44" r="148" stroke-width="1"/>
+            </g>
+            <circle cx="122" cy="44" r="44" fill="#e6e6e2"/>
+            <circle cx="122" cy="44" r="44" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
+            <circle cx="122" cy="44" r="29" fill="none" stroke="#111" stroke-width="1"/>
+            <path d="M104 36h36M104 44h36M110 52h24" stroke="#111" stroke-width="1.5"/>
+            <circle cx="122" cy="44" r="4.5" fill="#0b0b0b"/>
+            <g>
+              <path d="M-8 34L58 92" stroke="#d9d9d9" stroke-width="7" stroke-linecap="round"/>
+              <path d="M-8 31L58 89" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="48" y="84" width="30" height="19" rx="2" fill="#1a1a1a" transform="rotate(41 63 93)"/>
+              <rect x="62" y="87" width="12" height="13" fill="#cfcfcf" transform="rotate(41 63 93)"/>
+            </g>
+            <rect width="164" height="164" fill="url(#fl4)"/>
+            <rect width="164" height="164" filter="url(#g)" opacity=".5"/>
+          </svg>
+          <span class="label">vinyl rips</span>
+        </a>
+
+        <a class="tile wide" href="#">
+          <span class="lines"><span>morning run</span><span>sunday kitchen</span><span>the long drive north</span></span>
+          <span class="label">playlists</span>
+          <span class="count" style="font-size:30px;top:auto;bottom:6px;letter-spacing:-.5px">48</span>
+        </a>
+
+        <a class="tile wide flip" href="#" aria-label="new this week: low tide by anna ridgeway">
+          <span class="face front">
+            <svg class="photo" viewBox="0 0 340 164" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo to shoot: black and white, piano keys seen along the keyboard in window light, the far end out of focus.">
+              <defs>
+                <linearGradient id="pk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fafafa"/><stop offset=".55" stop-color="#cfcfcd"/><stop offset="1" stop-color="#6f6f6f"/></linearGradient>
+                <linearGradient id="pd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+                <linearGradient id="fl2" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></linearGradient>
+                <linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset=".85" stop-color="#080808"/><stop offset="1" stop-color="#3a3a3a"/></linearGradient>
+              </defs>
+              <rect width="340" height="164" fill="#0d0d0d"/>
+              <g transform="matrix(1 .16 -.34 1 40 -34)">
+                <rect x="-40" y="20" width="460" height="190" fill="url(#pk)"/>
+                <g stroke="#111" stroke-width="1.6"><path d="M-10 20v190M22 20v190M54 20v190M86 20v190M118 20v190M150 20v190M182 20v190M214 20v190M246 20v190M278 20v190M310 20v190M342 20v190M374 20v190"/></g>
+                <g fill="url(#bk)"><rect x="12" y="20" width="20" height="104"/><rect x="44" y="20" width="20" height="104"/><rect x="108" y="20" width="20" height="104"/><rect x="140" y="20" width="20" height="104"/><rect x="172" y="20" width="20" height="104"/><rect x="236" y="20" width="20" height="104"/><rect x="268" y="20" width="20" height="104"/><rect x="332" y="20" width="20" height="104"/><rect x="364" y="20" width="20" height="104"/></g>
+                <g fill="#fff" opacity=".35"><rect x="13" y="22" width="3" height="96"/><rect x="45" y="22" width="3" height="96"/><rect x="109" y="22" width="3" height="96"/><rect x="141" y="22" width="3" height="96"/><rect x="173" y="22" width="3" height="96"/><rect x="237" y="22" width="3" height="96"/></g>
+                <rect x="-40" y="4" width="460" height="18" fill="#1a1a1a"/>
+              </g>
+              <rect width="340" height="164" fill="url(#pd)"/>
+              <rect x="220" y="-10" width="140" height="190" fill="#222" opacity=".55" filter="url(#b14)"/>
+              <rect width="340" height="164" fill="url(#fl2)"/>
+              <rect width="340" height="164" filter="url(#g)" opacity=".5"/>
+            </svg>
+            <span class="label">new this week: low tide, anna ridgeway</span>
+          </span>
+          <span class="face back">
+            <span class="lines"><span>low tide</span><span>anna ridgeway</span><span>11 songs, 42 minutes</span></span>
+            <span class="label">play album</span>
+          </span>
+        </a>
+
+        <a class="tile" href="#">
+          <svg class="glyph" viewBox="0 0 70 70" fill="#fff"><path d="M27 12h30v6H27zM27 32h30v6H27zM27 52h30v6H27zM11 10h10v10H11zM11 30h10v10H11zM11 50h10v10H11z"/></svg>
+          <span class="label">genres</span>
+        </a>
+
+        <a class="tile" href="#">
+          <svg class="glyph" viewBox="0 0 70 70" fill="#fff"><path d="M30 8h10v28h12L35 54 18 36h12zM12 58h46v5H12z"/></svg>
+          <span class="label">offline</span>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="pano radio" id="radio" aria-labelledby="h-radio">
+      <h2 id="h-radio">radio</h2>
+      <div class="tiles">
+        <a class="tile wide photo" href="#">
+          <svg class="photo" viewBox="0 0 340 164" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo to shoot: black and white close-up of a studio microphone, side lit, with the lights of a mixing desk out of focus behind it.">
+            <defs>
+              <linearGradient id="mc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".3" stop-color="#9a9a9a"/><stop offset=".75" stop-color="#2a2a2a"/><stop offset="1" stop-color="#111"/></linearGradient>
+              <pattern id="grill" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><path d="M0 0h6M0 0v6" stroke="#000" stroke-width="1.6" opacity=".7"/></pattern>
+              <linearGradient id="fl3" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
+            </defs>
+            <rect width="340" height="164" fill="#101010"/>
+            <g filter="url(#b3)" fill="#fff">
+              <circle cx="196" cy="40" r="16" opacity=".32"/><circle cx="238" cy="70" r="22" opacity=".2"/><circle cx="286" cy="34" r="19" opacity=".28"/><circle cx="316" cy="92" r="26" opacity=".14"/><circle cx="170" cy="96" r="12" opacity=".2"/><circle cx="260" cy="120" r="15" opacity=".16"/><circle cx="212" cy="128" r="9" opacity=".25"/>
+            </g>
+            <ellipse cx="20" cy="40" rx="90" ry="120" fill="#fff" opacity=".16" filter="url(#b14)"/>
+            <rect x="52" y="-20" width="76" height="130" rx="38" fill="url(#mc)"/>
+            <rect x="52" y="-20" width="76" height="130" rx="38" fill="url(#grill)"/>
+            <rect x="50" y="62" width="80" height="12" fill="#1b1b1b"/>
+            <rect x="50" y="62" width="26" height="12" fill="#bdbdbd"/>
+            <path d="M62 110h56l-6 60H68z" fill="url(#mc)"/>
+            <path d="M34 60c-8 40 10 80 56 84 46-4 64-44 56-84" fill="none" stroke="#3a3a3a" stroke-width="7"/>
+            <path d="M34 60c-8 40 10 80 56 84" fill="none" stroke="#c9c9c9" stroke-width="2"/>
+            <rect width="340" height="164" fill="url(#fl3)"/>
+            <rect width="340" height="164" filter="url(#g)" opacity=".5"/>
+          </svg>
+          <span class="label">on air: the late shift with mara okafor</span>
+        </a>
+        <a class="tile" href="#">
+          <svg class="glyph" viewBox="0 0 70 70" fill="none" stroke="#fff" stroke-width="4"><circle cx="35" cy="35" r="5" fill="#fff"/><path d="M23 23a17 17 0 0 0 0 24M47 23a17 17 0 0 1 0 24M14 14a30 30 0 0 0 0 42M56 14a30 30 0 0 1 0 42"/></svg>
+          <span class="label">live now</span>
+        </a>
+      </div>
+      <ul class="list">
+        <li><a href="#"><span class="n">the current</span><span class="s"><b>live</b> &nbsp;new indie and alternative</span></a></li>
+        <li><a href="#"><span class="n">low end</span><span class="s">bass, dub and soul</span></a></li>
+        <li><a href="#"><span class="n">first light</span><span class="s">ambient for early mornings</span></a></li>
+        <li><a href="#"><span class="n">counterpoint</span><span class="s">classical, around the clock</span></a></li>
+      </ul>
+    </section>
+
+    <section class="pano podcasts" id="podcasts" aria-labelledby="h-pod">
+      <h2 id="h-pod">podcasts</h2>
+      <ul class="list">
+        <li><a href="#"><span class="n">the b-side hour</span><span class="s">weekly, 52 minutes</span></a></li>
+        <li><a href="#"><span class="n">field recordings</span><span class="s">every other tuesday</span></a></li>
+        <li><a href="#"><span class="n">liner notes</span><span class="s">one album, start to finish</span></a></li>
+        <li><a href="#"><span class="n">soundcheck</span><span class="s">interviews from the road</span></a></li>
+        <li><a href="#"><span class="n">four track</span><span class="s">home recording, explained</span></a></li>
+        <li><a href="#"><span class="n">the long player</span><span class="s">monthly</span></a></li>
+      </ul>
+    </section>
+
+    <section class="pano market" id="marketplace" aria-labelledby="h-mkt">
+      <h2 id="h-mkt">marketplace</h2>
+      <div class="tiles">
+        <a class="tile wide" href="#"><span class="lines"><span>low tide</span><span>anna ridgeway</span></span><span class="price">$7.99</span><span class="label">album</span></a>
+        <a class="tile" href="#"><span class="count">99¢</span><span class="label">songs</span></a>
+        <a class="tile" href="#"><svg class="glyph" viewBox="0 0 70 70" fill="#fff"><path d="M12 22h46v32H12zM22 12h26v6H22z"/></svg><span class="label">box sets</span></a>
+        <a class="tile wide" href="#"><span class="lines"><span>night ferry</span><span>the salt lanes</span></span><span class="price">$8.99</span><span class="label">album</span></a>
+        <a class="tile" href="#"><svg class="glyph" viewBox="0 0 70 70" fill="#fff"><path d="M30 8h10v28h12L35 54 18 36h12zM12 58h46v5H12z"/></svg><span class="label">purchases</span></a>
+        <a class="tile wide" href="#"><span class="lines"><span>gift a month</span><span>of wavelength</span></span><span class="price">$9.99</span><span class="label">gifts</span></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<section class="more" id="trial">
+  <h2>how the trial works</h2>
+  <p>the trial is the full service. nothing is held back and nothing is charged for 14 days.</p>
+  <div class="steps">
+    <div><span class="num">1</span><p>make an account with your email address.</p></div>
+    <div><span class="num">2</span><p>listen on your phone, your pc and your tv for 14 days.</p></div>
+    <div><span class="num">3</span><p>keep it for $9.99 a month, or cancel from settings.</p></div>
+  </div>
+  <a class="cta" href="#">start free trial
+    <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2"><circle cx="20" cy="20" r="18"/><path d="M11 20h17M21.5 13l7 7-7 7" stroke-linecap="square"/></svg>
+  </a>
+</section>
+
+<footer>
+  <a href="#">help</a><a href="#">devices</a><a href="#">privacy</a><a href="#">terms</a>
+  <span>&copy; 2010 wavelength</span>
+</footer>
+
+<script>
+  // a section turns in from the side when it is opened from the top row
+  [].forEach.call(document.querySelectorAll('.top nav a'), function (a) {
+    a.addEventListener('click', function () {
+      var s = document.querySelector(a.getAttribute('href'));
+      [].forEach.call(document.querySelectorAll('.top nav a'), function (x) { x.className = x === a ? 'on' : ''; });
+      s.classList.remove('turn'); void s.offsetWidth; s.classList.add('turn');
+    });
+  });
+</script>
+
+</body>
+</html>

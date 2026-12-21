@@ -2,6 +2,8 @@
 
 Use this for a product page for one gadget, styled like a control panel and a specification sheet. The style is from 2024.
 
+![Sample page built from this prompt: TK-1, a field recorder](samples/2024-industrial-hardware.jpg)
+
 Copy everything below the line into your AI tool. Fill in the brief at the end.
 
 ---
@@ -36,7 +38,7 @@ You are a web designer working in 2024. Design and build the page in the brief t
 
 ## Layout
 
-- The product photographed straight on against flat gray.
+- The product photographed straight on against flat gray. With no photo, draw it straight on in line and flat fills.
 - A modular grid with visible hairlines, like a panel.
 - The specification table near the top.
 - Sections numbered 01, 02, 03.
@@ -49,8 +51,8 @@ You are a web designer working in 2024. Design and build the page in the brief t
 - Exploded diagrams and line drawings with leader lines to part names.
 - Controls shaped like knobs, faders and keycaps.
 - Serial numbers, barcodes and registration marks as decoration.
-- 1px hairlines and a radius of 0 to 2px.
-- A small light that turns on when a control is hovered.
+- 1px hairlines and a radius of 0 to 2px on the page. The drawn product may have larger corners.
+- A small indicator light. One is lit at rest. The others turn on when their control is hovered.
 
 ## Copy
 
@@ -67,8 +69,11 @@ These arrived later or belong to another style: gradients, glows, lifestyle stoc
 - Stay inside 2024. If a technique is not in this prompt and you are unsure it fits the year, leave it out.
 - Build with current HTML and CSS. The page must work on a phone, meet WCAG AA contrast for body text and show a visible focus state, even where the original sites did not.
 - Where a typeface is commercial, use the stand-in named above.
-- Use flat color blocks or inline SVG where a photo would go. Describe the photo to shoot in its alt text.
+- Add no new hue. White, one dark text color and tints or shades of the listed colors are allowed for text, borders and shading, unless the Color section rules them out.
+- Where a listed color fails contrast behind body text, darken the background or change the text color until it passes.
+- Where a photo would go and the brief supplies none, draw the scene in inline SVG in the style of the year. Describe the photo to shoot in its alt text.
 - Take every product fact, price and claim from the brief. If something that changes the page is missing, ask for it in one message and stop.
+- Leave out any section that needs numbers the brief does not give.
 
 ## Deliver
 
@@ -80,7 +85,7 @@ These arrived later or belong to another style: gradients, glows, lifestyle stoc
 Fix any item that fails before you reply.
 
 - [ ] The product is shown straight on, the specification table is in the first two screens, and orange is the only large color.
-- [ ] Only the typefaces and colors listed above are used.
+- [ ] Only the typefaces listed above are used, and no hue appears that the Color section does not list.
 - [ ] Nothing from "Leave out" appears.
 - [ ] Every fact, price and claim comes from the brief.
 - [ ] The page works at 390px wide and body text meets WCAG AA contrast.

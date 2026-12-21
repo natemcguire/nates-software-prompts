@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital. The wallet for digital collectors.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0B0F;
+    --purple: #9945FF;
+    --green: #14F195;
+    --pink: #FF007A;
+    --blue: #3B82F6;
+    --text: #FFFFFF;
+    --dim: #B3B3C6;
+    --neon: linear-gradient(95deg, #9945FF 0%, #14F195 100%);
+    --display: "Clash Display", "Space Grotesk", sans-serif;
+    --sans: "Space Grotesk", system-ui, sans-serif;
+    --mono: "Space Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  .wrap { position: relative; max-width: 1344px; margin: 0 auto; padding: 0 32px; }
+  .grad { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mono { font-family: var(--mono); }
+
+  /* grain + orbs */
+  .grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .grain.two { mix-blend-mode: normal; opacity: .07; }
+  .orbs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(110px); }
+  .orb.a { width: 620px; height: 620px; right: 40px; top: 40px; background: var(--purple); opacity: .55; }
+  .orb.b { width: 420px; height: 420px; right: -120px; top: 330px; background: var(--green); opacity: .28; }
+  .orb.c { width: 460px; height: 460px; left: -220px; top: -160px; background: var(--pink); opacity: .22; }
+  .orb.d { width: 520px; height: 520px; left: 260px; top: 560px; background: var(--blue); opacity: .22; }
+  .orb.e { width: 300px; height: 300px; right: 420px; top: 420px; background: var(--pink); opacity: .22; }
+
+  /* gradient border */
+  .gb { position: relative; }
+  .gb::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(120deg, rgba(153,69,255,.95), rgba(255,255,255,.14) 45%, rgba(20,241,149,.85));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .glass { background: rgba(255,255,255,.045); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-radius: 20px; }
+
+  /* ticker */
+  .ticker { position: relative; z-index: 3; height: 34px; overflow: hidden; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.1); background: rgba(11,11,15,.6); }
+  .ticker .track { display: inline-flex; height: 34px; align-items: center; animation: tick 60s linear infinite; }
+  .ticker span { display: inline-flex; align-items: center; gap: 18px; padding: 0 9px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .ticker b { font-weight: 700; color: var(--green); }
+  .ticker i { font-style: normal; color: var(--purple); }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker .track { animation: none; } }
+
+  /* nav */
+  .nav { position: relative; z-index: 3; }
+  .nav .wrap { height: 72px; display: flex; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: .01em; }
+  .nav nav { display: flex; gap: 34px; margin-left: 56px; font-size: 15px; font-weight: 500; color: var(--dim); }
+  .nav nav a:hover { color: #fff; }
+  .nav .right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .chain { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.05); font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .chain i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .pillbtn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; background: rgba(255,255,255,.04); transition: box-shadow .2s ease, transform .2s ease; }
+  .pillbtn:hover { box-shadow: 0 0 28px rgba(153,69,255,.55); transform: translateY(-1px); }
+  .pillbtn.fill { background: var(--neon); color: #0B0B0F; box-shadow: 0 0 34px rgba(153,69,255,.45), 0 0 60px rgba(20,241,149,.18); }
+  .pillbtn.fill::before { display: none; }
+  .pillbtn.lg { height: 54px; padding: 0 28px; font-size: 17px; }
+
+  /* hero */
+  .hero { position: relative; }
+  .hero > .wrap { display: grid; grid-template-columns: 690px 1fr; min-height: 498px; padding-top: 22px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 14px; border-radius: 999px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; background: rgba(153,69,255,.12); }
+  .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+  h1 { margin-top: 22px; font-family: var(--display); font-weight: 600; font-size: 112px; line-height: .94; letter-spacing: -.015em; }
+  h1 .grad { background: linear-gradient(100deg, #9945FF 4%, #7F7BFF 30%, #14F195 92%); -webkit-background-clip: text; background-clip: text; padding-bottom: .08em; display: inline-block; }
+  .lede { margin-top: 20px; max-width: 560px; font-size: 19px; line-height: 1.5; color: var(--dim); }
+  .lede b { color: #fff; font-weight: 500; }
+  .cta { margin-top: 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .cta small { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-left: 6px; line-height: 1.5; }
+
+  /* object */
+  .stage { position: relative; height: 490px; }
+  .planet { position: absolute; left: -70px; top: -44px; width: 700px; height: 600px; overflow: visible; }
+  .float { position: absolute; z-index: 4; }
+  .count { left: 312px; top: 384px; padding: 12px 14px 12px; border-radius: 18px; }
+  .count .lab { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); display: flex; align-items: center; gap: 8px; }
+  .count .lab i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .digits { margin-top: 8px; display: flex; gap: 8px; align-items: flex-start; }
+  .digits div { text-align: center; }
+  .digits b { display: block; min-width: 46px; padding: 6px 7px; border-radius: 10px; background: rgba(11,11,15,.6); border: 1px solid rgba(255,255,255,.1); font-family: var(--mono); font-size: 22px; line-height: 1.1; font-weight: 700; }
+  .digits small { display: block; margin-top: 4px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--dim); }
+  .digits em { font-style: normal; font-family: var(--mono); font-size: 18px; line-height: 38px; color: var(--purple); }
+  .nft { right: -30px; top: -8px; width: 176px; padding: 10px 10px 12px; border-radius: 18px; transform: rotate(6deg); }
+  .nft svg { display: block; width: 100%; border-radius: 11px; }
+  .nft h4 { margin-top: 9px; font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .nft p { margin-top: 3px; font-family: var(--mono); font-size: 10.5px; color: var(--dim); display: flex; justify-content: space-between; }
+  .addr { left: -4px; top: 432px; height: 38px; padding: 0 14px 0 8px; border-radius: 999px; display: flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 12px; }
+  .addr .dot { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(from 40deg, #9945FF, #FF007A, #14F195, #3B82F6, #9945FF); }
+
+  /* stats */
+  .stats { position: relative; z-index: 3; margin-top: 18px; }
+  .stats .row { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 20px; }
+  .stat { padding: 16px 26px 16px; border-left: 1px solid rgba(255,255,255,.09); display: flex; align-items: center; gap: 16px; }
+  .stat:first-child { border-left: 0; }
+  .stat b { font-family: var(--mono); font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+  .stat span { font-size: 13px; line-height: 1.35; color: var(--dim); }
+
+  /* roadmap */
+  .road { position: relative; z-index: 3; margin-top: 22px; padding-bottom: 80px; }
+  .road .wrap { display: grid; grid-template-columns: 178px 1fr; gap: 22px; align-items: start; }
+  .road h2 { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.05; }
+  .road .head p { margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); line-height: 1.6; }
+  .phases { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding-top: 18px; }
+  .phases::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: linear-gradient(90deg, #9945FF 0%, #14F195 38%, rgba(255,255,255,.14) 44%, rgba(255,255,255,.14) 100%); }
+  .phase { position: relative; padding: 14px 16px 15px; border-radius: 16px; }
+  .phase::after { content: ""; position: absolute; left: 18px; top: -18px; width: 12px; height: 12px; border-radius: 50%; background: #0B0B0F; border: 2px solid rgba(255,255,255,.3); }
+  .phase.done::after { background: var(--purple); border-color: var(--purple); box-shadow: 0 0 12px var(--purple); }
+  .phase.now::after { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 4px rgba(20,241,149,.2), 0 0 16px var(--green); }
+  .phase.now { background: linear-gradient(135deg, rgba(153,69,255,.16), rgba(20,241,149,.1)); box-shadow: 0 0 40px rgba(153,69,255,.2); }
+  .phase .top { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .tagchip { padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); color: var(--dim); letter-spacing: .06em; }
+  .done .tagchip { color: var(--purple); border-color: rgba(153,69,255,.5); }
+  .now .tagchip { color: #0B0B0F; background: var(--green); border-color: var(--green); font-weight: 700; }
+  .phase h3 { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.2; }
+  .phase p { margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--dim); }
+
+  /* below */
+  .sect { position: relative; z-index: 3; padding: 40px 0 96px; }
+  .sect h2 { font-family: var(--display); font-weight: 600; font-size: 56px; line-height: 1; max-width: 760px; }
+  .feat { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feat .card { padding: 28px; border-radius: 22px; box-shadow: 0 0 60px rgba(153,69,255,.14); }
+  .feat .card:nth-child(2) { box-shadow: 0 0 60px rgba(20,241,149,.12); }
+  .feat .card:nth-child(3) { box-shadow: 0 0 60px rgba(255,0,122,.12); }
+  .feat h3 { font-size: 22px; font-weight: 600; margin-top: 14px; }
+  .feat p { margin-top: 8px; color: var(--dim); font-size: 16px; }
+  .feat .n { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+  .band { position: relative; z-index: 3; margin: 0 32px 80px; padding: 56px 48px; border-radius: 28px; background: linear-gradient(100deg, rgba(153,69,255,.28), rgba(20,241,149,.16)); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .band h2 { font-family: var(--display); font-weight: 600; font-size: 44px; line-height: 1.05; }
+  .band p { margin-top: 8px; color: var(--dim); }
+  footer { position: relative; z-index: 3; border-top: 1px solid rgba(255,255,255,.1); padding: 28px 0; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 1180px) {
+    .nav nav, .chain { display: none; }
+    .hero > .wrap { grid-template-columns: 1fr; }
+    h1 { font-size: 72px; }
+    .stage { height: 420px; margin-top: 16px; }
+    .planet { left: 50%; transform: translateX(-50%); top: -60px; width: 560px; height: 480px; }
+    .nft, .addr { display: none; }
+    .count { left: 0; top: 300px; }
+    .stats .row { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.09); }
+    .road .wrap { grid-template-columns: 1fr; }
+    .phases { grid-template-columns: 1fr 1fr; }
+    .feat { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    h1 { font-size: 56px; }
+    .lede { font-size: 17px; }
+    .stage { height: 360px; }
+    .planet { width: 420px; height: 360px; top: -30px; }
+    .count { top: 250px; }
+    .digits b { min-width: 44px; font-size: 20px; }
+    .stats .row, .phases { grid-template-columns: 1fr; }
+    .stat { border-left: 0 !important; border-top: 1px solid rgba(255,255,255,.09); }
+    .stat:first-child { border-top: 0; }
+    .phases::before { display: none; }
+    .sect h2 { font-size: 38px; }
+    .band { margin: 0 18px 56px; padding: 32px 24px; }
+    .band h2 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="grain two" aria-hidden="true"></div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span><b>Public launch 12.09.21</b><i>✦</i></span><span>gm, collectors<i>✦</i></span><span>8 chains. 1 wallet.<i>✦</i></span><span><b>128,400</b> on the waitlist<i>✦</i></span><span>Your keys. Your grails.<i>✦</i></span><span>Phase 02 loading<i>✦</i></span><span>No seed phrase screenshots, ser<i>✦</i></span><span>wagmi<i>✦</i></span><span>Gallery mode ships at launch<i>✦</i></span>
+    <span><b>Public launch 12.09.21</b><i>✦</i></span><span>gm, collectors<i>✦</i></span><span>8 chains. 1 wallet.<i>✦</i></span><span><b>128,400</b> on the waitlist<i>✦</i></span><span>Your keys. Your grails.<i>✦</i></span><span>Phase 02 loading<i>✦</i></span><span>No seed phrase screenshots, ser<i>✦</i></span><span>wagmi<i>✦</i></span><span>Gallery mode ships at launch<i>✦</i></span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="orbs" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div><div class="orb e"></div></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#" aria-label="Orbital home">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs>
+          <circle cx="17" cy="17" r="7.500" fill="url(#lg)"/>
+          <ellipse cx="17" cy="17" rx="15" ry="5.500" fill="none" stroke="url(#lg)" stroke-width="2.200" transform="rotate(-24 17 17)"/>
+        </svg>
+        Orbital
+      </a>
+      <nav aria-label="Main">
+        <a href="#">Wallet</a><a href="#">Gallery</a><a href="#">Roadmap</a><a href="#">Community</a><a href="#">Docs</a>
+      </nav>
+      <div class="right">
+        <span class="chain"><i></i>Mainnet beta</span>
+        <a class="pillbtn gb" href="#">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.600" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500A1.500 1.500 0 0 1 4 4h9.500v2.500"/><rect x="2.500" y="6.500" width="13" height="8" rx="1.500"/><circle cx="12.300" cy="10.500" r="1" fill="#fff" stroke="none"/></svg>
+          Connect wallet
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="copy">
+      <span class="kicker gb"><i></i>Public launch 12.09.21</span>
+      <h1><span class="grad">Your grails,<br>in orbit.</span></h1>
+      <p class="lede">Orbital is the wallet for digital collectors. <b>Every chain, every collection, one gallery worth flexing.</b> Self-custody from block one. Doors open 12.09. LFG.</p>
+      <div class="cta">
+        <a class="pillbtn fill lg" href="#">Connect wallet</a>
+        <a class="pillbtn lg gb" href="#">Read the roadmap <span aria-hidden="true">→</span></a>
+        <small>Claim your .orbit name<br>before launch day.</small>
+      </div>
+    </div>
+
+    <div class="stage">
+      <svg class="planet" viewBox="0 0 700 600" role="img" aria-label="A chrome sphere circled by an iridescent glass ring, floating in purple and green light">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#12062B"/>
+            <stop offset=".28" stop-color="#4A1FA8"/>
+            <stop offset=".58" stop-color="#9945FF"/>
+            <stop offset=".84" stop-color="#D9C7FF"/>
+            <stop offset="1" stop-color="#FFFFFF"/>
+          </linearGradient>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#050509"/>
+            <stop offset=".1" stop-color="#083A33"/>
+            <stop offset=".36" stop-color="#14F195"/>
+            <stop offset=".62" stop-color="#B8FFE3"/>
+            <stop offset=".82" stop-color="#FFFFFF"/>
+            <stop offset="1" stop-color="#FF7AC0"/>
+          </linearGradient>
+          <radialGradient id="shade" cx="36%" cy="26%" r="80%">
+            <stop offset=".5" stop-color="#05030C" stop-opacity="0"/>
+            <stop offset=".84" stop-color="#05030C" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#05030C" stop-opacity=".88"/>
+          </radialGradient>
+          <linearGradient id="iri" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="660" y2="0">
+            <stop offset="0" stop-color="#9945FF"/>
+            <stop offset=".16" stop-color="#3B82F6"/>
+            <stop offset=".32" stop-color="#14F195"/>
+            <stop offset=".47" stop-color="#F3E8FF"/>
+            <stop offset=".62" stop-color="#FF007A"/>
+            <stop offset=".8" stop-color="#9945FF"/>
+            <stop offset="1" stop-color="#3B82F6"/>
+          </linearGradient>
+          <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="660" y2="0">
+            <stop offset="0" stop-color="#E9D5FF"/>
+            <stop offset=".25" stop-color="#BFFFE9"/>
+            <stop offset=".5" stop-color="#FFFFFF"/>
+            <stop offset=".75" stop-color="#FFD0E8"/>
+            <stop offset="1" stop-color="#C7DBFF"/>
+          </linearGradient>
+          <radialGradient id="moon" cx="34%" cy="28%" r="78%">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".3" stop-color="#D9C7FF"/>
+            <stop offset=".62" stop-color="#5B2BC4"/>
+            <stop offset=".86" stop-color="#0D0620"/>
+            <stop offset="1" stop-color="#14F195"/>
+          </radialGradient>
+          <radialGradient id="pearl" cx="34%" cy="28%" r="80%">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".35" stop-color="#FFC2E2"/>
+            <stop offset=".7" stop-color="#FF007A"/>
+            <stop offset="1" stop-color="#3B0F8C"/>
+          </radialGradient>
+          <clipPath id="ball"><circle cx="350" cy="300" r="158"/></clipPath>
+          <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+          <filter id="b5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="b10" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+          <filter id="b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+          <path id="back" d="M40 300A310 92 0 0 1 660 300"/>
+          <path id="front" d="M660 300A310 92 0 0 1 40 300"/>
+        </defs>
+
+        <!-- glow under the object -->
+        <ellipse cx="350" cy="520" rx="210" ry="26" fill="#9945FF" opacity=".55" filter="url(#b18)"/>
+        <ellipse cx="380" cy="528" rx="120" ry="14" fill="#14F195" opacity=".4" filter="url(#b18)"/>
+
+        <!-- back half of the ring -->
+        <g transform="rotate(-17 350 300)" fill="none">
+          <use href="#back" stroke="url(#iri)" stroke-width="36" opacity=".9"/>
+          <use href="#back" stroke="#07050F" stroke-width="36" opacity=".38"/>
+          <use href="#back" stroke="url(#foil)" stroke-width="5" opacity=".75" transform="translate(0 -9)" filter="url(#b2)"/>
+          <use href="#back" stroke="#05030C" stroke-width="10" opacity=".5" transform="translate(0 11)" filter="url(#b5)"/>
+        </g>
+
+        <!-- chrome sphere -->
+        <circle cx="350" cy="300" r="164" fill="#9945FF" opacity=".35" filter="url(#b18)"/>
+        <g clip-path="url(#ball)">
+          <rect x="192" y="142" width="316" height="210" fill="url(#sky)"/>
+          <path d="M192 250Q350 300 508 250V268Q350 322 192 268Z" fill="#FFFFFF" opacity=".16"/>
+          <path d="M192 196Q350 236 508 196V204Q350 246 192 204Z" fill="#FFFFFF" opacity=".1"/>
+          <path d="M192 318Q350 384 508 318V470H192Z" fill="url(#ground)"/>
+          <path d="M192 318Q350 384 508 318" fill="none" stroke="#FFFFFF" stroke-width="2.500" opacity=".9"/>
+          <path d="M192 334Q350 402 508 334V346Q350 414 192 346Z" fill="#05030C" opacity=".35" filter="url(#b2)"/>
+          <ellipse cx="206" cy="300" rx="18" ry="92" fill="#3B82F6" opacity=".75" filter="url(#b10)"/>
+          <ellipse cx="496" cy="286" rx="16" ry="96" fill="#FF007A" opacity=".8" filter="url(#b10)"/>
+          <circle cx="350" cy="300" r="158" fill="url(#shade)"/>
+          <ellipse cx="290" cy="212" rx="64" ry="34" fill="#FFFFFF" opacity=".55" filter="url(#b18)" transform="rotate(-28 290 212)"/>
+          <ellipse cx="278" cy="200" rx="26" ry="11" fill="#FFFFFF" opacity=".95" filter="url(#b2)" transform="rotate(-30 278 200)"/>
+          <ellipse cx="430" cy="420" rx="60" ry="16" fill="#14F195" opacity=".55" filter="url(#b10)" transform="rotate(-28 430 420)"/>
+          <!-- shadow the ring casts on the sphere -->
+          <g transform="rotate(-17 350 300)" fill="none"><use href="#front" stroke="#05030C" stroke-width="30" opacity=".6" transform="translate(4 24)" filter="url(#b10)"/></g>
+        </g>
+        <circle cx="350" cy="300" r="157.500" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1"/>
+
+        <!-- front half of the ring -->
+        <g transform="rotate(-17 350 300)" fill="none">
+          <use href="#front" stroke="url(#iri)" stroke-width="36"/>
+          <use href="#front" stroke="url(#foil)" stroke-width="16" opacity=".5" transform="translate(0 -3)" filter="url(#b5)"/>
+          <use href="#front" stroke="#FFFFFF" stroke-width="3.500" opacity=".95" transform="translate(0 -10)" filter="url(#b2)"/>
+          <use href="#front" stroke="#05030C" stroke-width="9" opacity=".5" transform="translate(0 12)" filter="url(#b5)"/>
+          <!-- moon riding the ring -->
+          <circle cx="596" cy="356" r="30" fill="#14F195" opacity=".45" filter="url(#b10)"/>
+          <circle cx="596" cy="356" r="24" fill="url(#moon)"/>
+          <ellipse cx="588" cy="346" rx="7" ry="4" fill="#FFFFFF" opacity=".95" filter="url(#b2)"/>
+        </g>
+
+        <!-- small floating bodies -->
+        <circle cx="150" cy="150" r="24" fill="#FF007A" opacity=".5" filter="url(#b10)"/>
+        <circle cx="150" cy="150" r="17" fill="url(#pearl)"/>
+        <ellipse cx="145" cy="143" rx="5" ry="3" fill="#FFFFFF" opacity=".9" filter="url(#b2)"/>
+        <circle cx="548" cy="118" r="9" fill="url(#moon)"/>
+        <g fill="#FFFFFF">
+          <path d="M96 300l4 13 13 4-13 4-4 13-4-13-13-4 13-4z" opacity=".95"/>
+          <path d="M508 86l2.500 8 8 2.500-8 2.500-2.500 8-2.500-8-8-2.500 8-2.500z" opacity=".8"/>
+          <path d="M228 96l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".7"/>
+          <path d="M610 470l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" opacity=".85"/>
+          <path d="M236 498l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".6"/>
+        </g>
+      </svg>
+
+      <div class="float nft glass gb">
+        <svg viewBox="0 0 156 156" role="img" aria-label="Collectible artwork: a glowing ringed moon over a neon horizon">
+          <defs>
+            <linearGradient id="n1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset=".5" stop-color="#9945FF"/><stop offset="1" stop-color="#FF007A"/></linearGradient>
+            <radialGradient id="n2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#BFFFE9"/><stop offset="1" stop-color="#14F195"/></radialGradient>
+            <linearGradient id="n3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B0F" stop-opacity="0"/><stop offset="1" stop-color="#0B0B0F"/></linearGradient>
+          </defs>
+          <rect width="156" height="156" fill="url(#n1)"/>
+          <g stroke="#FFFFFF" stroke-opacity=".28" stroke-width="1" fill="none">
+            <path d="M0 112h156M0 124h156M0 138h156M78 100L-40 156M78 100L20 156M78 100l0 56M78 100l58 56M78 100l118 56"/>
+          </g>
+          <circle cx="78" cy="68" r="34" fill="url(#n2)"/>
+          <ellipse cx="78" cy="70" rx="56" ry="12" fill="none" stroke="#FFFFFF" stroke-width="3" transform="rotate(-18 78 70)"/>
+          <rect y="96" width="156" height="60" fill="url(#n3)" opacity=".6"/>
+          <circle cx="24" cy="22" r="2" fill="#fff"/><circle cx="130" cy="30" r="1.500" fill="#fff"/><circle cx="112" cy="14" r="1" fill="#fff"/><circle cx="40" cy="48" r="1" fill="#fff"/>
+        </svg>
+        <h4>Moonrise Club #0412</h4>
+        <p><span>0x7a3F…c21B</span><span>1 of 8,888</span></p>
+      </div>
+
+      <div class="float count glass gb" role="timer" aria-label="Public launch in 4 days, 12 hours, 36 minutes">
+        <div class="lab"><i></i>Public launch in</div>
+        <div class="digits">
+          <div><b id="cd">04</b><small>DAYS</small></div><em>:</em>
+          <div><b id="ch">12</b><small>HRS</small></div><em>:</em>
+          <div><b id="cm">36</b><small>MIN</small></div><em>:</em>
+          <div><b id="cs" style="color:#14F195">08</b><small>SEC</small></div>
+        </div>
+      </div>
+
+      <div class="float addr glass gb"><span class="dot"></span>grail.orbit<span style="color:#B3B3C6">0x7a3F…c21B</span></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="row glass gb">
+        <div class="stat"><b class="grad">128,400</b><span>wallets on the<br>launch waitlist</span></div>
+        <div class="stat"><b class="grad">8</b><span>chains supported<br>on day one</span></div>
+        <div class="stat"><b class="grad">2.4M</b><span>collectibles indexed<br>during private beta</span></div>
+        <div class="stat"><b class="grad">41,200</b><span>frens in the<br>community chat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="road" id="roadmap">
+    <div class="wrap">
+      <div class="head">
+        <h2>Roadmap</h2>
+        <p>Four phases.<br>Dates, not vibes.</p>
+      </div>
+      <div class="phases">
+        <div class="phase glass gb done">
+          <div class="top"><span class="grad">Phase 01</span><span class="tagchip">Shipped</span></div>
+          <h3>Private beta</h3>
+          <p>12,000 collectors. 8 chains. Gallery view.</p>
+        </div>
+        <div class="phase glass gb now">
+          <div class="top"><span class="grad">Phase 02</span><span class="tagchip">12.09.21</span></div>
+          <h3>Public launch</h3>
+          <p>Open to all. Browser extension and .orbit names.</p>
+        </div>
+        <div class="phase glass gb">
+          <div class="top"><span class="grad">Phase 03</span><span class="tagchip">Q1 2022</span></div>
+          <h3>Mobile app</h3>
+          <p>Your gallery in your pocket. Scan to connect.</p>
+        </div>
+        <div class="phase glass gb">
+          <div class="top"><span class="grad">Phase 04</span><span class="tagchip">Q2 2022</span></div>
+          <h3>Orbital for creators</h3>
+          <p>Drops, allowlists and token-gated rooms.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <h2>Built for people who <span class="grad">collect</span>, not just hold.</h2>
+    <div class="feat">
+      <div class="card glass gb"><span class="n grad">01 / GALLERY</span><h3>Every piece, one wall</h3><p>Orbital pulls your collectibles from 8 chains into a single gallery. Sort by collection, chain or date collected.</p></div>
+      <div class="card glass gb"><span class="n grad">02 / CUSTODY</span><h3>Your keys stay yours</h3><p>Keys are made and stored on your device. We never see them. Hardware wallets plug straight in.</p></div>
+      <div class="card glass gb"><span class="n grad">03 / SAFETY</span><h3>Read before you sign</h3><p>Every request is shown in plain words before you approve it. Known scam contracts are flagged.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gb">
+  <div>
+    <h2>The countdown is better with frens.</h2>
+    <p>41,200 collectors are already in the community chat. Launch day roles go out 12.09.</p>
+  </div>
+  <a class="pillbtn fill lg" href="#">Join the community chat</a>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2021 Orbital Labs</span><span>Orbital is a self-custody wallet. Nothing on this page is financial advice.</span></div>
+</footer>
+
+<script>
+  // Countdown ticks down from the values shown at load.
+  (function () {
+    var t = 4 * 86400 + 12 * 3600 + 36 * 60 + 8, p = function (n) { return (n < 10 ? '0' : '') + n; };
+    setInterval(function () {
+      if (t > 0) t--;
+      document.getElementById('cd').textContent = p(Math.floor(t / 86400));
+      document.getElementById('ch').textContent = p(Math.floor(t % 86400 / 3600));
+      document.getElementById('cm').textContent = p(Math.floor(t % 3600 / 60));
+      document.getElementById('cs').textContent = p(t % 60);
+    }, 1000);
+  })();
+</script>
+</body>
+</html>

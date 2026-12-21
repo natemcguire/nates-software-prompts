@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipyard. Deploy from a git push in seconds.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --fg: #FFFFFF;
+    --border: #333333;
+    --muted: #888888;
+    --accent: #0070F3;
+    --radius: 5px;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #FFFFFF;
+    --fg: #000000;
+    --border: #EAEAEA;
+    --muted: #666666;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+    transition: background 150ms ease, color 150ms ease;
+  }
+  a { color: inherit; text-decoration: none; transition: color 150ms ease, border-color 150ms ease, background 150ms ease; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* nav */
+  .nav { border-bottom: 1px solid var(--border); }
+  .nav .wrap { height: 64px; display: flex; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.03em; }
+  .logo svg { display: block; }
+  .nav-links { display: flex; gap: 24px; margin-left: 40px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover, .login:hover { color: var(--fg); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    height: 32px; width: 196px; padding: 0 6px 0 10px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-size: 13px; color: var(--muted);
+  }
+  .search span.txt { flex: 1; }
+  kbd {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 5px;
+    font-family: var(--sans); font-size: 11px; font-weight: 500; line-height: 1;
+    color: var(--muted);
+    border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px;
+    background: var(--bg);
+  }
+  .toggle {
+    display: flex; height: 32px; padding: 3px; gap: 2px;
+    border: 1px solid var(--border); border-radius: var(--radius); background: none; cursor: pointer;
+  }
+  .toggle span { width: 26px; height: 24px; display: grid; place-items: center; border-radius: 3px; color: var(--muted); transition: background 150ms ease, color 150ms ease; }
+  [data-theme="dark"] .toggle .moon, [data-theme="light"] .toggle .sun { background: var(--border); color: var(--fg); }
+  .login { font-size: 14px; color: var(--muted); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 28px;
+    font-family: var(--sans); font-size: 15px; font-weight: 500;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--bg); color: var(--fg); cursor: pointer;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .btn:hover { border-color: var(--fg); }
+  .btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn.primary:hover { background: var(--bg); color: var(--fg); }
+  .btn.small { height: 32px; padding: 0 12px; font-size: 13px; }
+
+  /* hero */
+  .hero { padding: 64px 0 0; text-align: center; }
+  .announce {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 30px; padding: 0 12px 0 4px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-size: 13px; color: var(--muted);
+  }
+  .announce:hover { border-color: var(--muted); color: var(--fg); }
+  .announce b {
+    font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #FFFFFF; background: var(--accent); border-radius: 3px; padding: 2px 7px;
+  }
+  .announce i { font-style: normal; color: var(--fg); }
+  h1 {
+    margin-top: 26px;
+    font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -0.04em;
+  }
+  .sub { margin: 20px auto 0; max-width: 640px; font-size: 20px; line-height: 1.5; color: var(--muted); letter-spacing: -0.01em; }
+  .sub em { font-style: normal; color: var(--fg); }
+  .cta { margin-top: 32px; display: flex; justify-content: center; gap: 16px; }
+
+  /* terminal */
+  .term {
+    margin: 52px auto 0; text-align: left;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .term-bar {
+    position: relative; height: 38px; display: flex; align-items: center; padding: 0 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--border); background: var(--border); }
+  .term-title { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); pointer-events: none; }
+  .term-tab { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term-body { padding: 18px 20px 20px; font-family: var(--mono); font-size: 13px; line-height: 25px; }
+  .cmd {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 -8px 8px; padding: 6px 6px 6px 12px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .cmd .prompt { color: var(--muted); user-select: none; }
+  .cmd code { flex: 1; font-family: var(--mono); font-size: 14px; color: var(--fg); }
+  .copy {
+    display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px;
+    font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--muted);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px; cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .copy:hover { color: var(--fg); border-color: var(--fg); }
+  .copy.done { color: var(--accent); border-color: var(--accent); }
+  .row { display: grid; grid-template-columns: 22px 128px 1fr auto; column-gap: 0; color: var(--muted); }
+  .row .g { color: var(--muted); }
+  .row .v { color: var(--fg); }
+  .row .t { color: var(--muted); text-align: right; }
+  .row.plain { grid-template-columns: 22px 1fr; }
+  .row.ok .g, .row.ok .v { color: var(--accent); }
+  .row.ok .d a { color: var(--fg); border-bottom: 1px solid var(--border); }
+  .row.ok .t { color: var(--fg); }
+  .cursor { display: inline-block; width: 8px; height: 16px; background: var(--fg); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* metric strip */
+  .metrics {
+    margin: 24px auto 0;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    text-align: left;
+  }
+  .metrics div { padding: 16px 24px 15px; border-left: 1px solid var(--border); }
+  .metrics div:first-child { border-left: 0; }
+  .metrics strong { display: block; font-size: 28px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.2; }
+  .metrics strong small { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: -0.02em; margin-left: 2px; }
+  .metrics .label { display: block; margin-top: 4px; font-size: 11px; }
+
+  /* features */
+  .section { padding: 96px 0 0; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+  h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: var(--radius); }
+  .cell { padding: 28px 28px 30px; border-left: 1px solid var(--border); border-top: 1px solid var(--border); }
+  .cell:nth-child(3n+1) { border-left: 0; }
+  .cell:nth-child(-n+3) { border-top: 0; }
+  .cell h3 { margin-top: 14px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+  .cell p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .cell code { font-family: var(--mono); font-size: 12.5px; color: var(--fg); }
+  .cell .keys { margin-top: 16px; display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+
+  .logos { margin-top: 96px; padding: 40px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .logos .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .logos .name { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; color: var(--muted); }
+
+  .closing { padding: 96px 0; text-align: center; }
+  .closing p { margin-top: 12px; color: var(--muted); }
+  .closing .cta { margin-top: 28px; }
+
+  footer { border-top: 1px solid var(--border); }
+  footer .wrap { height: 72px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  footer nav { display: flex; gap: 24px; }
+  footer a:hover { color: var(--fg); }
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+  @media (max-width: 860px) {
+    .nav-links, .search, .login { display: none; }
+    .hero { padding-top: 48px; }
+    h1 { font-size: 48px; }
+    .sub { font-size: 17px; }
+    .cta { flex-direction: column; align-items: stretch; }
+    .term-body { font-size: 11.5px; padding: 14px; overflow-x: auto; }
+    .row { grid-template-columns: 18px 84px 1fr auto; }
+    .term-tab { display: none; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metrics div:nth-child(3) { border-left: 0; }
+    .metrics div:nth-child(n+3) { border-top: 1px solid var(--border); }
+    .grid { grid-template-columns: 1fr; }
+    .cell { border-left: 0 !important; border-top: 1px solid var(--border) !important; }
+    .cell:first-child { border-top: 0 !important; }
+    .section-head { flex-direction: column; gap: 8px; }
+    footer .wrap { height: auto; padding: 24px; flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Shipyard home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="2" y="4" width="18" height="3" fill="currentColor"/>
+        <path d="M2 10h18a9 9 0 0 1-18 0z" fill="currentColor"/>
+      </svg>
+      Shipyard
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#">Docs</a>
+      <a href="#">Pricing</a>
+      <a href="#">Changelog</a>
+      <a href="#">Status</a>
+    </nav>
+    <div class="nav-right">
+      <a class="search" href="#" aria-label="Search the docs">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.25"/><path d="M9.2 9.2L13 13"/></svg>
+        <span class="txt">Search docs</span>
+        <kbd>⌘</kbd><kbd>K</kbd>
+      </a>
+      <button class="toggle" id="theme" type="button" aria-label="Switch between light and dark">
+        <span class="sun"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><path d="M7 .8v1.8M7 11.4v1.8M.8 7h1.8M11.4 7h1.8M2.6 2.6l1.3 1.3M10.1 10.1l1.3 1.3M2.6 11.4l1.3-1.3M10.1 3.9l1.3-1.3"/></svg></span>
+        <span class="moon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 8.4A5.4 5.4 0 0 1 5.6 2 5.4 5.4 0 1 0 12 8.4z"/></svg></span>
+      </button>
+      <a class="login" href="#">Log in</a>
+      <a class="btn small" href="#">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <a class="announce" href="#"><b>New</b><span>Shipyard 2.0. Cold builds in <i>3.1s</i>.</span><span aria-hidden="true">→</span></a>
+      <h1>Push. Build. Live.</h1>
+      <p class="sub">Shipyard deploys your site from a <em>git push</em> in seconds.<br>No config. No servers. No waiting.</p>
+      <div class="cta">
+        <a class="btn primary" href="#">Start deploying</a>
+        <a class="btn" href="#">Read the docs</a>
+      </div>
+
+      <div class="term" role="group" aria-label="Terminal showing a Shipyard deploy">
+        <div class="term-bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="term-title">~/portfolio (main)</div>
+          <div class="term-tab">zsh</div>
+        </div>
+        <div class="term-body">
+          <div class="cmd">
+            <span class="prompt">$</span>
+            <code id="cmd">npx shipyard deploy</code>
+            <button class="copy" id="copy" type="button" aria-label="Copy the install command">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><path d="M8 4V2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="row"><span class="g">&gt;</span><span class="v">Linked</span><span class="d">marlow/portfolio at 3f9c2ab</span><span class="t">12ms</span></div>
+          <div class="row"><span class="g">&gt;</span><span class="v">Installed</span><span class="d">214 packages from cache</span><span class="t">480ms</span></div>
+          <div class="row"><span class="g">&gt;</span><span class="v">Built</span><span class="d">48 pages, 1.8 MB</span><span class="t">1.9s</span></div>
+          <div class="row"><span class="g">&gt;</span><span class="v">Uploaded</span><span class="d">212 files to 24 regions</span><span class="t">640ms</span></div>
+          <div class="row ok"><span class="g">✓</span><span class="v">Ready</span><span class="d"><a href="#">https://portfolio-3f9c2ab.shipyard.sh</a></span><span class="t">3.1s</span></div>
+          <div class="row plain"><span class="g">$</span><span><i class="cursor"></i></span></div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div><strong>3.1<small>s</small></strong><span class="label">Median deploy</span></div>
+        <div><strong>38<small>ms</small></strong><span class="label">Global TTFB</span></div>
+        <div><strong>24</strong><span class="label">Edge regions</span></div>
+        <div><strong>0</strong><span class="label">Config files</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Fast. Then faster.</h2>
+        <span class="label">What you get</span>
+      </div>
+      <div class="grid">
+        <div class="cell">
+          <span class="label">01 / Push</span>
+          <h3>Git is the interface</h3>
+          <p>Connect a repo once. Every <code>git push</code> builds and deploys. No dashboard required.</p>
+        </div>
+        <div class="cell">
+          <span class="label">02 / Preview</span>
+          <h3>A URL per branch</h3>
+          <p>Each commit gets its own address. Share it. Review it. Merge it.</p>
+        </div>
+        <div class="cell">
+          <span class="label">03 / Cache</span>
+          <h3>Builds that remember</h3>
+          <p>Dependencies restore in 480ms. Only changed pages rebuild.</p>
+        </div>
+        <div class="cell">
+          <span class="label">04 / Edge</span>
+          <h3>24 regions. One command.</h3>
+          <p>Files land next to your visitors. 38ms to first byte, measured worldwide.</p>
+        </div>
+        <div class="cell">
+          <span class="label">05 / Rollback</span>
+          <h3>Undo in 200ms</h3>
+          <p>Every deploy is kept. Point production at any of them with <code>shipyard rollback</code>.</p>
+          <div class="keys"><kbd>⌘</kbd><kbd>Z</kbd><span>in the dashboard</span></div>
+        </div>
+        <div class="cell">
+          <span class="label">06 / Domains</span>
+          <h3>HTTPS by default</h3>
+          <p>Add a domain with <code>shipyard domains add</code>. Certificates issue and renew themselves.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos" aria-label="Teams that deploy with Shipyard">
+    <div class="wrap">
+      <span class="label">Deployed by</span>
+      <span class="name"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg>Halden</span>
+      <span class="name"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/></svg>Brightloop</span>
+      <span class="name"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15L8 1l7 14H1z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Kestrel Labs</span>
+      <span class="name"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14M8 1v14" stroke="currentColor" stroke-width="3"/></svg>Parcelle</span>
+      <span class="name"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v12H2zM9 2h5v12H9z" fill="currentColor"/></svg>Vantry</span>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>One command. Go.</h2>
+      <p>Free for personal sites. Your first deploy takes about a minute, most of it typing.</p>
+      <div class="cta">
+        <a class="btn primary" href="#">Start deploying</a>
+        <a class="btn" href="#">Read the docs</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2019 Shipyard, Inc.</span>
+    <nav aria-label="Footer">
+      <a href="#">Docs</a><a href="#">Pricing</a><a href="#">Changelog</a><a href="#">Privacy</a>
+    </nav>
+    <span class="status"><i></i>All systems normal</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this, text = document.getElementById('cmd').textContent;
+    var done = function () {
+      btn.classList.add('done'); btn.querySelector('span').textContent = 'Copied';
+      setTimeout(function () { btn.classList.remove('done'); btn.querySelector('span').textContent = 'Copy'; }, 1500);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, done); }
+    else { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+  });
+  document.getElementById('theme').addEventListener('click', function () {
+    var r = document.documentElement;
+    r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+</script>
+</body>
+</html>

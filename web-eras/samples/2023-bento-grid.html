@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Buds 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #000000;
+    --tile: #1D1D1F;
+    --text: #F5F5F7;
+    --muted: #A1A1A6;
+    --blue: #0066CC;
+    --r: 28px;
+    --gap: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--page);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.3;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #4DA3FF; outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  /* local nav */
+  .nav { height: 52px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .nav .name { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; }
+  .nav ul { list-style: none; display: flex; align-items: center; gap: 28px; font-size: 12px; color: #D2D2D7; }
+  .nav li.on { color: #86868B; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--blue); color: #fff; font-weight: 500; border-radius: 980px;
+    font-size: 12px; padding: 5px 13px; border: 0; cursor: pointer; font-family: inherit;
+  }
+  .btn.big { font-size: 17px; padding: 12px 0; width: 100%; font-weight: 500; }
+
+  /* heading */
+  .head { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 34px; padding-bottom: 24px; }
+  h1 { font-size: 56px; line-height: 1.07; font-weight: 600; letter-spacing: -0.028em; }
+  .head p { font-size: 17px; color: var(--muted); padding-bottom: 8px; }
+  .head p a { color: #4DA3FF; margin-left: 14px; }
+
+  /* grid */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 163px;
+    gap: var(--gap);
+  }
+  .tile {
+    position: relative; overflow: hidden;
+    background: var(--tile); border-radius: var(--r);
+    padding: 26px 28px;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1);
+    display: flex; flex-direction: column;
+  }
+  .tile:hover { transform: scale(1.02); }
+  .tile svg.art { position: absolute; pointer-events: none; }
+  .tile > .t, .tile > .c, .tile > .fig, .tile > .eyebrow { position: relative; z-index: 2; }
+  .t { font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.018em; }
+  .c { font-size: 15px; color: var(--muted); margin-top: 6px; letter-spacing: -0.005em; }
+  .fig { font-size: 88px; line-height: .95; font-weight: 600; letter-spacing: -0.045em; }
+  .fig small { font-size: 34px; letter-spacing: -0.02em; margin-left: 4px; font-weight: 600; }
+  .eyebrow { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-bottom: 8px; }
+  .push { margin-top: auto; }
+
+  .hero   { grid-column: 1 / span 5;  grid-row: 1 / span 2; padding: 34px 36px; }
+  .anc    { grid-column: 6 / span 4;  grid-row: 1; }
+  .chip   { grid-column: 6 / span 4;  grid-row: 2; }
+  .batt   { grid-column: 10 / span 3; grid-row: 1 / span 2; }
+  .spat   { grid-column: 1 / span 4;  grid-row: 3 / span 2; }
+  .colors { grid-column: 5 / span 5;  grid-row: 3; }
+  .ip     { grid-column: 5 / span 5;  grid-row: 4; }
+  .price  { grid-column: 10 / span 3; grid-row: 3 / span 2; }
+
+  .hero .t { font-size: 44px; letter-spacing: -0.03em; line-height: 1.04; }
+  .hero .c { font-size: 19px; margin-top: 10px; }
+  .hero svg.art { inset: 0; width: 100%; height: 100%; }
+
+  .batt .fig {
+    background: linear-gradient(120deg, #7CF29A 0%, #30D158 38%, #2CC7E8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-bottom: 6px; margin-left: -3px;
+  }
+  .batt svg.art { left: 0; right: 0; bottom: 0; width: 100%; height: 190px; }
+
+  .anc svg.art { left: 0; right: 0; top: 0; width: 100%; height: 100%; }
+  .anc .noise { animation: drift 2.4s linear infinite; }
+  @keyframes drift { to { transform: translateX(-36px); } }
+
+  .chip svg.art { right: 22px; top: 10px; width: 196px; height: 196px; }
+
+  .spat svg.art { inset: 0; width: 100%; height: 100%; }
+  .orbit { transform-origin: 201px 232px; animation: spin 18s linear infinite; }
+  .orbit.b { animation-duration: 28s; animation-direction: reverse; }
+  .orbit.c { animation-duration: 40s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .colors svg.art { right: 4px; bottom: 0; width: 300px; height: 150px; }
+  .colors .c { max-width: 150px; }
+  .names { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: auto; position: relative; z-index: 2; }
+  .names span { display: inline-flex; align-items: center; gap: 6px; }
+  .names i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+
+  .ip .fig { font-size: 76px; }
+  .ip svg.art { right: 0; top: 0; width: 300px; height: 163px; }
+
+  .price .fig { font-size: 84px; }
+  .price svg.art { inset: 0; width: 100%; height: 100%; }
+
+  /* below the fold */
+  .specs { padding: 96px 0 120px; }
+  .specs h2 { font-size: 48px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 32px; }
+  .specs dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+  .specs div { background: var(--tile); border-radius: var(--r); padding: 26px 28px; }
+  .specs dt { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .specs dd { font-size: 24px; font-weight: 600; letter-spacing: -0.018em; }
+  footer { border-top: 1px solid rgba(255,255,255,.14); padding: 20px 0 40px; font-size: 12px; color: #86868B; }
+
+  @media (prefers-reduced-motion: reduce) { .orbit, .anc .noise { animation: none; } .tile { transition: none; } }
+
+  @media (max-width: 900px) {
+    h1 { font-size: 40px; }
+    .head { display: block; }
+    .nav ul li:not(:last-child) { display: none; }
+    .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .tile { grid-column: 1 / -1 !important; grid-row: auto !important; min-height: 220px; }
+    .hero, .batt, .spat, .price { min-height: 360px; }
+    .specs dl { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="headG" cx="34%" cy="26%" r="86%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".38" stop-color="#F3F3F5"/>
+      <stop offset=".72" stop-color="#C9C9CF"/>
+      <stop offset="1" stop-color="#7E7E86"/>
+    </radialGradient>
+    <linearGradient id="stemG" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#8C8C94"/>
+      <stop offset=".16" stop-color="#DCDCE0"/>
+      <stop offset=".4" stop-color="#FFFFFF"/>
+      <stop offset=".66" stop-color="#E6E6EA"/>
+      <stop offset="1" stop-color="#8E8E96"/>
+    </linearGradient>
+    <linearGradient id="stemFade" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".28"/>
+      <stop offset=".3" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="tipG" cx="60%" cy="35%" r="80%">
+      <stop offset="0" stop-color="#F4F4F6"/>
+      <stop offset=".6" stop-color="#CFCFD5"/>
+      <stop offset="1" stop-color="#8D8D95"/>
+    </radialGradient>
+    <radialGradient id="tipHole" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#18181A"/>
+      <stop offset=".7" stop-color="#3A3A3E"/>
+      <stop offset="1" stop-color="#9A9AA1"/>
+    </radialGradient>
+    <linearGradient id="sensorG" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#4A4A50"/>
+      <stop offset=".5" stop-color="#0E0E10"/>
+      <stop offset="1" stop-color="#2A2A2E"/>
+    </linearGradient>
+    <linearGradient id="capG" x1="0" x2="1">
+      <stop offset="0" stop-color="#6E6E76"/>
+      <stop offset=".45" stop-color="#F2F2F4"/>
+      <stop offset="1" stop-color="#77777F"/>
+    </linearGradient>
+    <linearGradient id="grooveG" x1="0" x2="1">
+      <stop offset="0" stop-color="#A9A9B0"/>
+      <stop offset="1" stop-color="#E9E9EC"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#4A4A52" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#2B2B2F" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#1D1D1F" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+
+    <!-- one earbud, stem down, ear tip to the left -->
+    <symbol id="bud" viewBox="0 0 280 440" overflow="visible">
+      <g transform="rotate(-22 58 124)">
+        <ellipse cx="58" cy="124" rx="52" ry="64" fill="url(#tipG)"/>
+        <ellipse cx="40" cy="124" rx="21" ry="33" fill="url(#tipHole)"/>
+        <ellipse cx="74" cy="92" rx="10" ry="22" fill="#fff" opacity=".55" filter="url(#soft)"/>
+      </g>
+      <rect x="140" y="128" width="64" height="292" rx="32" fill="url(#stemG)"/>
+      <rect x="140" y="128" width="64" height="292" rx="32" fill="url(#stemFade)"/>
+      <rect x="164" y="262" width="11" height="84" rx="5.5" fill="url(#grooveG)"/>
+      <ellipse cx="172" cy="411" rx="19" ry="6.5" fill="url(#capG)"/>
+      <path d="M84,34 C140,-4 228,20 244,98 C255,158 216,208 158,210 C102,212 56,182 46,128 C40,90 54,54 84,34Z" fill="url(#headG)"/>
+      <ellipse cx="184" cy="82" rx="27" ry="15" transform="rotate(34 184 82)" fill="url(#sensorG)"/>
+      <ellipse cx="178" cy="77" rx="12" ry="3.5" transform="rotate(34 178 77)" fill="#fff" opacity=".22"/>
+      <ellipse cx="118" cy="62" rx="42" ry="16" transform="rotate(-30 118 62)" fill="#fff" opacity=".9" filter="url(#soft)"/>
+      <ellipse cx="128" cy="176" rx="26" ry="9" transform="rotate(8 128 176)" fill="#1D1D1F"/>
+      <ellipse cx="128" cy="176" rx="26" ry="9" transform="rotate(8 128 176)" fill="none" stroke="#8E8E96" stroke-width="1.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Product">
+  <div class="wrap">
+    <a class="name" href="#top">Aura Buds 2</a>
+    <ul>
+      <li class="on">Overview</li>
+      <li><a href="#specs">Tech Specs</a></li>
+      <li><a href="#specs">Compare</a></li>
+      <li><a class="btn" href="#buy">Buy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="head">
+    <h1>Aura Buds 2 at a glance.</h1>
+    <p>From $149 <a href="#buy">Buy&nbsp;›</a></p>
+  </header>
+
+  <section class="bento" aria-label="Highlights">
+
+    <article class="tile hero">
+      <div class="eyebrow">New</div>
+      <div class="t">Aura Buds 2</div>
+      <div class="c">Wireless earbuds.</div>
+      <svg class="art" viewBox="0 0 507 342" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Photo to shoot: two white Aura Buds 2 earbuds on a dark surface, lit from the upper left, cropped by the bottom and right edges of the frame.">
+        <ellipse cx="350" cy="230" rx="260" ry="210" fill="url(#spot)"/>
+        <ellipse cx="350" cy="336" rx="140" ry="22" fill="#000" opacity=".55" filter="url(#softer)"/>
+        <g transform="translate(166 122) rotate(-9 150 220) scale(.96)">
+          <use href="#bud" width="280" height="440"/>
+        </g>
+        <g transform="translate(660 52) scale(-1 1) rotate(-15 150 220) scale(1.08)">
+          <use href="#bud" width="280" height="440"/>
+        </g>
+      </svg>
+    </article>
+
+    <article class="tile anc">
+      <svg class="art" viewBox="0 0 402 163" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <clipPath id="ancL"><rect x="0" y="0" width="196" height="110"/></clipPath>
+        </defs>
+        <g clip-path="url(#ancL)">
+          <path class="noise" d="M-40,54 l6,-18 6,30 6,-34 6,40 6,-26 6,16 6,-32 6,38 6,-22 6,14 6,-30 6,36 6,-28 6,20 6,-34 6,40 6,-24 6,12 6,-28 6,34 6,-22 6,18 6,-32 6,38 6,-26 6,14 6,-30 6,36 6,-20 6,12 6,-28 6,34 6,-24 6,16 6,-22 6,12 6,-18 6,30 6,-34 6,40 6,-26 6,16 6,-32 6,38 6,-22 6,14" fill="none" stroke="#6E6E73" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+        <rect x="191" y="22" width="20" height="64" rx="10" fill="#F5F5F7"/>
+        <path d="M222,54 H402" stroke="#F5F5F7" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="t push">Active Noise Cancelling</div>
+    </article>
+
+    <article class="tile chip">
+      <svg class="art" viewBox="0 0 190 190" aria-hidden="true">
+        <defs>
+          <linearGradient id="chipBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4A4A4F"/><stop offset=".5" stop-color="#232326"/><stop offset="1" stop-color="#0C0C0E"/>
+          </linearGradient>
+          <linearGradient id="chipEdge" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#B8B8BE"/><stop offset=".5" stop-color="#55555B"/><stop offset="1" stop-color="#2A2A2E"/>
+          </linearGradient>
+          <linearGradient id="chipText" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9A9AA1"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#6E6E73" stroke-width="3" stroke-linecap="round">
+          <path d="M52,22v14M72,22v14M92,22v14M112,22v14M132,22v14M52,152v14M72,152v14M92,152v14M112,152v14M132,152v14"/>
+          <path d="M20,54h14M20,74h14M20,94h14M20,114h14M20,134h14M150,54h14M150,74h14M150,94h14M150,114h14M150,134h14"/>
+        </g>
+        <rect x="32" y="34" width="120" height="120" rx="22" fill="url(#chipBody)" stroke="url(#chipEdge)" stroke-width="1.5"/>
+        <rect x="42" y="44" width="100" height="100" rx="14" fill="none" stroke="#fff" stroke-opacity=".08"/>
+        <text x="92" y="109" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="44" font-weight="600" letter-spacing="-1.5" fill="url(#chipText)">H3</text>
+      </svg>
+      <div class="eyebrow push" style="margin-bottom:4px">New</div>
+      <div class="t">H3 chip</div>
+    </article>
+
+    <article class="tile batt">
+      <div class="fig">32<small>hrs</small></div>
+      <div class="c">Battery with the case.</div>
+      <svg class="art" viewBox="0 0 298 190" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Photo to shoot: the white Aura Buds 2 charging case, front on, green status light on, cropped by the bottom edge.">
+        <defs>
+          <linearGradient id="caseG" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#EDEDF0"/><stop offset="1" stop-color="#A9A9B1"/>
+          </linearGradient>
+          <linearGradient id="caseSide" x1="0" x2="1">
+            <stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".12" stop-color="#000" stop-opacity="0"/>
+            <stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="149" cy="120" rx="170" ry="110" fill="url(#spot)"/>
+        <rect x="52" y="40" width="194" height="210" rx="62" fill="url(#caseG)"/>
+        <rect x="52" y="40" width="194" height="210" rx="62" fill="url(#caseSide)"/>
+        <path d="M53,106 H245" stroke="#8E8E96" stroke-width="1.6"/>
+        <path d="M53,108 H245" stroke="#fff" stroke-width="1" opacity=".8"/>
+        <ellipse cx="118" cy="66" rx="52" ry="12" fill="#fff" opacity=".9" filter="url(#soft)"/>
+        <circle cx="149" cy="134" r="4.2" fill="#30D158"/>
+        <circle cx="149" cy="134" r="9" fill="#30D158" opacity=".22"/>
+      </svg>
+    </article>
+
+    <article class="tile spat">
+      <svg class="art" viewBox="0 0 402 342" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="core" cx="40%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#D2D2D7"/><stop offset="1" stop-color="#8E8E96"/>
+          </radialGradient>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="201" cy="232" r="250" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1.5"/>
+        <circle cx="201" cy="232" r="196" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5"/>
+        <circle cx="201" cy="232" r="144" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+        <circle cx="201" cy="232" r="94" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>
+        <circle cx="201" cy="232" r="70" fill="url(#halo)"/>
+        <g class="orbit">
+          <circle cx="295" cy="232" r="7" fill="#F5F5F7"/>
+          <circle cx="107" cy="232" r="4" fill="#F5F5F7" opacity=".5"/>
+        </g>
+        <g class="orbit b" style="transform: rotate(-38deg)">
+          <circle cx="345" cy="232" r="9" fill="#F5F5F7"/>
+          <circle cx="57" cy="232" r="5" fill="#F5F5F7" opacity=".55"/>
+        </g>
+        <g class="orbit c" style="transform: rotate(-112deg)">
+          <circle cx="397" cy="232" r="6" fill="#F5F5F7" opacity=".8"/>
+          <circle cx="5" cy="232" r="10" fill="#F5F5F7" opacity=".35"/>
+        </g>
+        <!-- listener seen from above -->
+        <circle cx="201" cy="232" r="30" fill="url(#core)"/>
+        <rect x="163" y="221" width="12" height="22" rx="6" fill="#F5F5F7"/>
+        <rect x="227" y="221" width="12" height="22" rx="6" fill="#F5F5F7"/>
+        <path d="M195,198 L201,188 L207,198" fill="none" stroke="#D2D2D7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="t">Spatial Audio</div>
+      <div class="c">Sound from every direction.</div>
+    </article>
+
+    <article class="tile colors">
+      <div class="t">Four colors</div>
+      <div class="c">Chalk, Graphite, Sage, Dusk.</div>
+      <svg class="art" viewBox="0 0 330 165" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Photo to shoot: four charging cases in a row in chalk, graphite, sage and dusk, cropped by the bottom edge.">
+        <defs>
+          <linearGradient id="cg1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B4B4BC"/></linearGradient>
+          <linearGradient id="cg2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7A7C86"/><stop offset="1" stop-color="#2B2C32"/></linearGradient>
+          <linearGradient id="cg3" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#CFDCCB"/><stop offset="1" stop-color="#7C8F77"/></linearGradient>
+          <linearGradient id="cg4" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F2C9C5"/><stop offset="1" stop-color="#B27A78"/></linearGradient>
+        </defs>
+        <g>
+          <rect x="8"   y="52" width="68" height="150" rx="24" fill="url(#cg1)"/>
+          <rect x="88"  y="36" width="68" height="150" rx="24" fill="url(#cg2)"/>
+          <rect x="168" y="52" width="68" height="150" rx="24" fill="url(#cg3)"/>
+          <rect x="248" y="36" width="68" height="150" rx="24" fill="url(#cg4)"/>
+          <g stroke="#000" stroke-opacity=".28" stroke-width="1.2">
+            <path d="M8,78H76M88,62H156M168,78H236M248,62H316"/>
+          </g>
+          <g fill="#fff" opacity=".5" filter="url(#soft)">
+            <ellipse cx="32" cy="62" rx="16" ry="4"/><ellipse cx="112" cy="46" rx="16" ry="4"/><ellipse cx="192" cy="62" rx="16" ry="4"/><ellipse cx="272" cy="46" rx="16" ry="4"/>
+          </g>
+          <g fill="#30D158"><circle cx="42" cy="90" r="1.8"/><circle cx="122" cy="74" r="1.8"/><circle cx="202" cy="90" r="1.8"/><circle cx="282" cy="74" r="1.8"/></g>
+        </g>
+      </svg>
+    </article>
+
+    <article class="tile ip">
+      <div class="fig">IP55</div>
+      <div class="c">Water resistance.</div>
+      <svg class="art" viewBox="0 0 300 163" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="drop" cx="36%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"/>
+            <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".1"/>
+            <stop offset="1" stop-color="#FFFFFF" stop-opacity=".2"/>
+          </radialGradient>
+        </defs>
+        <g fill="url(#drop)" stroke="#fff" stroke-opacity=".16">
+          <circle cx="238" cy="58" r="34"/><circle cx="162" cy="112" r="24"/><circle cx="290" cy="132" r="30"/>
+          <circle cx="170" cy="36" r="13"/><circle cx="110" cy="68" r="9"/><circle cx="216" cy="138" r="11"/>
+          <circle cx="288" cy="14" r="15"/><circle cx="118" cy="140" r="6"/><circle cx="198" cy="84" r="5"/><circle cx="76" cy="110" r="5"/>
+          <circle cx="138" cy="18" r="4"/><circle cx="254" cy="104" r="4"/>
+        </g>
+        <g fill="#fff" opacity=".8">
+          <ellipse cx="226" cy="44" rx="8" ry="4" transform="rotate(-30 226 44)"/>
+          <ellipse cx="154" cy="102" rx="6" ry="3" transform="rotate(-30 154 102)"/>
+          <ellipse cx="280" cy="120" rx="7" ry="3.5" transform="rotate(-30 280 120)"/>
+          <ellipse cx="166" cy="31" rx="3.4" ry="1.8" transform="rotate(-30 166 31)"/>
+          <ellipse cx="284" cy="8" rx="4" ry="2" transform="rotate(-30 284 8)"/>
+          <ellipse cx="213" cy="134" rx="3" ry="1.5" transform="rotate(-30 213 134)"/>
+        </g>
+      </svg>
+    </article>
+
+    <article class="tile price" id="buy">
+      <svg class="art" viewBox="0 0 298 342" preserveAspectRatio="xMaxYMin slice" role="img" aria-label="Photo to shoot: one white earbud at the top right, its stem cropped by the right edge.">
+        <ellipse cx="230" cy="80" rx="170" ry="150" fill="url(#spot)" opacity=".7"/>
+        <g transform="translate(214 70) rotate(-34) scale(.64) translate(-145 -120)">
+          <use href="#bud" width="280" height="440"/>
+        </g>
+      </svg>
+      <div class="eyebrow push">Aura Buds 2</div>
+      <div class="fig">$149</div>
+      <a class="btn big" href="#buy" style="margin-top:18px">Buy</a>
+    </article>
+
+  </section>
+
+  <section class="specs" id="specs">
+    <h2>Tech specs.</h2>
+    <dl>
+      <div><dt>Battery</dt><dd>32 hrs with the case</dd></div>
+      <div><dt>Chip</dt><dd>H3</dd></div>
+      <div><dt>Listening</dt><dd>Active Noise Cancelling, Spatial Audio</dd></div>
+      <div><dt>Resistance</dt><dd>IP55</dd></div>
+      <div><dt>Colors</dt><dd>Chalk, Graphite, Sage, Dusk</dd></div>
+      <div><dt>Price</dt><dd>$149</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer><div class="wrap">Aura Buds 2. Battery life with the charging case. Colors shown are Chalk, Graphite, Sage and Dusk.</div></footer>
+
+</body>
+</html>

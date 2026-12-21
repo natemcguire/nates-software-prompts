@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parsley. Email newsletters for small shops.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#FFE01B;--ink:#241C15;--off:#EFEEEA;--teal:#007C89}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Work Sans",Helvetica,Arial,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.serif{font-family:Fraunces,"Cooper Light",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;font-weight:340}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1248px;margin:0 auto;padding:0 20px;position:relative}
+
+.hero{background:var(--yellow);height:750px;position:relative}
+.nav{height:100px;display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-size:34px;line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:34px;height:40px;margin-top:-6px}
+.nav ul{list-style:none;display:flex;gap:36px;margin-left:60px;font-size:16px;font-weight:500}
+.nav ul a,.nav .login{color:var(--ink);text-decoration:none}
+.nav ul a:hover,.nav .login:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:28px;font-size:16px;font-weight:500}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border-radius:0;transition:background .15s}
+.btn:hover{background:#00656F}
+.btn.sm{padding:12px 20px;font-size:16px}
+.btn.lg{padding:20px 38px;font-size:20px}
+
+h1{font-size:78px;line-height:1.03;letter-spacing:-.022em;max-width:640px;margin-top:30px}
+.hero p.lede{font-size:20px;line-height:1.55;max-width:540px;margin-top:24px}
+.go{display:flex;align-items:center;gap:30px;margin-top:30px}
+.go .alt{color:var(--ink);font-weight:500;font-size:17px;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.fine{margin-top:16px;font-size:15px}
+.bird{position:absolute;right:6px;top:58px;width:716px;pointer-events:none}
+.bird svg{display:block;width:100%;height:auto;overflow:visible}
+
+.who{background:#fff;padding:34px 0 72px}
+.who small{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.who p{font-size:33px;line-height:1.24;max-width:800px;margin-top:10px;letter-spacing:-.01em}
+
+section{padding:104px 0}
+.off{background:var(--off)}
+h2{font-size:60px;line-height:1.06;letter-spacing:-.02em;max-width:780px}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px}
+.jobs svg{width:150px;height:130px;display:block;margin-bottom:18px;overflow:visible}
+.jobs h3{font-size:30px;line-height:1.15;margin-bottom:10px}
+.jobs p{max-width:330px}
+.yellow{background:var(--yellow)}
+.yellow p{font-size:20px;max-width:520px;margin:22px 0 32px}
+footer{background:var(--off);padding:48px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center}
+footer ul{list-style:none;display:flex;gap:28px}
+footer a{color:var(--ink)}
+
+@media (max-width:1000px){
+  .nav ul,.nav .login{display:none}
+  .hero{height:auto;padding-bottom:0}
+  h1{font-size:46px;margin-top:20px}
+  .go{flex-direction:column;align-items:flex-start;gap:18px}
+  .bird{position:relative;right:auto;top:auto;width:100%;margin-top:24px}
+  .who p{font-size:24px}
+  h2{font-size:38px}
+  .jobs{grid-template-columns:1fr}
+  section{padding:64px 0}
+  footer .wrap{flex-direction:column;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wob2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="12" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="#" class="logo serif" aria-label="Parsley home">
+        <svg viewBox="0 0 34 40" fill="none" stroke="#241C15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" filter="url(#wob2)"><path d="M17 38c0-8 0-14 1-20"/><path d="M18 18c-7 1-12-3-11-9 3-1 5 0 6 2 0-4 2-7 6-8 3 2 4 5 3 8 2-2 5-3 8-1 0 6-5 9-12 8z" fill="#007C89"/><path d="M17 30c-4-1-7-3-8-6M18 27c3-1 6-2 8-5"/></svg>
+        Parsley
+      </a>
+      <ul>
+        <li><a href="#">Templates</a></li>
+        <li><a href="#">What it does</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Shop stories</a></li>
+      </ul>
+      <div class="right">
+        <a href="#" class="login">Log in</a>
+        <a href="#" class="btn sm">Sign up free</a>
+      </div>
+    </nav>
+
+    <h1 class="serif">Write to your regulars before the kettle boils.</h1>
+    <p class="lede">Parsley is email newsletters for small shops. Pick a template, say what's new on the shelf and press send. Then go and unlock the front door.</p>
+    <div class="go">
+      <a href="#" class="btn lg">Sign up free</a>
+      <a href="#" class="alt">See a newsletter a baker sent</a>
+    </div>
+    <p class="fine">Free until your list is longer than your street.</p>
+  </div>
+
+  <div class="bird">
+    <svg viewBox="0 0 716 780" role="img" aria-label="Ink drawing: a long-legged bird in rubber boots carries a tiny corner shop on its back and a letter in its beak. Its tail is a bunch of parsley.">
+      <!-- flat color, printed a little off the line -->
+      <g transform="translate(6 5)">
+        <path d="M158 352c-12-72 56-126 148-128s162 38 164 106-72 116-166 116c-82 0-136-32-146-94z" fill="#fff"/>
+        <path d="M408 244c26-30 50-68 66-106-12-32 12-62 44-60 30 2 44 30 32 56-6 14-12 22-20 28-16 54-40 100-68 138z" fill="#fff"/>
+        <path d="M590 128l86 18-12 60-86-18z" fill="#fff"/>
+        <path d="M226 236l4-104-8 0 0-32 142-4 0 32-12 0 6 104z" fill="#fff"/>
+        <path d="M222 140l29-1-5 33c-6 14-28 14-32 0zM279 138l29-1 2 33c-6 15-28 15-32 1zM336 137l28-1 10 32c-6 15-28 15-32 1z" fill="#007C89"/>
+        <path d="M42 232c-10-14 2-30 16-26 2-16 24-20 32-6 14-8 30 6 22 20 12 8 6 26-10 24-4 12-22 14-28 4-12 8-30 0-32-16z" fill="#007C89"/>
+        <path d="M6 352c-10-12 0-28 14-26 0-16 20-22 30-10 12-10 30 2 24 16 14 6 10 26-6 26-2 12-20 16-28 6-12 10-30 4-34-12z" fill="#007C89"/>
+        <path d="M110 190c-10-14 2-30 16-26 2-16 24-20 32-6 14-8 30 6 22 20 12 8 6 26-10 24-4 12-22 14-28 4-12 8-30 0-32-16z" fill="#007C89"/>
+        <path d="M246 660l34-2 4 34c16 2 34 6 38 16 2 8-4 12-12 12h-66z" fill="#007C89"/>
+        <path d="M358 660l34-2 4 34c16 2 34 6 38 16 2 8-4 12-12 12h-66z" fill="#007C89"/>
+        <path d="M648 150l16 4-3 16-16-4z" fill="#007C89"/>
+        <path d="M62 78l58-12 8 40-58 12z" fill="#fff"/>
+      </g>
+
+      <!-- ink -->
+      <g filter="url(#wob)" fill="none" stroke="#241C15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- parsley tail -->
+        <path d="M164 338c-34-18-64-48-80-88M162 346c-38-2-70-6-106-2M166 330c-16-40-26-80-24-118" stroke-width="4"/>
+        <path d="M42 232c-10-14 2-30 16-26 2-16 24-20 32-6 14-8 30 6 22 20 12 8 6 26-10 24-4 12-22 14-28 4-12 8-30 0-32-16z" stroke-width="4"/>
+        <path d="M6 352c-10-12 0-28 14-26 0-16 20-22 30-10 12-10 30 2 24 16 14 6 10 26-6 26-2 12-20 16-28 6-12 10-30 4-34-12z" stroke-width="4"/>
+        <path d="M110 190c-10-14 2-30 16-26 2-16 24-20 32-6 14-8 30 6 22 20 12 8 6 26-10 24-4 12-22 14-28 4-12 8-30 0-32-16z" stroke-width="4"/>
+        <path d="M60 226l22 8M24 344l26 2M128 186l20 12" stroke-width="3"/>
+
+        <!-- legs and boots -->
+        <path d="M272 444l-26 116 16 102M338 446l34 116 2 100"/>
+        <path d="M246 660l34-2 4 34c16 2 34 6 38 16 2 8-4 12-12 12h-66z"/>
+        <path d="M358 660l34-2 4 34c16 2 34 6 38 16 2 8-4 12-12 12h-66z"/>
+        <path d="M250 672l30-2M362 672l30-2" stroke-width="3"/>
+        <circle cx="246" cy="560" r="5" fill="#241C15" stroke-width="3"/>
+        <circle cx="372" cy="562" r="5" fill="#241C15" stroke-width="3"/>
+
+        <!-- body -->
+        <path d="M158 352c-12-72 56-126 148-128M352 228c68 10 116 46 118 102 2 68-72 116-166 116-82 0-136-32-148-100"/>
+        <path d="M236 318c44-28 114-22 152 22-36 44-102 46-142 16"/>
+        <path d="M286 372c6 12 16 18 28 16M322 368c8 12 18 16 30 12M262 352c2 10 8 16 18 18" stroke-width="3.500"/>
+
+        <!-- neck and head -->
+        <path d="M408 244c26-30 50-68 66-106M462 300c28-38 52-86 68-140"/>
+        <path d="M474 138c-12-32 12-62 44-60 30 2 44 30 32 56-6 14-12 22-22 30"/>
+        <path d="M500 80c-6-18 0-30 10-34M514 78c0-18 8-30 20-30M526 80c6-14 16-20 26-18" stroke-width="3.500"/>
+        <circle cx="526" cy="108" r="4.500" fill="#241C15" stroke-width="3"/>
+        <path d="M516 96c6-6 14-6 20-2" stroke-width="3"/>
+
+        <!-- letter -->
+        <path d="M590 128l86 18-12 60-86-18z"/>
+        <path d="M590 128l38 44 48-26" stroke-width="3.500"/>
+        <path d="M648 150l16 4-3 16-16-4z" stroke-width="3"/>
+        <!-- beak -->
+        <path d="M552 96l72 24-70 14z" fill="#241C15"/>
+
+        <!-- shop -->
+        <path d="M226 238l4-104M352 130l6 104"/>
+        <path d="M218 132l4-34 142-2 2 32z"/>
+        <path d="M214 172c4 14 26 14 32 0 4 14 26 14 32-1 4 14 26 14 32-1 4 14 26 14 32-1 4 14 26 14 32-1l-10-32-142 4z" stroke-width="4"/>
+        <path d="M251 139l-5 33M279 138l-1 33M308 137l2 33M336 137l6 32" stroke-width="3"/>
+        <path d="M276 236l1-40 27-1 1 39" stroke-width="4"/>
+        <circle cx="298" cy="218" r="2.500" fill="#241C15" stroke-width="2"/>
+        <path d="M318 200l26-1 1 21-26 1zM331 200l1 21M236 202l26-1 1 21-26 1zM249 202l1 21" stroke-width="3"/>
+        <path d="M330 98l1-22 17-1 1 22" stroke-width="4"/>
+        <path d="M340 66c-10-16 10-28 18-16 6 10-8 14-10 6M354 36c-6-16 14-24 20-12" stroke-width="3.500"/>
+
+        <!-- small letter left behind -->
+        <path d="M62 78l58-12 8 40-58 12z" stroke-width="4"/>
+        <path d="M62 78l36 22 22-34" stroke-width="3"/>
+        <path d="M146 92l18-4M150 110l14-2M30 104l16-4" stroke-width="3"/>
+
+        <!-- ground -->
+        <path d="M150 726c90-8 220 4 360-4M440 738c40-2 70-2 96 0" stroke-width="4"/>
+        <path d="M196 724l-6-16M206 724l2-18M470 720l-4-14M482 720l4-16" stroke-width="3"/>
+      </g>
+      <g filter="url(#wob2)">
+        <text x="293" y="123" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="600" letter-spacing="5" fill="#241C15" transform="rotate(-1 293 123)" style="font-variation-settings:'opsz' 24,'SOFT' 100,'WONK' 1">SHOP</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="who">
+  <div class="wrap">
+    <small>Who sends with Parsley</small>
+    <p class="serif">Bakeries, bike shops, yarn stores, record shops and the place with the good candles.</p>
+  </div>
+</div>
+
+<section class="off">
+  <div class="wrap">
+    <h2 class="serif">Three jobs. None of them is "learn marketing".</h2>
+    <div class="jobs">
+      <div>
+        <svg viewBox="0 0 150 130" role="img" aria-label="Ink drawing of an envelope walking on two legs"><g transform="translate(4 4)"><path d="M28 24l92-6 6 62-92 6z" fill="#FFE01B"/></g><g filter="url(#wob2)" fill="none" stroke="#241C15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 24l92-6 6 62-92 6z"/><path d="M28 24l50 36 42-42"/><path d="M60 86l-6 30h-12M96 82l8 32h12"/></g></svg>
+        <h3 class="serif">Tell people what's new</h3>
+        <p>Type three lines about the sourdough. Add a photo. That is a newsletter.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 150 130" role="img" aria-label="Ink drawing of a pot with a tiny shop growing in it"><g transform="translate(4 4)"><path d="M44 78h62l-8 44H52z" fill="#007C89"/><path d="M56 40l20-18 20 18v38H56z" fill="#fff"/></g><g filter="url(#wob2)" fill="none" stroke="#241C15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 78h62l-8 44H52z"/><path d="M56 78V40l20-18 20 18v38"/><path d="M70 78V58h12v20"/><path d="M40 78h70"/></g></svg>
+        <h3 class="serif">Grow the list at the till</h3>
+        <p>Put the sign-up link on the counter. Customers add themselves while you wrap.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 150 130" role="img" aria-label="Ink drawing of a hand holding a very small bell"><g transform="translate(4 4)"><path d="M92 22c14 0 22 12 22 26v10H70V48c0-14 8-26 22-26z" fill="#FFE01B"/></g><g filter="url(#wob2)" fill="none" stroke="#241C15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M92 22c14 0 22 12 22 26v10H70V48c0-14 8-26 22-26z"/><path d="M92 14v8M88 66c0 6 8 6 8 0"/><path d="M10 104c20-8 34-20 44-34 6-8 16-6 16 2l-4 14 30-4c8 0 10 10 2 12l-34 10c-14 10-30 16-50 18"/></g></svg>
+        <h3 class="serif">See who came back</h3>
+        <p>Parsley tells you who opened it and who walked in. No charts you need a course for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="yellow">
+  <div class="wrap">
+    <h2 class="serif">Your shop has news. Somebody should say it.</h2>
+    <p>Start with one email to the people who already like you.</p>
+    <a href="#" class="btn lg">Sign up free</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="serif" style="font-size:26px">Parsley</span>
+    <ul><li><a href="#">Help</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul>
+    <span>© 2018 Parsley</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Use this for a shop or story page for handmade and small-batch goods. The style is from 2012.
 
+![Sample page built from this prompt: Copper Kettle Coffee Roasters](samples/2012-vintage-maker.jpg)
+
 Copy everything below the line into your AI tool. Fill in the brief at the end.
 
 ---
@@ -42,7 +44,7 @@ You are a web designer working in 2012. Design and build the page in the brief t
 
 ## Details
 
-- A circular badge with the founding year, a place name and crossed tools.
+- A circular badge with the founding year, a place name and crossed tools, printed in ink on a cream disc.
 - Banners, stars and laurels.
 - Stamp and letterpress textures with slight misregistration.
 - Photos with a faded film look and a soft vignette.
@@ -56,15 +58,18 @@ You are a web designer working in 2012. Design and build the page in the brief t
 
 ## Leave out
 
-These arrived later or belong to another style: gradients, gloss, technology blue and posed stock photos.
+These arrived later or belong to another style: interface gradients, gloss, technology blue and posed stock photos.
 
 ## Rules
 
 - Stay inside 2012. If a technique is not in this prompt and you are unsure it fits the year, leave it out.
 - Build with current HTML and CSS. The page must work on a phone, meet WCAG AA contrast for body text and show a visible focus state, even where the original sites did not.
 - Where a typeface is commercial, use the stand-in named above.
-- Use flat color blocks or inline SVG where a photo would go. Describe the photo to shoot in its alt text.
+- Add no new hue. White, one dark text color and tints or shades of the listed colors are allowed for text, borders and shading, unless the Color section rules them out.
+- Where a listed color fails contrast behind body text, darken the background or change the text color until it passes.
+- Where a photo would go and the brief supplies none, draw the scene in inline SVG in the style of the year. Describe the photo to shoot in its alt text.
 - Take every product fact, price and claim from the brief. If something that changes the page is missing, ask for it in one message and stop.
+- Leave out any section that needs numbers the brief does not give.
 
 ## Deliver
 
@@ -75,8 +80,8 @@ These arrived later or belong to another style: gradients, gloss, technology blu
 
 Fix any item that fails before you reply.
 
-- [ ] The logo is a badge with a year and a place, and the palette has no saturated color.
-- [ ] Only the typefaces and colors listed above are used.
+- [ ] The logo is a badge with a year and a place, and no color falls outside the listed palette.
+- [ ] Only the typefaces listed above are used, and no hue appears that the Color section does not list.
 - [ ] Nothing from "Leave out" appears.
 - [ ] Every fact, price and claim comes from the brief.
 - [ ] The page works at 390px wide and body text meets WCAG AA contrast.

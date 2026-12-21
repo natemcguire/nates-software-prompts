@@ -7,6 +7,23 @@ cd nates-software-prompts/web-eras
 pbcopy < 2017-angled-gradient.md    # macOS: copies the prompt
 ```
 
+## Samples
+
+Each image is the first screen of a page built from that prompt for an invented product. Click one to open its prompt.
+
+| | | |
+|---|---|---|
+| [![2006 Web 2.0 Gloss](samples/2006-web-2-gloss.jpg)](2006-web-2-gloss.md)<br>2006 [Web 2.0 Gloss](2006-web-2-gloss.md) | [![2007 Black Gloss Launch](samples/2007-black-gloss-launch.jpg)](2007-black-gloss-launch.md)<br>2007 [Black Gloss Launch](2007-black-gloss-launch.md) | [![2008 Campaign Gotham](samples/2008-campaign-gotham.jpg)](2008-campaign-gotham.md)<br>2008 [Campaign Gotham](2008-campaign-gotham.md) |
+| [![2009 Letterpress and Texture](samples/2009-letterpress-texture.jpg)](2009-letterpress-texture.md)<br>2009 [Letterpress and Texture](2009-letterpress-texture.md) | [![2010 Real Materials](samples/2010-real-materials.jpg)](2010-real-materials.md)<br>2010 [Real Materials](2010-real-materials.md) | [![2010 Metro Typographic](samples/2010-metro-typographic.jpg)](2010-metro-typographic.md)<br>2010 [Metro Typographic](2010-metro-typographic.md) |
+| [![2011 Parallax Story](samples/2011-parallax-story.jpg)](2011-parallax-story.md)<br>2011 [Parallax Story](2011-parallax-story.md) | [![2011 Bootstrap Startup](samples/2011-bootstrap-startup.jpg)](2011-bootstrap-startup.md)<br>2011 [Bootstrap Startup](2011-bootstrap-startup.md) | [![2012 Big Photo Minimal](samples/2012-big-photo-minimal.jpg)](2012-big-photo-minimal.md)<br>2012 [Big Photo Minimal](2012-big-photo-minimal.md) |
+| [![2012 Vintage Maker](samples/2012-vintage-maker.jpg)](2012-vintage-maker.md)<br>2012 [Vintage Maker](2012-vintage-maker.md) | [![2013 iOS 7 Flat](samples/2013-ios-7-flat.jpg)](2013-ios-7-flat.md)<br>2013 [iOS 7 Flat](2013-ios-7-flat.md) | [![2014 Material Cards](samples/2014-material-cards.jpg)](2014-material-cards.md)<br>2014 [Material Cards](2014-material-cards.md) |
+| [![2014 Friendly SaaS](samples/2014-friendly-saas.jpg)](2014-friendly-saas.md)<br>2014 [Friendly SaaS](2014-friendly-saas.md) | [![2015 Duotone Bold](samples/2015-duotone-bold.jpg)](2015-duotone-bold.md)<br>2015 [Duotone Bold](2015-duotone-bold.md) | [![2016 Brutalist Web](samples/2016-brutalist-web.jpg)](2016-brutalist-web.md)<br>2016 [Brutalist Web](2016-brutalist-web.md) |
+| [![2016 Pastel DTC](samples/2016-pastel-dtc.jpg)](2016-pastel-dtc.md)<br>2016 [Pastel DTC](2016-pastel-dtc.md) | [![2017 Angled Gradient](samples/2017-angled-gradient.jpg)](2017-angled-gradient.md)<br>2017 [Angled Gradient](2017-angled-gradient.md) | [![2017 Clashing Color and Type](samples/2017-clashing-color-type.jpg)](2017-clashing-color-type.md)<br>2017 [Clashing Color and Type](2017-clashing-color-type.md) |
+| [![2018 Flat Figure Illustration](samples/2018-flat-figure-illustration.jpg)](2018-flat-figure-illustration.md)<br>2018 [Flat Figure Illustration](2018-flat-figure-illustration.md) | [![2018 Quirky Serif](samples/2018-quirky-serif.jpg)](2018-quirky-serif.md)<br>2018 [Quirky Serif](2018-quirky-serif.md) | [![2019 Dark Developer Minimal](samples/2019-dark-developer-minimal.jpg)](2019-dark-developer-minimal.md)<br>2019 [Dark Developer Minimal](2019-dark-developer-minimal.md) |
+| [![2020 Glass and Depth](samples/2020-glass-and-depth.jpg)](2020-glass-and-depth.md)<br>2020 [Glass and Depth](2020-glass-and-depth.md) | [![2021 Neo-Brutalism](samples/2021-neo-brutalism.jpg)](2021-neo-brutalism.md)<br>2021 [Neo-Brutalism](2021-neo-brutalism.md) | [![2021 Web3 Neon](samples/2021-web3-neon.jpg)](2021-web3-neon.md)<br>2021 [Web3 Neon](2021-web3-neon.md) |
+| [![2022 Linear Dark](samples/2022-linear-dark.jpg)](2022-linear-dark.md)<br>2022 [Linear Dark](2022-linear-dark.md) | [![2023 Bento Grid](samples/2023-bento-grid.jpg)](2023-bento-grid.md)<br>2023 [Bento Grid](2023-bento-grid.md) | [![2024 Warm Editorial AI](samples/2024-warm-editorial-ai.jpg)](2024-warm-editorial-ai.md)<br>2024 [Warm Editorial AI](2024-warm-editorial-ai.md) |
+| [![2024 Industrial Hardware](samples/2024-industrial-hardware.jpg)](2024-industrial-hardware.md)<br>2024 [Industrial Hardware](2024-industrial-hardware.md) | [![2025 Liquid Glass](samples/2025-liquid-glass.jpg)](2025-liquid-glass.md)<br>2025 [Liquid Glass](2025-liquid-glass.md) | [![2025 Technical Mono](samples/2025-technical-mono.jpg)](2025-technical-mono.md)<br>2025 [Technical Mono](2025-technical-mono.md) |
+
 ## Prompts
 
 | Year | Style | Reference company | Sites to study |
@@ -50,10 +67,23 @@ pbcopy < 2017-angled-gradient.md    # macOS: copies the prompt
 
 Each prompt returns one HTML file and a short note on the choices made.
 
+## Sample pages
+
+`samples/` holds the page behind each image as one HTML file. Open one in a browser to see the full page.
+
+```
+open samples/2017-angled-gradient.html
+node samples/shoot.mjs 2017-angled-gradient    # writes samples/2017-angled-gradient.jpg
+```
+
+`shoot.mjs` needs macOS, Node 22 or later and Google Chrome. Set `CHROME_PATH` if Chrome is installed elsewhere.
+
 ## Notes
 
 - A year marks when a style arrived or peaked. Most styles ran for two or three years.
 - Some years have two prompts because two styles competed.
+- Every product, company and person in the sample pages is invented. Any match with a real name is unintended.
+- Commands shown inside the sample pages belong to those invented products. Do not run them.
 - Company and site names are references for the feel. The prompts tell the tool not to copy logos, names, illustrations or exact layouts.
 - Hex values and typefaces are close matches chosen for these prompts. They are not official brand values.
 - The list stops at 2025. It leaves out 2026 because no single style has clearly defined the year yet.

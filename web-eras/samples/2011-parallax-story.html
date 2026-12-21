@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every Mile: worn-out running shoes become playgrounds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --black: #111111; --orange: #FA5400; --white: #FFFFFF; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: var(--black); background: var(--black); overflow-x: hidden; }
+  h1, h2, p { margin: 0; }
+  a { color: inherit; }
+  a:focus, button:focus, input:focus { outline: 3px solid var(--black); outline-offset: 3px; }
+  .dark a:focus, .dark input:focus, .dark button:focus { outline-color: var(--white); }
+  .os { font-family: Oswald, "Arial Narrow", sans-serif; text-transform: uppercase; }
+
+  /* fixed chrome */
+  .logo { position: fixed; left: 56px; top: 30px; z-index: 30; text-decoration: none; display: flex; align-items: center; gap: 14px; }
+  .logo .w { font-family: Oswald, sans-serif; font-weight: 700; font-size: 30px; line-height: 30px; letter-spacing: .5px; color: var(--white); background: var(--black); padding: 5px 12px 7px; text-transform: uppercase; }
+  .logo .s { font-family: Oswald, sans-serif; font-weight: 500; font-size: 12px; line-height: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--black); }
+  .toplink { position: fixed; right: 92px; top: 38px; z-index: 30; font-family: Oswald, sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: var(--black); border-bottom: 3px solid var(--black); padding-bottom: 3px; }
+  body.on-dark .logo .w { background: var(--white); color: var(--black); }
+  body.on-dark .logo .s, body.on-dark .toplink { color: var(--white); border-color: var(--white); }
+
+  .dots { position: fixed; right: 34px; top: 50%; transform: translateY(-50%); z-index: 30; list-style: none; margin: 0; padding: 0; }
+  .dots li { margin: 16px 0; height: 16px; display: flex; justify-content: flex-end; align-items: center; }
+  .dots a { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .dots i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--black); opacity: .6; }
+  .dots b { font-family: Oswald, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--black); opacity: 0; white-space: nowrap; }
+  .dots a:hover b, .dots a.on b { opacity: 1; }
+  .dots a.on i { opacity: 1; width: 16px; height: 16px; background: transparent; border: 4px solid var(--black); margin-right: -2px; }
+  body.on-dark .dots i { background: var(--white); }
+  body.on-dark .dots a.on i { background: transparent; border-color: var(--white); }
+  body.on-dark .dots b { color: var(--white); }
+
+  /* sections */
+  section { position: relative; height: 100vh; min-height: 720px; overflow: hidden; }
+  .layer { position: absolute; inset: 0; will-change: transform; }
+  .bg { inset: -15% 0; }
+  h1, h2.big { font-family: Oswald, "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; font-size: 140px; line-height: .96; letter-spacing: -2px; }
+  .copy { position: absolute; z-index: 5; }
+  .copy p { max-width: 440px; margin-top: 26px; font-size: 16px; line-height: 24px; }
+  .btn { display: inline-block; margin-top: 26px; padding: 15px 22px 17px; background: var(--black); color: var(--white); font-family: Oswald, sans-serif; font-weight: 500; font-size: 20px; line-height: 1; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 3px; }
+  .btn span { display: inline-block; margin-left: 10px; }
+  .btn:hover { background: #000; }
+  .btn.inv { background: var(--orange); color: var(--black); }
+  .tape { position: absolute; z-index: 6; font-family: Oswald, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; letter-spacing: 2.5px; text-transform: uppercase; background: var(--black); color: var(--white); padding: 8px 12px 9px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .tape.w { background: var(--white); color: var(--black); }
+  svg.arrow { position: absolute; z-index: 6; overflow: visible; }
+
+  /* 1 */
+  #s1 { background: var(--orange); }
+  #s1 .bg svg { width: 100%; height: 100%; display: block; }
+  #s1 .copy { left: 88px; top: 17.5vh; }
+  #s1 h1 { color: var(--white); }
+  #s1 h1 span { display: block; white-space: nowrap; }
+  .shoe-wrap { position: absolute; left: 37.4%; top: 18vh; width: 55%; max-width: 820px; z-index: 4; }
+  .shoe-wrap svg.shoe { width: 100%; height: auto; display: block; transform: rotate(-13deg); overflow: visible; }
+  .shoe-shadow { position: absolute; left: 9%; right: 3%; bottom: -17%; height: 46px; background: #000; opacity: .34; border-radius: 50%; filter: blur(20px); transform: rotate(-3deg); }
+  .sticker { position: absolute; z-index: 7; right: 64px; top: 96px; width: 214px; height: 214px; transform: rotate(11deg); filter: drop-shadow(0 6px 8px rgba(0,0,0,.28)); }
+  .sticker svg { width: 100%; height: 100%; display: block; }
+  .crumb { position: absolute; right: -30px; bottom: -40px; width: 470px; height: 250px; z-index: 3; filter: drop-shadow(0 -4px 10px rgba(0,0,0,.25)); }
+  .crumb svg { width: 100%; height: 100%; display: block; }
+  .scroll-hint { position: absolute; left: 50%; bottom: 26px; z-index: 8; transform: translateX(-50%); text-align: center; font-family: Oswald, sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--black); text-decoration: none; }
+  .scroll-hint svg { display: block; margin: 6px auto 0; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+
+  /* 2 */
+  #s2 { background: var(--white); }
+  #s2 .copy { left: 88px; top: 20vh; }
+  #s2 .obj { position: absolute; right: 12%; top: 14vh; width: 420px; z-index: 4; filter: drop-shadow(0 30px 24px rgba(0,0,0,.25)); }
+  #s2 .num { position: absolute; right: 4%; bottom: -6vh; font-family: Oswald, sans-serif; font-weight: 700; font-size: 520px; line-height: 1; color: #F1F1F1; letter-spacing: -20px; }
+
+  /* 3 */
+  #s3 { background: var(--black); color: var(--white); }
+  #s3 .copy { left: 88px; top: 20vh; }
+  #s3 h2.big em { font-style: normal; color: var(--orange); }
+  #s3 .obj { position: absolute; right: 8%; top: 20vh; width: 520px; z-index: 4; }
+  #s3 .num { position: absolute; left: 30%; bottom: -8vh; font-family: Oswald, sans-serif; font-weight: 700; font-size: 520px; line-height: 1; color: #1B1B1B; letter-spacing: -20px; }
+
+  /* 4 */
+  #s4 { background: var(--orange); }
+  #s4 .copy { left: 88px; top: 20vh; }
+  #s4 h2.big { color: var(--white); }
+  #s4 .obj { position: absolute; right: 9%; top: 10vh; width: 460px; z-index: 4; filter: drop-shadow(0 30px 20px rgba(0,0,0,.22)); }
+  #s4 .ground { position: absolute; left: 0; right: 0; bottom: -40px; height: 26vh; }
+  #s4 .ground svg { width: 100%; height: 100%; display: block; }
+
+  /* 5 */
+  #s5 { background: var(--black); color: var(--white); }
+  #s5 .copy { left: 88px; top: 18vh; }
+  #s5 h2.big em { font-style: normal; color: var(--orange); }
+  #s5 form { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
+  #s5 label { display: block; width: 100%; font-family: Oswald, sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+  #s5 input { width: 250px; height: 54px; padding: 0 16px; border: 0; border-radius: 3px; font: 20px Helvetica, Arial, sans-serif; color: var(--black); background: var(--white); }
+  #s5 button { height: 54px; margin: 0; border: 0; cursor: pointer; }
+  #s5 .obj { position: absolute; right: 10%; top: 16vh; width: 420px; z-index: 4; }
+  #s5 small { display: block; margin-top: 60px; font-size: 13px; color: #A8A8A8; }
+
+  @media (max-width: 900px) {
+    .logo { left: 18px; top: 16px; }
+    .logo .w { font-size: 22px; line-height: 22px; }
+    .logo .s, .toplink, .dots b { display: none; }
+    .dots { right: 10px; }
+    section { height: auto; min-height: 100vh; padding: 96px 20px 70px; display: flex; flex-direction: column; }
+    .layer { position: relative; inset: auto; }
+    .layer.bg { position: absolute; inset: 0; }
+    section > .layer:last-of-type { order: -1; }
+    h1, h2.big { font-size: 80px; letter-spacing: -1px; }
+    .copy, #s1 .copy, #s2 .copy, #s3 .copy, #s4 .copy, #s5 .copy { position: relative; left: auto; top: auto; }
+    .shoe-wrap { position: relative; left: -4%; top: auto; width: 108%; margin: 10px 0 30px; }
+    .sticker { position: relative; right: auto; top: auto; width: 170px; height: 170px; margin: -40px 0 0 auto; }
+    .crumb, .tape, svg.arrow, .num { display: none; }
+    #s2 .obj, #s3 .obj, #s4 .obj, #s5 .obj { position: relative; right: auto; top: auto; width: 76%; margin: 30px auto 0; }
+    .scroll-hint { position: relative; display: block; left: auto; bottom: auto; transform: none; margin-top: 30px; }
+    #s5 input { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scroll-hint svg { animation: none; }
+    .layer { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="logo" href="#s1"><span class="w">Every Mile</span><span class="s">A Northfold Running<br>shoe recycling program</span></a>
+<a class="toplink" href="#s5">Drop-off points</a>
+
+<ul class="dots" aria-label="Sections">
+  <li><a href="#s1" class="on"><b>01 Run</b><i></i></a></li>
+  <li><a href="#s2"><b>02 Return</b><i></i></a></li>
+  <li><a href="#s3"><b>03 Grind</b><i></i></a></li>
+  <li><a href="#s4"><b>04 Play</b><i></i></a></li>
+  <li><a href="#s5"><b>05 Drop off</b><i></i></a></li>
+</ul>
+
+<!-- 1 -->
+<section id="s1" data-tone="light">
+  <div class="layer bg" data-speed="0.45">
+    <svg viewBox="0 0 1440 1170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="tread" width="120" height="74" patternUnits="userSpaceOnUse" patternTransform="rotate(-13) translate(0 10)">
+          <path d="M0 52L30 18L60 52L90 18L120 52" fill="none" stroke="#EA4C00" stroke-width="20" stroke-linejoin="miter"/>
+        </pattern>
+        <pattern id="half" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+          <circle cx="11" cy="11" r="4.2" fill="#111" opacity=".16"/>
+        </pattern>
+        <radialGradient id="halfm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="hm"><ellipse cx="1040" cy="640" rx="520" ry="400" fill="url(#halfm)"/></mask>
+        <linearGradient id="trm" x1="0" y1="0" x2="1" y2="0"><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/></linearGradient>
+        <mask id="tm"><rect width="1440" height="1170" fill="url(#trm)"/></mask>
+      </defs>
+      <rect width="1440" height="1170" fill="url(#tread)" mask="url(#tm)"/>
+      <rect width="1440" height="1170" fill="url(#half)" mask="url(#hm)"/>
+    </svg>
+  </div>
+
+  <div class="layer" data-speed="-0.12">
+    <div class="crumb">
+      <svg viewBox="0 0 470 250" role="img" aria-label="Photo to shoot: a torn-edged piece of black playground rubber surface with orange and white flecks, cut out on white.">
+        <defs>
+          <filter id="fleck" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="11"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 .98  0 0 0 0 .33  0 0 0 0 0  0 0 0 9 -5.6"/>
+          </filter>
+          <filter id="fleck2" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="29"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 9 -6"/>
+          </filter>
+          <filter id="grit" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 .3  0 0 0 0 .3  0 0 0 0 .3  0 0 0 2 -.9"/>
+          </filter>
+          <clipPath id="torn"><path d="M36 250L22 214l16-12-10-30 22-14-6-26 26-8 4-28 30 4 14-26 28 12 22-22 26 16 30-20 22 20 32-16 18 22 34-10 12 26 36-4 6 26 34 4v152z"/></clipPath>
+        </defs>
+        <g clip-path="url(#torn)">
+          <rect width="470" height="250" fill="#161616"/>
+          <rect width="470" height="250" filter="url(#grit)"/>
+          <rect width="470" height="250" filter="url(#fleck)"/>
+          <rect width="470" height="250" filter="url(#fleck2)" opacity=".85"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="layer" data-speed="-0.28">
+    <div class="shoe-wrap">
+      <div class="shoe-shadow"></div>
+      <svg class="shoe" viewBox="0 0 920 480" role="img" aria-label="Photo to shoot: one worn white and black running shoe in profile, scuffed and dusty, cut out with a soft shadow below it.">
+        <defs>
+          <linearGradient id="upG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#F1EFEA"/><stop offset="1" stop-color="#C4BFB5"/></linearGradient>
+          <linearGradient id="capG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#B9B4A9"/></linearGradient>
+          <linearGradient id="midG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFAF6"/><stop offset=".6" stop-color="#E5E1D8"/><stop offset="1" stop-color="#B7B1A4"/></linearGradient>
+          <linearGradient id="blkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D3D3D"/><stop offset="1" stop-color="#0E0E0E"/></linearGradient>
+          <linearGradient id="blkH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B2B2B"/><stop offset=".6" stop-color="#191919"/><stop offset="1" stop-color="#3A3A3A"/></linearGradient>
+          <linearGradient id="shadeG" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+          <linearGradient id="dirtM" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+          <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+            <ellipse cx="2.5" cy="2.5" rx="1.9" ry="1.5" fill="#8C8982" opacity=".5"/><ellipse cx="7.5" cy="7.5" rx="1.9" ry="1.5" fill="#8C8982" opacity=".5"/>
+          </pattern>
+          <filter id="dirt" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".07 .13" numOctaves="4" seed="8"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .24  0 0 0 2.4 -1.25"/>
+          </filter>
+          <filter id="spk" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .2  0 0 0 7 -4.4"/>
+          </filter>
+          <filter id="sb4"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="sb10"><feGaussianBlur stdDeviation="10"/></filter>
+          <path id="upperP" d="M62 330C52 296 74 268 128 250C200 228 262 204 318 170C362 142 404 110 444 84L450 80C480 104 540 128 610 128C680 128 760 100 800 62C818 56 836 66 836 90C838 160 850 224 858 268C760 296 640 312 520 320C380 330 200 338 62 330Z"/>
+          <path id="midP" d="M62 330C200 338 380 330 520 320C640 312 760 296 858 268L868 330C872 372 850 396 800 400C620 408 420 408 240 398L96 378C60 372 48 350 62 330Z"/>
+          <clipPath id="upC"><use href="#upperP"/></clipPath>
+          <clipPath id="midC"><use href="#midP"/></clipPath>
+          <clipPath id="allC"><use href="#upperP"/><use href="#midP"/></clipPath>
+          <mask id="dm"><rect width="920" height="480" fill="url(#dirtM)"/></mask>
+        </defs>
+
+        <!-- inside of the shoe and far collar -->
+        <path d="M478 100C560 78 700 80 802 60C764 100 682 130 610 130C545 130 500 114 478 100Z" fill="#26241F"/>
+        <path d="M478 100C560 78 700 80 802 60" fill="none" stroke="#DAD6CD" stroke-width="7"/>
+        <!-- tongue -->
+        <path d="M404 116L448 50C470 26 508 32 518 60C522 80 514 102 500 120Z" fill="#E7E4DD" stroke="#BDB8AE" stroke-width="2"/>
+        <rect x="458" y="48" width="38" height="22" rx="3" fill="#161616" transform="rotate(-36 477 59)"/>
+        <!-- heel pull tab -->
+        <path d="M806 64C812 40 838 40 838 68" fill="none" stroke="#161616" stroke-width="9" stroke-linecap="round"/>
+
+        <!-- upper -->
+        <use href="#upperP" fill="url(#upG)"/>
+        <g clip-path="url(#upC)">
+          <rect width="920" height="480" fill="url(#mesh)"/>
+          <!-- toe cap -->
+          <path d="M62 330C52 296 74 268 128 250C160 240 190 231 214 221C236 258 228 306 196 338C150 338 100 336 62 332Z" fill="url(#capG)"/>
+          <path d="M214 221C236 258 228 306 196 338" fill="none" stroke="#8E897E" stroke-width="2"/>
+          <path d="M206 226C226 260 219 304 190 334" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <ellipse cx="128" cy="276" rx="48" ry="16" fill="#fff" opacity=".85" filter="url(#sb4)" transform="rotate(-18 128 276)"/>
+          <!-- mudguard along the midsole -->
+          <path d="M196 338C330 336 470 328 560 318L742 300L748 262C660 286 560 296 470 302C380 308 290 312 222 310Z" fill="#DCD8D0"/>
+          <path d="M222 310C290 312 380 308 470 302C560 296 660 286 748 262" fill="none" stroke="#9A958A" stroke-width="1.6"/>
+          <!-- side stripe -->
+          <path d="M474 326L548 318L652 142L590 132Z" fill="url(#blkG)"/>
+          <path d="M398 330L444 328L528 186L492 196Z" fill="url(#blkG)" opacity=".92"/>
+          <!-- eyestay -->
+          <path d="M286 190C340 158 400 116 450 80C470 92 484 100 494 108C444 152 394 192 348 228C326 220 302 208 286 190Z" fill="url(#blkH)"/>
+          <path d="M300 196C350 166 404 128 452 94" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <!-- heel counter -->
+          <path d="M858 268C850 224 838 160 836 90C836 84 834 76 830 70C790 96 750 150 742 210C738 250 742 280 748 300C790 290 830 280 858 268Z" fill="url(#blkG)"/>
+          <path d="M822 86C790 112 760 158 752 212C749 246 751 272 756 292" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <ellipse cx="800" cy="170" rx="14" ry="60" fill="#fff" opacity=".18" filter="url(#sb4)" transform="rotate(14 800 170)"/>
+          <!-- collar padding -->
+          <path d="M450 80C480 104 540 128 610 128C680 128 760 100 800 62" fill="none" stroke="#D9D5CC" stroke-width="16"/>
+          <path d="M452 92C484 114 544 138 612 138C684 138 764 110 806 72" fill="none" stroke="#A39E93" stroke-width="1.5"/>
+          <!-- creases -->
+          <path d="M240 226C254 256 254 290 244 318M266 214C282 246 282 284 272 314M292 204C306 232 308 268 300 302" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- shading -->
+          <rect width="920" height="480" fill="url(#shadeG)"/>
+        </g>
+        <!-- eyelets and laces -->
+        <g>
+          <g stroke="#8F8A80" stroke-width="11" stroke-linecap="round"><path d="M322 199L302 170M350 180L330 151M378 161L358 132M406 141L386 112M434 121L414 92M460 102L442 76"/></g>
+          <g stroke="#F4F2EC" stroke-width="8" stroke-linecap="round"><path d="M322 199L302 170M350 180L330 151M378 161L358 132M406 141L386 112M434 121L414 92M460 102L442 76"/></g>
+          <g fill="#111"><circle cx="322" cy="199" r="3"/><circle cx="350" cy="180" r="3"/><circle cx="378" cy="161" r="3"/><circle cx="406" cy="141" r="3"/><circle cx="434" cy="121" r="3"/><circle cx="460" cy="102" r="3"/></g>
+          <g fill="none" stroke-linecap="round">
+            <path d="M446 78C404 44 372 70 396 92C412 104 434 92 446 78C486 44 524 70 506 96C494 110 464 96 446 78M446 78C440 116 424 138 426 172M446 78C470 110 482 130 480 160" stroke="#8F8A80" stroke-width="9"/>
+            <path d="M446 78C404 44 372 70 396 92C412 104 434 92 446 78C486 44 524 70 506 96C494 110 464 96 446 78M446 78C440 116 424 138 426 172M446 78C470 110 482 130 480 160" stroke="#F4F2EC" stroke-width="6"/>
+          </g>
+          <circle cx="446" cy="79" r="7" fill="#E9E6DF" stroke="#8F8A80" stroke-width="1.5"/>
+        </g>
+
+        <!-- midsole -->
+        <use href="#midP" fill="url(#midG)"/>
+        <g clip-path="url(#midC)">
+          <path d="M596 352C700 346 800 334 870 316L880 420L596 420Z" fill="url(#blkG)"/>
+          <path d="M110 356C300 372 600 370 866 336" fill="none" stroke="#A9A396" stroke-width="2"/>
+          <path d="M110 359C300 375 600 373 866 339" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/>
+          <rect x="40" y="320" width="560" height="100" filter="url(#spk)" opacity=".5"/>
+          <path d="M62 330C200 338 380 330 520 320C640 312 760 296 858 268" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="5" filter="url(#sb4)"/>
+        </g>
+        <!-- outsole -->
+        <path d="M96 378L240 398C420 408 620 408 800 400C850 396 872 372 868 330L876 350C880 394 854 416 800 420C620 428 420 428 236 416L98 394C82 390 80 382 96 378Z" fill="#141414"/>
+        <g fill="#141414"><rect x="246" y="412" width="28" height="11" rx="2"/><rect x="290" y="415" width="28" height="11" rx="2"/><rect x="334" y="417" width="28" height="11" rx="2"/><rect x="378" y="418" width="28" height="11" rx="2"/><rect x="422" y="419" width="28" height="11" rx="2"/><rect x="466" y="419" width="28" height="11" rx="2"/><rect x="510" y="419" width="28" height="11" rx="2"/><rect x="554" y="418" width="28" height="11" rx="2"/><rect x="598" y="417" width="28" height="11" rx="2"/><rect x="642" y="416" width="28" height="11" rx="2"/><rect x="686" y="415" width="28" height="11" rx="2"/><rect x="730" y="413" width="28" height="11" rx="2"/><rect x="774" y="411" width="28" height="10" rx="2"/>
+          <rect x="118" y="392" width="24" height="10" rx="2" transform="rotate(8 130 397)"/><rect x="160" y="398" width="24" height="10" rx="2" transform="rotate(8 172 403)"/><rect x="202" y="404" width="24" height="10" rx="2" transform="rotate(7 214 409)"/>
+        </g>
+        <!-- wear: dust on the lower half -->
+        <g clip-path="url(#allC)"><rect width="920" height="480" filter="url(#dirt)" mask="url(#dm)" opacity=".6"/>
+          <path d="M70 318C120 326 170 328 214 326" stroke="#5E4A36" stroke-opacity=".5" stroke-width="10" fill="none" filter="url(#sb4)"/>
+          <path d="M560 330l34-6M612 322l22-5M140 300l26-8M250 344l40 2" stroke="#4A4035" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="layer" data-speed="0">
+    <div class="copy">
+      <h1><span>Run them</span><span>into the</span><span>ground.</span></h1>
+      <p>When your running shoes are worn out, bring them back. We grind every pair into the soft surface under a playground, so the miles you ran keep working after you stop.</p>
+      <a class="btn" href="#s5">Find a drop-off point <span>&rarr;</span></a>
+    </div>
+
+    <div class="sticker">
+      <svg viewBox="0 0 232 232" role="img" aria-label="1.2 million pairs recycled">
+        <path fill="#fff" d="M116 4l14.5 12.6 18-6.9 9.700 16.600 19.200-1.300 3.900 18.900 18.900 3.900-1.300 19.200 16.600 9.700-6.900 18 12.600 14.500-12.600 14.500 6.900 18-16.600 9.700 1.300 19.200-18.900 3.900-3.900 18.900-19.200-1.300-9.700 16.600-18-6.900L116 228l-14.500-12.600-18 6.900-9.700-16.600-19.200 1.300-3.900-18.900-18.900-3.900 1.300-19.200-16.600-9.700 6.900-18L4 116l12.600-14.500-6.900-18 16.600-9.700-1.300-19.200 18.900-3.900 3.900-18.900 19.200 1.300 9.700-16.600 18 6.900z"/>
+        <circle cx="116" cy="116" r="88" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <text x="116" y="124" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="92" letter-spacing="-3" fill="#111">1.2</text>
+        <text x="116" y="158" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="31" letter-spacing="3" fill="#FA5400">MILLION</text>
+        <text x="116" y="181" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="500" font-size="14.5" letter-spacing="2.4" fill="#111">PAIRS RECYCLED</text>
+      </svg>
+    </div>
+
+    <span class="tape" style="left:53%;top:80vh;transform:rotate(-4deg)">Exhibit A: one pair, finished</span>
+    <svg class="arrow" style="left:60.5%;top:67.5vh" width="110" height="110" viewBox="0 0 110 110" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 100C8 62 28 34 82 16"/><path d="M58 12l26 4-12 24"/></svg>
+
+    <span class="tape w" style="right:150px;bottom:150px;transform:rotate(5deg)">What it becomes</span>
+    <svg class="arrow" style="right:120px;bottom:86px" width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8C34 10 50 26 52 56"/><path d="M36 42l16 16 12-20"/></svg>
+
+    <a class="scroll-hint" href="#s2">Scroll
+      <svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v24M2 17l9 10 9-10"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2" data-tone="light">
+  <div class="layer bg" data-speed="0.4"><div class="num" aria-hidden="true">02</div></div>
+  <div class="layer" data-speed="-0.25">
+    <div class="obj">
+      <svg viewBox="0 0 420 560" role="img" aria-label="Photo to shoot: an orange steel drop-off bin with a slot at the top and a pair of laced-together shoes hanging over the edge, cut out.">
+        <defs><linearGradient id="binG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF6A1F"/><stop offset=".55" stop-color="#FA5400"/><stop offset="1" stop-color="#C74300"/></linearGradient></defs>
+        <rect x="40" y="90" width="340" height="450" rx="10" fill="url(#binG)"/>
+        <rect x="24" y="60" width="372" height="56" rx="8" fill="#111"/>
+        <rect x="96" y="150" width="228" height="46" rx="6" fill="#111"/>
+        <rect x="96" y="150" width="228" height="12" rx="6" fill="#333"/>
+        <text x="210" y="300" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="64" fill="#fff" letter-spacing="1">EVERY</text>
+        <text x="210" y="366" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="64" fill="#fff" letter-spacing="1">MILE</text>
+        <text x="210" y="412" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="500" font-size="20" fill="#111" letter-spacing="4">SHOES IN HERE</text>
+        <rect x="40" y="500" width="340" height="40" fill="#111" opacity=".25"/>
+        <path d="M150 62C140 20 196 4 214 40C232 4 288 20 270 62" fill="none" stroke="#F4F2EC" stroke-width="7" stroke-linecap="round"/>
+        <path d="M118 62c-6-34 30-52 62-40 18 8 22 26 18 40z" fill="#EDEBE6" stroke="#111" stroke-width="3"/>
+        <path d="M232 62c-4-30 22-50 58-40 22 8 26 26 22 40z" fill="#EDEBE6" stroke="#111" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+  <div class="layer" data-speed="0">
+    <div class="copy">
+      <h2 class="big">Then give<br>them back.</h2>
+      <p>Tie the laces together and drop the pair in an orange bin at any Northfold store or partner race. Any brand, any size, any state of ruin.</p>
+    </div>
+    <span class="tape" style="right:10%;top:76vh;transform:rotate(-3deg)">Any brand. Any size.</span>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3" class="dark" data-tone="dark">
+  <div class="layer bg" data-speed="0.4"><div class="num" aria-hidden="true">03</div></div>
+  <div class="layer" data-speed="-0.25">
+    <div class="obj">
+      <svg viewBox="0 0 520 420" role="img" aria-label="Photo to shoot: a heap of black rubber granules with orange and white flecks, lit from the left, cut out.">
+        <defs>
+          <filter id="gr3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 .98  0 0 0 0 .33  0 0 0 0 0  0 0 0 9 -5.5"/></filter>
+          <filter id="gr4" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 9 -5.9"/></filter>
+          <filter id="gr5" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="13"/><feColorMatrix type="matrix" values="0 0 0 0 .34  0 0 0 0 .34  0 0 0 0 .34  0 0 0 3 -1.4"/></filter>
+          <clipPath id="heap"><path d="M10 400C60 300 120 190 190 120C230 80 280 70 320 110C390 180 460 300 510 400Z"/></clipPath>
+          <linearGradient id="heapL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+        </defs>
+        <g clip-path="url(#heap)">
+          <rect width="520" height="420" fill="#2A2A2A"/>
+          <rect width="520" height="420" filter="url(#gr5)"/>
+          <rect width="520" height="420" filter="url(#gr3)"/>
+          <rect width="520" height="420" filter="url(#gr4)"/>
+          <rect width="520" height="420" fill="url(#heapL)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="layer" data-speed="0">
+    <div class="copy">
+      <h2 class="big">We grind<br>them <em>down.</em></h2>
+      <p>At our plant the pairs are shredded whole. Rubber, foam and fabric are separated, and the rubber is ground into granules the size of a peppercorn.</p>
+    </div>
+    <span class="tape w" style="right:12%;top:72vh;transform:rotate(4deg)">Granules, actual size</span>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4" data-tone="light">
+  <div class="layer bg" data-speed="0.35">
+    <div class="ground">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <defs><filter id="gr6" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="17"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 9 -5.9"/></filter></defs>
+        <path d="M0 60C300 10 700 0 1440 50V240H0Z" fill="#111"/>
+        <rect y="40" width="1440" height="200" filter="url(#gr6)" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="layer" data-speed="-0.25">
+    <div class="obj">
+      <svg viewBox="0 0 460 620" role="img" aria-label="Photo to shoot: a playground swing with a black rubber seat on two chains, mid-swing, cut out.">
+        <rect x="20" y="0" width="420" height="26" rx="6" fill="#111"/>
+        <g stroke="#111" stroke-width="5" stroke-dasharray="14 7" stroke-linecap="round" fill="none"><path d="M150 26L96 470"/><path d="M330 26L276 470"/></g>
+        <path d="M70 462C120 486 250 490 300 464L306 494C250 524 120 520 64 492Z" fill="#111"/>
+        <path d="M76 470C126 490 246 494 296 472" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+  <div class="layer" data-speed="0">
+    <div class="copy">
+      <h2 class="big">Kids land<br>on them.</h2>
+      <p>The granules are bound and poured as the surface under swings, slides and climbing frames. It is soft to fall on, and it drains after rain.</p>
+    </div>
+    <span class="tape" style="right:14%;top:70vh;transform:rotate(-5deg)">Soft where it counts</span>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5" class="dark" data-tone="dark">
+  <div class="layer bg" data-speed="0.4"></div>
+  <div class="layer" data-speed="-0.2">
+    <div class="obj">
+      <svg viewBox="0 0 420 520" role="img" aria-label="A map pin holding the number of pairs recycled.">
+        <path d="M210 10C100 10 30 90 30 190c0 120 180 320 180 320s180-200 180-320C390 90 320 10 210 10z" fill="#FA5400"/>
+        <circle cx="210" cy="190" r="112" fill="#111"/>
+        <text x="210" y="208" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="104" letter-spacing="-3" fill="#fff">1.2</text>
+        <text x="210" y="246" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="500" font-size="19" letter-spacing="3" fill="#fff">MILLION PAIRS</text>
+      </svg>
+    </div>
+  </div>
+  <div class="layer" data-speed="0">
+    <div class="copy">
+      <h2 class="big">Find a<br><em>drop-off</em><br>point.</h2>
+      <form action="#" method="get">
+        <label for="zip">Your zip code</label>
+        <input id="zip" name="zip" type="text" inputmode="numeric" placeholder="97209">
+        <button class="btn inv" type="submit">Find a drop-off point <span>&rarr;</span></button>
+      </form>
+      <small>&copy; 2011 Northfold Running Co. Every Mile is the Northfold shoe recycling program.</small>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var layers = [].slice.call(document.querySelectorAll('.layer[data-speed]'));
+  var sections = [].slice.call(document.querySelectorAll('section'));
+  var dots = [].slice.call(document.querySelectorAll('.dots a'));
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 900;
+  function update() {
+    var y = window.pageYOffset, h = window.innerHeight, current = 0;
+    sections.forEach(function (s, i) { if (y + h / 2 >= s.offsetTop) current = i; });
+    dots.forEach(function (d, i) { d.className = i === current ? 'on' : ''; });
+    document.body.className = sections[current].getAttribute('data-tone') === 'dark' ? 'on-dark' : '';
+    if (still) return;
+    layers.forEach(function (l) {
+      var d = y - l.parentNode.offsetTop;
+      l.style.transform = 'translate3d(0,' + (d * parseFloat(l.getAttribute('data-speed'))).toFixed(1) + 'px,0)';
+    });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pleat. all your work, wide open.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#61082B;--pale:#B4C8E1;
+  --forest:#0F503C;--lime:#B4DC19;
+  --cobalt:#0061FF;--coral:#FF8C19;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Archivo,"Anybody",Helvetica,Arial,sans-serif;font-size:19px;line-height:1.4;font-weight:500;background:var(--plum);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:4px solid currentColor;outline-offset:4px}
+.cx{font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900}
+.wd{font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800}
+.wt{font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:200}
+.md{font-stretch:88%;font-variation-settings:"wdth" 88;font-weight:500}
+
+/* hero: plum + pale blue */
+.hero{position:relative;display:grid;grid-template-columns:60% 40%;height:780px;overflow:hidden}
+.hero .l{background:var(--pale);color:var(--plum);padding-left:64px;position:relative}
+.hero .r{background:var(--plum);color:var(--pale);position:relative}
+.nav{height:92px;display:flex;align-items:center;gap:44px;font-size:17px;font-weight:600}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.logo{font-size:38px;line-height:1;letter-spacing:-.02em;margin-right:28px}
+.logo .wd{font-weight:900}
+.hero .r .nav{justify-content:flex-end;padding-right:64px;gap:36px}
+.hero .r .nav .navtry{border-bottom:2px solid currentColor;padding:5px 0 3px}
+.hero .r .nav .navtry:hover{text-decoration:none;background:var(--pale);color:var(--plum)}
+
+h1{font-size:152px;line-height:.85;letter-spacing:-.025em;margin-top:34px;white-space:nowrap}
+h1 span{display:block}
+h1 span span{display:inline}
+h1 .wt{letter-spacing:-.035em}
+.pitch{position:absolute;left:64px;bottom:44px;width:410px}
+.pitch p{font-size:20px;line-height:1.38;font-weight:500}
+.cta-row{display:flex;align-items:center;gap:20px;margin-top:22px}
+.cta{display:inline-block;background:var(--plum);color:var(--pale);font-size:22px;font-weight:800;font-stretch:112%;font-variation-settings:"wdth" 112;text-decoration:none;padding:17px 28px 18px;transition:background .12s,color .12s}
+.cta:hover{background:#000;color:var(--pale)}
+.hero .l:hover .cta{box-shadow:none}
+.arrow{display:block;flex:none}
+.bigarrow{position:absolute;left:668px;top:150px;width:150px}
+.bite{position:absolute;right:-78px;top:292px;width:156px;height:156px;border-radius:50%;background:var(--plum)}
+
+/* collage */
+.sketch{position:absolute;left:170px;top:122px;width:322px;height:372px;background:var(--pale);transform:rotate(2.4deg)}
+.sketch svg{width:100%;height:100%;display:block}
+.cut{position:absolute;display:block}
+.cut.zig{left:52px;top:128px;width:74px}
+.cut.disc{right:-92px;bottom:-104px;width:330px;height:330px;border-radius:50%;background:var(--pale)}
+.cut.leaf{left:22px;top:356px;width:122px}
+.cut.bar{right:0;top:92px;width:36px;height:210px;background:var(--pale)}
+.photo{position:absolute;left:560px;top:540px;width:410px;height:212px;isolation:isolate;overflow:hidden;background:#fff}
+.photo .ht{position:absolute;inset:0;filter:contrast(40);background:#fff;overflow:hidden}
+.photo .scene{position:absolute;inset:0;background:linear-gradient(#585858,#8a8a8a 66%,#dcdcdc 66%,#b4b4b4);filter:blur(1.2px)}
+.photo .scene i{position:absolute;display:block}
+.photo .sphere{left:30px;top:52px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#f4f4f4 0,#dedede 24%,#8e8e8e 56%,#0c0c0c 92%)}
+.photo .cone{left:164px;top:16px;width:120px;height:160px;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(96deg,#e8e8e8 22%,#cfcfcf 44%,#2a2a2a 56%,#000 96%)}
+.photo .cyl{left:300px;top:64px;width:84px;height:116px;border-radius:42px/13px;background:linear-gradient(90deg,#ececec 0,#d6d6d6 34%,#555 62%,#050505 100%)}
+.photo .cyltop{left:300px;top:64px;width:84px;height:26px;border-radius:50%;background:#f2f2f2}
+.photo .sh{height:20px;border-radius:50%;background:#000;filter:blur(6px);opacity:.8}
+.photo .dots{position:absolute;inset:-60%;background:radial-gradient(circle,#000 0,#fff 100%) 0 0/6.5px 6.5px;opacity:.5;transform:rotate(24deg)}
+.photo:before,.photo:after{content:"";position:absolute;inset:0}
+.photo:before{background:var(--plum);mix-blend-mode:lighten;z-index:2}
+.photo:after{background:var(--pale);mix-blend-mode:darken;z-index:3}
+
+/* band: forest + lime */
+.band{background:var(--forest);color:var(--lime);height:190px;overflow:hidden;white-space:nowrap;position:relative}
+.band p{font-size:160px;line-height:1;letter-spacing:-.02em;margin:6px 0 0 -46px}
+.band p .cx{letter-spacing:-.01em}
+.make{background:var(--lime);color:var(--forest);display:grid;grid-template-columns:40% 60%}
+.make .a{background:var(--forest);color:var(--lime);padding:96px 64px;transition:background .12s,color .12s}
+.make .a:hover{background:var(--lime);color:var(--forest)}
+.make .b{padding:96px 64px}
+.make h2{font-size:104px;line-height:.86;letter-spacing:-.02em}
+.make h2 span{display:block}
+.make ol{list-style:none;counter-reset:n}
+.make li{counter-increment:n;display:grid;grid-template-columns:150px 1fr;align-items:start;padding:26px 0;border-top:3px solid var(--forest)}
+.make li:before{content:"0" counter(n);font-size:84px;line-height:.8;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62}
+.make li:nth-child(2):before{font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:200}
+.make li h3{font-size:30px;line-height:1.1;font-weight:800;font-stretch:112%;font-variation-settings:"wdth" 112}
+.make li p{margin-top:8px;max-width:520px;font-size:20px}
+
+/* cta: cobalt + coral, display type only */
+.try{background:var(--cobalt);color:var(--coral);padding:88px 64px 96px;overflow:hidden;white-space:nowrap}
+.try a{display:block;text-decoration:none;font-size:160px;line-height:.86;letter-spacing:-.02em}
+.try a:hover{color:var(--cobalt);background:var(--coral)}
+.try a span{display:block}
+
+footer{background:var(--pale);color:var(--plum);padding:48px 64px;display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600}
+footer ul{list-style:none;display:flex;gap:32px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;height:auto}
+  .hero .l{padding:0 20px 40px}
+  .nav{gap:18px;font-size:15px}.nav .hide{display:none}
+  h1{font-size:76px}
+  .pitch{position:static;width:auto;margin-top:28px}
+  .bigarrow,.bite{display:none}
+  .hero .r{height:520px}.hero .r .nav{padding-right:20px}
+  .sketch{left:70px;top:96px;width:250px;height:290px}
+  .photo{left:20px;top:auto;bottom:24px;width:300px;height:150px}
+  .band{height:110px}.band p{font-size:88px}
+  .make{grid-template-columns:1fr}.make .a,.make .b{padding:56px 20px}
+  .make h2{font-size:68px}.make li{grid-template-columns:90px 1fr}.make li:before{font-size:56px}
+  .try{padding:56px 20px}.try a{font-size:80px}
+  footer{flex-direction:column;gap:16px;padding:32px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="l">
+    <nav class="nav" aria-label="Main">
+      <a href="#" class="logo" aria-label="pleat home"><span class="wd">ple</span><span class="cx">at</span></a>
+      <a href="#" class="hide">what it does</a>
+      <a href="#" class="hide">for teams</a>
+      <a href="#" class="hide">pricing</a>
+    </nav>
+    <h1>
+      <span class="cx">all your</span>
+      <span class="wd">work,</span>
+      <span><span class="wt">wide</span> <span class="cx">open</span></span>
+    </h1>
+    <svg class="bigarrow arrow" viewBox="0 0 150 60" fill="none" stroke="#000" stroke-width="6" aria-hidden="true"><path d="M0 30h142"/><path d="M116 4l26 26-26 26"/></svg>
+    <span class="bite" aria-hidden="true"></span>
+    <div class="pitch">
+      <p>Pleat is one workspace for every file your team makes. Sketches, cuts, mixes and decks sit side by side, so nobody asks where the latest version went.</p>
+      <div class="cta-row">
+        <a href="#" class="cta">Try Pleat free</a>
+        <svg class="arrow" width="58" height="34" viewBox="0 0 58 34" fill="none" stroke="#000" stroke-width="5" aria-hidden="true"><path d="M0 17h52"/><path d="M37 3l15 14-15 14"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="r">
+    <nav class="nav" aria-label="Account">
+      <a href="#">sign in</a>
+      <a href="#" class="navtry">Try Pleat free</a>
+    </nav>
+
+    <svg class="cut zig" viewBox="0 0 74 190" aria-hidden="true"><path d="M14 10l46 42-45 44 46 43-46 42" fill="none" stroke="#B4C8E1" stroke-width="21" stroke-linejoin="miter" stroke-linecap="butt"/></svg>
+    <span class="cut bar" aria-hidden="true"></span>
+    <span class="cut disc" aria-hidden="true"></span>
+    <svg class="cut leaf" viewBox="0 0 150 190" aria-hidden="true"><path d="M70 186c-6-30-8-52-4-78-22 8-44 4-60-14 20-8 40-6 58 4-8-22-6-44 6-64 14 16 18 40 8 62 16-14 36-20 60-14-10 22-30 34-56 34 14 14 22 32 20 54-18-6-28-18-30-34-2 16-2 32 2 50z" fill="#B4C8E1"/></svg>
+
+    <div class="sketch">
+      <svg viewBox="0 0 322 372" role="img" aria-label="Pencil sketch on pale blue paper: an open folder with loose sheets lifting out of it and a pencil lying in front.">
+        <defs>
+          <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="7" result="warp"/>
+            <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="11" result="grain"/>
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.0 1.95" result="mask"/>
+            <feComposite in="d" in2="mask" operator="in"/>
+          </filter>
+        </defs>
+        <g filter="url(#pencil)" fill="none" stroke="#61082B" stroke-linecap="round" stroke-linejoin="round">
+          <!-- loose sheet in the air -->
+          <g stroke-width="2.8">
+            <path d="M214 34l62 20-20 70-60-22z"/><path d="M216 36l60 17"/>
+            <path d="M222 58l38 12M218 72l40 13M214 86l26 9" stroke-width="2"/>
+            <path d="M190 30l-14-10M200 20l-6-14M178 46l-16-2" stroke-width="2"/>
+          </g>
+          <!-- sheets standing in the folder -->
+          <g stroke-width="3">
+            <path d="M84 222l12-124 86 10-8 114"/><path d="M86 220l11-120"/>
+            <path d="M108 124l56 6M106 142l58 6M104 160l40 5M103 178l54 6" stroke-width="2"/>
+            <path d="M150 222l22-150 84 20-18 130"/><path d="M174 74l82 19"/>
+            <path d="M184 104l52 12M181 122l54 12M178 140l34 8" stroke-width="2"/>
+            <circle cx="212" cy="178" r="17"/><path d="M200 190l24-24" stroke-width="2"/>
+          </g>
+          <!-- folder back with tab -->
+          <g stroke-width="3.6">
+            <path d="M52 176l4 138"/><path d="M52 176l52-2 14 18 156 2 2 120"/>
+            <path d="M54 178l50-3"/>
+            <!-- folder front, leaning toward us -->
+            <path d="M56 314L30 226l216-4 30 92z"/><path d="M58 316l218-2"/><path d="M32 228l214-5"/>
+          </g>
+          <!-- hatching on the front -->
+          <g stroke-width="2">
+            <path d="M46 250l18-22M52 270l34-42M58 290l50-62M70 304l62-76M96 306l62-78M124 306l60-76M152 306l58-76M180 306l52-70M208 306l34-46M234 308l18-26"/>
+          </g>
+          <!-- pencil -->
+          <g stroke-width="3">
+            <path d="M30 344l196 12 22 6-22 8-198-10z"/><path d="M52 346l-2 14M226 356l0 14"/>
+            <path d="M238 360l10 2" stroke-width="3.4"/>
+          </g>
+          <!-- ground scribble -->
+          <path d="M96 330c40-6 96-4 150 2M120 336c30-3 60-2 96 2" stroke-width="1.5"/>
+          <!-- sparks -->
+          <path d="M40 120l0 22M29 131l22 0M290 150l0 16M282 158l16 0" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="photo" role="img" aria-label="Photo to shoot: a plaster sphere, cone and cylinder on a studio table in hard side light, printed as a coarse two-color halftone.">
+    <div class="ht">
+      <div class="scene">
+        <i class="sh" style="left:84px;top:158px;width:110px"></i>
+        <i class="sh" style="left:224px;top:164px;width:100px"></i>
+        <i class="sh" style="left:344px;top:168px;width:80px"></i>
+        <i class="sphere"></i><i class="cone"></i><i class="cyl"></i><i class="cyltop"></i>
+      </div>
+      <div class="dots"></div>
+    </div>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true">
+  <p><span class="wd">make it.</span> <span class="cx">pass it on.</span> <span class="wt">make it.</span> <span class="cx">pass it on.</span></p>
+</div>
+
+<section class="make">
+  <div class="a">
+    <h2><span class="cx">one place</span><span class="wd">for</span><span class="wt">the</span><span class="cx">making</span></h2>
+  </div>
+  <div class="b">
+    <ol>
+      <li><div><h3>drop anything in</h3><p>Layered files, raw footage, voice notes, a photo of a napkin. Pleat previews all of it in the browser.</p></div></li>
+      <li><div><h3>work in the open</h3><p>Your team sees the same folder you do. Comments sit on the file, right where the question is.</p></div></li>
+      <li><div><h3>ship from the same spot</h3><p>Share a link with a client. They see the final cut and nothing else.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="try">
+  <a href="#" aria-label="Try Pleat free"><span class="wd">try pleat</span><span><span class="cx">free</span> <span class="wt">→</span></span></a>
+</section>
+
+<footer>
+  <span class="logo"><span class="wd">ple</span><span class="cx">at</span></span>
+  <ul><li><a href="#">help</a></li><li><a href="#">jobs</a></li><li><a href="#">privacy</a></li><li><a href="#">terms</a></li></ul>
+  <span>© 2017 Pleat</span>
+</footer>
+
+</body>
+</html>

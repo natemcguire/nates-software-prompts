@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teamwise. A simpler way to do team expenses.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#6C63FF;--coral:#FF6584;--yellow:#FFC75F;--teal:#00BFA6;
+  --ink:#2F2E41;--text:#55546B;--tint:#F6F5FF;--line:#E4E2F7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Poppins,"DM Sans",Helvetica,Arial,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--purple);text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;position:relative}
+
+.nav{height:88px;display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.nav ul{list-style:none;display:flex;gap:38px;margin-left:64px;font-size:16px;font-weight:500}
+.nav ul a{color:var(--ink)}
+.nav ul a:hover{color:var(--purple)}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:28px;font-size:16px;font-weight:500}
+.nav .right a.login{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--purple);color:#fff;border:0;border-radius:8px;font-family:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 20px -6px rgba(108,99,255,.55);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px -6px rgba(108,99,255,.6)}
+.btn.sm{height:46px;padding:0 22px;font-size:19px;font-size:16px;background:#fff;color:var(--purple);box-shadow:0 6px 18px -6px rgba(108,99,255,.45)}
+
+.hero{position:relative;height:712px}
+.hero .copy{width:520px;padding-top:100px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--tint);color:var(--ink);border-radius:999px;padding:6px 16px 6px 6px;font-size:14px;font-weight:500}
+.badge b{background:var(--coral);color:var(--ink);border-radius:999px;padding:2px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:52px;line-height:1.14;white-space:nowrap;font-weight:700;color:var(--ink);letter-spacing:-.025em;margin-top:22px}
+h1 em{font-style:normal;color:var(--purple)}
+.hero p.lede{font-size:19px;line-height:1.65;margin-top:20px;max-width:490px}
+form.start{display:flex;gap:12px;margin-top:32px}
+form.start input{flex:1;min-width:0;height:60px;border-radius:8px;border:2px solid var(--line);padding:0 20px;font:inherit;font-size:17px;color:var(--ink);background:#fff;box-shadow:0 6px 18px -10px rgba(47,46,65,.25)}
+form.start input::placeholder{color:#8A89A0}
+form.start .btn{height:60px;padding:0 22px;font-size:19px}
+.perks{list-style:none;display:flex;gap:26px;margin-top:20px;font-size:15px;font-weight:500;color:var(--text)}
+.perks li{display:flex;align-items:center;gap:8px}
+.perks svg{width:20px;height:20px}
+.scene{position:absolute;right:-92px;top:6px;width:756px}
+.scene svg{display:block;width:100%;height:auto}
+
+.wave{display:block;width:100%;height:84px;margin-top:-84px;position:relative}
+.trusted{background:var(--tint);padding:6px 0 60px}
+.trusted .wrap{display:flex;align-items:center;gap:44px}
+.trusted p{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap}
+.trusted ul{list-style:none;display:flex;flex:1;justify-content:space-between;align-items:center;color:#8A89A8}
+.trusted li{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:600;white-space:nowrap;letter-spacing:-.01em}
+.trusted li svg{width:24px;height:24px}
+
+section{padding:96px 0}
+h2{font-size:40px;line-height:1.2;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.center{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.card{background:#fff;border-radius:12px;padding:36px 32px;box-shadow:0 18px 40px -18px rgba(108,99,255,.3);text-align:left}
+.card .ic{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.card .ic svg{width:30px;height:30px}
+.card h3{font-size:21px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.card p{font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.row+.row{margin-top:96px}
+.row.flip .pic{order:2}
+.row .pic svg{width:100%;height:auto;display:block}
+.row p{margin-top:16px;max-width:460px}
+.row .more{display:inline-block;margin-top:18px;font-weight:600}
+.cta{position:relative;text-align:center;padding:120px 0;overflow:hidden}
+.cta .blob{position:absolute;left:50%;top:50%;width:1100px;transform:translate(-50%,-50%);z-index:0}
+.cta .wrap{z-index:1}
+.cta h2,.cta p{color:var(--ink)}
+.cta form.start{max-width:540px;margin:28px auto 0}
+footer{padding:48px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center}
+footer ul{list-style:none;display:flex;gap:28px}
+footer a{color:var(--text)}
+
+@media (max-width:1000px){
+  .nav ul,.nav .right .login{display:none}
+  .hero{height:auto;padding-bottom:110px}
+  .hero .copy{width:auto;padding-top:28px}
+  h1{font-size:38px}
+  form.start{flex-direction:column}
+  .perks{flex-direction:column;gap:8px}
+  .scene{position:relative;right:auto;top:auto;width:100%;margin-top:32px}
+  .trusted .wrap{flex-direction:column;gap:20px}.trusted ul{flex-wrap:wrap;gap:16px 28px;justify-content:center}
+  .cards,.row{grid-template-columns:1fr}.row.flip .pic{order:0}
+  h2{font-size:30px}
+  footer .wrap{flex-direction:column;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a href="#" class="logo" aria-label="Teamwise home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#6C63FF"/><path d="M9 11.5h16M17 11.5V25" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="25.5" cy="23.5" r="3" fill="#FFC75F"/></svg>
+      Teamwise
+    </a>
+    <ul>
+      <li><a href="#">Product</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Customers</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+    <div class="right">
+      <a href="#" class="login">Log in</a>
+      <a href="#start" class="btn sm">Get started</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="copy">
+      <span class="badge"><b>New</b>Snap a receipt from your phone</span>
+      <h1>A simpler way to<br>do <em>team expenses</em></h1>
+      <p class="lede">Teamwise turns receipts into expense reports. Your team snaps a photo, you approve it with one click, and everyone gets paid back sooner.</p>
+      <form class="start" id="start" action="#">
+        <input type="email" placeholder="Enter your work email" aria-label="Work email">
+        <button class="btn" type="submit">Get started for free</button>
+      </form>
+      <ul class="perks">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#00BFA6"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free for small teams</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#00BFA6"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No credit card needed</li>
+      </ul>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 800 660" role="img" aria-label="Illustration: one person sits on a stack of giant coins with a laptop while another reaches up to stamp a giant receipt as approved. Interface cards, plants and confetti float around them.">
+        <defs>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#6C63FF" flood-opacity=".2"/></filter>
+        </defs>
+
+        <!-- blob -->
+        <path d="M96 338C66 196 176 66 346 52c132-11 214 38 312 82 96 43 124 178 68 300-46 100-184 158-336 152C232 580 122 476 96 338z" fill="#EFEEFF"/>
+        <path d="M604 96c44-22 104-6 124 36 16 34-2 70-36 78-40 10-84-10-104-44-14-24-10-56 16-70z" fill="#FFF1D6"/>
+        <!-- floor -->
+        <rect x="24" y="604" width="752" height="6" rx="3" fill="#DCD9FF"/>
+        <ellipse cx="150" cy="606" rx="112" ry="9" fill="#CFCBFF"/>
+        <ellipse cx="404" cy="606" rx="96" ry="8" fill="#CFCBFF"/>
+        <ellipse cx="610" cy="606" rx="112" ry="8" fill="#CFCBFF"/>
+
+        <!-- plant left -->
+        <g>
+          <path d="M34 604c-2-40 0-78 8-112" fill="none" stroke="#00A08B" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="26" cy="540" rx="17" ry="9" transform="rotate(-38 26 540)" fill="#00BFA6"/>
+          <ellipse cx="52" cy="522" rx="17" ry="9" transform="rotate(34 52 522)" fill="#00BFA6"/>
+          <ellipse cx="30" cy="506" rx="15" ry="8" transform="rotate(-40 30 506)" fill="#00A08B"/>
+          <ellipse cx="46" cy="486" rx="14" ry="8" transform="rotate(-70 46 486)" fill="#00BFA6"/>
+          <ellipse cx="22" cy="574" rx="15" ry="8" transform="rotate(28 22 574)" fill="#00A08B"/>
+        </g>
+        <!-- plant right -->
+        <g>
+          <path d="M734 548c-4-52-22-96-10-150 22 44 26 96 10 150z" fill="#00BFA6"/>
+          <path d="M736 548c10-48 34-78 64-98-2 44-26 78-64 98z" fill="#00A08B"/>
+          <path d="M732 548c-18-36-44-58-76-66 10 36 36 58 76 66z" fill="#00A08B"/>
+          <path d="M734 548c2-34 18-64 40-92" fill="none" stroke="#fff" stroke-opacity=".0" stroke-width="2"/>
+          <path d="M704 546h60l-8 58h-44z" fill="#2F2E41"/>
+          <rect x="700" y="538" width="68" height="14" rx="4" fill="#3F3D56"/>
+        </g>
+
+        <!-- chart card -->
+        <g filter="url(#soft)">
+          <rect x="34" y="92" width="196" height="128" rx="12" fill="#fff"/>
+        </g>
+        <rect x="52" y="110" width="64" height="8" rx="4" fill="#2F2E41"/>
+        <rect x="52" y="126" width="40" height="6" rx="3" fill="#D8D6F3"/>
+        <rect x="186" y="108" width="28" height="14" rx="7" fill="#D9F7F2"/>
+        <g>
+          <rect x="54" y="176" width="18" height="26" rx="4" fill="#D8D6F3"/>
+          <rect x="82" y="160" width="18" height="42" rx="4" fill="#D8D6F3"/>
+          <rect x="110" y="168" width="18" height="34" rx="4" fill="#D8D6F3"/>
+          <rect x="138" y="146" width="18" height="56" rx="4" fill="#6C63FF"/>
+          <rect x="166" y="164" width="18" height="38" rx="4" fill="#D8D6F3"/>
+          <rect x="194" y="154" width="18" height="48" rx="4" fill="#FF6584"/>
+        </g>
+
+        <!-- approved card -->
+        <g filter="url(#soft)">
+          <rect x="566" y="56" width="204" height="72" rx="12" fill="#fff"/>
+        </g>
+        <circle cx="602" cy="92" r="20" fill="#00BFA6"/>
+        <path d="M593 92.500l6.500 6.500 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="634" y="78" width="86" height="9" rx="4.500" fill="#2F2E41"/>
+        <rect x="634" y="96" width="112" height="7" rx="3.500" fill="#D8D6F3"/>
+
+        <!-- coin stack -->
+        <g>
+          <g transform="translate(0 0)"><rect x="72" y="548" width="156" height="30" fill="#F2AE38"/><ellipse cx="150" cy="578" rx="78" ry="18" fill="#F2AE38"/><ellipse cx="150" cy="548" rx="78" ry="18" fill="#FFC75F"/></g>
+          <g transform="translate(6 -32)"><rect x="72" y="548" width="156" height="30" fill="#F2AE38"/><ellipse cx="150" cy="578" rx="78" ry="18" fill="#F2AE38"/><ellipse cx="150" cy="548" rx="78" ry="18" fill="#FFC75F"/></g>
+          <g transform="translate(-5 -64)"><rect x="72" y="548" width="156" height="30" fill="#F2AE38"/><ellipse cx="150" cy="578" rx="78" ry="18" fill="#F2AE38"/><ellipse cx="150" cy="548" rx="78" ry="18" fill="#FFC75F"/></g>
+          <g transform="translate(2 -96)"><rect x="72" y="548" width="156" height="30" fill="#F2AE38"/><ellipse cx="150" cy="578" rx="78" ry="18" fill="#F2AE38"/><ellipse cx="150" cy="548" rx="78" ry="18" fill="#FFC75F"/><ellipse cx="150" cy="548" rx="58" ry="12" fill="none" stroke="#FFDD9B" stroke-width="3"/></g>
+        </g>
+
+        <!-- giant receipt -->
+        <g transform="translate(30 0) rotate(-5 375 320)">
+          <path d="M297 132a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v376l-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12z" fill="#CFCBFF"/>
+          <path d="M285 118a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v376l-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12z" fill="#fff"/>
+          <circle cx="375" cy="150" r="17" fill="#6C63FF"/>
+          <path d="M367.500 144h15M375 144v13" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <rect x="337" y="178" width="76" height="8" rx="4" fill="#2F2E41"/>
+          <rect x="351" y="193" width="48" height="6" rx="3" fill="#D8D6F3"/>
+          <g fill="#D8D6F3">
+            <rect x="305" y="226" width="92" height="8" rx="4"/><rect x="415" y="226" width="30" height="8" rx="4"/>
+            <rect x="305" y="250" width="70" height="8" rx="4"/><rect x="421" y="250" width="24" height="8" rx="4"/>
+            <rect x="305" y="274" width="100" height="8" rx="4"/><rect x="411" y="274" width="34" height="8" rx="4"/>
+            <rect x="305" y="298" width="58" height="8" rx="4"/><rect x="419" y="298" width="26" height="8" rx="4"/>
+            <rect x="305" y="322" width="84" height="8" rx="4"/><rect x="415" y="322" width="30" height="8" rx="4"/>
+          </g>
+          <path d="M305 350h140" stroke="#D8D6F3" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+          <rect x="305" y="370" width="50" height="10" rx="5" fill="#2F2E41"/>
+          <text x="445" y="382" text-anchor="end" font-family="Poppins, sans-serif" font-weight="700" font-size="19" fill="#2F2E41">$84.20</text>
+          <g transform="rotate(-7 375 426)">
+            <rect x="313" y="408" width="124" height="38" rx="19" fill="#D9F7F2"/>
+            <circle cx="333" cy="427" r="10" fill="#00BFA6"/>
+            <path d="M328.500 427.300l3.200 3.200 5.800-6.300" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="351" y="432" font-family="Poppins, sans-serif" font-weight="700" font-size="13" letter-spacing=".8" fill="#00866F">APPROVED</text>
+          </g>
+        </g>
+
+        <!-- floating company card -->
+        <g transform="rotate(-14 266 266)" filter="url(#soft)">
+          <rect x="222" y="238" width="92" height="58" rx="8" fill="#6C63FF"/>
+        </g>
+        <g transform="rotate(-14 266 266)">
+          <rect x="232" y="250" width="18" height="13" rx="3" fill="#FFC75F"/>
+          <rect x="232" y="276" width="46" height="5" rx="2.500" fill="#fff" opacity=".85"/>
+          <circle cx="296" cy="279" r="7" fill="#FF6584"/><circle cx="287" cy="279" r="7" fill="#FFC75F" opacity=".9"/>
+        </g>
+
+        <!-- figure B: sitting on the coins with a laptop -->
+        <g id="figB">
+          <!-- far leg -->
+          <path d="M140 416c36-10 74-12 94-8 22 4 28 22 28 42v130h-40l-2-112c0-8-6-12-14-10l-60 10z" fill="#5850EC"/>
+          <path d="M220 580h44c18 0 32 8 34 22h-78z" fill="#3F3D56"/>
+          <rect x="220" y="598" width="78" height="6" rx="2" fill="#fff"/>
+          <!-- torso -->
+          <path d="M116 346c6-26 60-32 74-8 10 36 12 74 8 110-24 12-60 12-82 0-4-36-4-70 0-102z" fill="#FF6584"/>
+          <path d="M116 346c-4 32-4 66 0 102 8 4 16 7 24 8-4-40-8-80-24-110z" fill="#E84C6C"/>
+          <!-- near leg -->
+          <path d="M118 426c52-14 112-20 144-16 30 4 42 24 44 48l12 122h-42l-10-100c-1-10-8-14-18-12l-120 14c-12-10-16-40-10-56z" fill="#6C63FF"/>
+          <path d="M274 580h46c22 0 40 8 42 22h-88z" fill="#2F2E41"/>
+          <rect x="274" y="598" width="88" height="6" rx="2" fill="#fff"/>
+          <!-- laptop -->
+          <path d="M212 402l76-6 16 12-78 8z" fill="#CFCBFF"/>
+          <path d="M288 396l16 12 24-72-14-10z" fill="#3F3D56"/>
+          <circle cx="309" cy="368" r="5" fill="#CFCBFF"/>
+          <!-- neck and head -->
+          <path d="M150 304h20l2 26c-6 7-18 7-24 0z" fill="#63A4FF"/>
+          <circle cx="162" cy="288" r="22" fill="#63A4FF"/>
+          <path d="M139 290c-4-24 12-38 30-38 12 0 20 6 22 14-12-2-22 2-28 10-4 6-6 14-12 18-5-3-10-8-12-4z" fill="#2F2E41"/>
+          <!-- near arm -->
+          <path d="M160 352c0 20 6 42 26 50 16 6 34 4 50 2" fill="none" stroke="#E84C6C" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+          <path d="M164 346c2 22 8 44 26 52 16 6 32 4 48 2" fill="none" stroke="#FF6584" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="250" cy="399" rx="20" ry="13" fill="#63A4FF"/>
+        </g>
+
+        <!-- approval stamp held up to the receipt -->
+        <g>
+          <circle cx="524" cy="138" r="34" fill="#00A08B"/>
+          <circle cx="520" cy="134" r="34" fill="#00BFA6"/>
+          <path d="M505 135l11 11 20-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- figure A: standing, reaching up -->
+        <g id="figA" transform="translate(28 12)">
+          <!-- far arm, hand on hip -->
+          <path d="M604 238c26 22 40 50 32 72-6 14-18 22-30 26" fill="none" stroke="#F2AE38" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="603" cy="339" rx="15" ry="17" fill="#B79BFF"/>
+          <!-- back leg -->
+          <path d="M574 344h44c6 76 22 152 46 226h-42c-22-74-40-150-48-226z" fill="#3F3D56"/>
+          <path d="M664 570h-44c-18 0-32 8-34 22h78z" fill="#FF6584"/>
+          <rect x="586" y="588" width="78" height="6" rx="2" fill="#fff"/>
+          <!-- front leg -->
+          <path d="M550 344h46c-4 78-24 154-46 226h-42c18-74 38-150 42-226z" fill="#2F2E41"/>
+          <path d="M550 570h-44c-20 0-36 8-38 22h82z" fill="#FF6584"/>
+          <rect x="468" y="588" width="82" height="6" rx="2" fill="#fff"/>
+          <!-- torso -->
+          <path d="M544 236c8-20 56-22 66 0l12 116c-22 12-58 12-78 0z" fill="#FFC75F"/>
+          <path d="M610 236c4 2 6 8 6 12l6 104c-6 4-12 6-18 8 0-44 2-90 6-124z" fill="#F2AE38"/>
+          <!-- neck and head -->
+          <g transform="translate(2 9)">
+          <path d="M560 202h20l2 24c-6 6-18 6-24 0z" fill="#B79BFF"/>
+          <circle cx="568" cy="186" r="22" fill="#B79BFF"/>
+          <path d="M545 190c-6-24 9-40 27-40 17 0 27 13 23 29-2 8-6 14-6 22-4-10-10-20-24-22-8-2-15 3-20 11z" fill="#2F2E41"/>
+          <circle cx="597" cy="165" r="12" fill="#2F2E41"/>
+          </g>
+          <!-- near arm reaching up -->
+          <path d="M558 244c-24-14-42-40-54-70" fill="none" stroke="#FFC75F" stroke-width="24" stroke-linecap="round"/>
+          <ellipse cx="499" cy="158" rx="18" ry="21" transform="rotate(-24 499 158)" fill="#B79BFF"/>
+        </g>
+
+        <!-- confetti -->
+        <g>
+          <circle cx="290" cy="74" r="7" fill="#FFC75F"/>
+          <circle cx="430" cy="40" r="5" fill="#FF6584"/>
+          <circle cx="262" cy="150" r="6" fill="none" stroke="#00BFA6" stroke-width="4"/>
+          <rect x="474" y="62" width="12" height="12" rx="3" transform="rotate(20 480 68)" fill="#6C63FF"/>
+          <path d="M700 250v16M692 258h16" stroke="#FF6584" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="742" cy="330" r="6" fill="#6C63FF"/>
+          <circle cx="716" cy="396" r="5" fill="#FFC75F"/>
+          <path d="M40 300v14M33 307h14" stroke="#6C63FF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="78" cy="262" r="5" fill="#FF6584"/>
+          <circle cx="56" cy="402" r="6" fill="none" stroke="#FFC75F" stroke-width="4"/>
+          <path d="M352 606l10-14 10 14z" fill="none"/>
+          <circle cx="318" cy="556" r="5" fill="#00BFA6"/>
+          <rect x="536" y="470" width="0" height="0"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<svg class="wave" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46c180-44 360-44 560-10s400 52 600 18c120-20 200-34 280-30v60H0z" fill="#F6F5FF"/></svg>
+
+<div class="trusted">
+  <div class="wrap">
+    <p>Trusted by 4,000+ teams</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="#8A89A8"/></svg>Mossgrove</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="6" fill="#8A89A8"/><circle cx="16" cy="12" r="6" fill="#8A89A8" opacity=".55"/></svg>tandemly</li>
+      <li style="font-weight:700;letter-spacing:.06em;font-size:17px">FERNHILL STUDIO</li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6" fill="#8A89A8"/><circle cx="12" cy="12" r="4" fill="#F6F5FF"/></svg>Okapi Labs</li>
+      <li style="font-weight:500;font-size:22px"><span>lantern<b style="font-weight:700">fish</b></span></li>
+    </ul>
+  </div>
+</div>
+
+<section style="background:var(--tint);padding-top:40px">
+  <div class="wrap center">
+    <h2>Everything your team needs to get paid back</h2>
+    <div class="cards">
+      <div class="card"><div class="ic" style="background:#EFEEFF"><svg viewBox="0 0 30 30"><rect x="4" y="8" width="22" height="16" rx="4" fill="#6C63FF"/><circle cx="15" cy="16" r="5" fill="#fff"/><rect x="10" y="5" width="10" height="5" rx="2" fill="#6C63FF"/></svg></div><h3>Snap the receipt</h3><p>Take a photo. Teamwise reads the shop, the date and the total for you.</p></div>
+      <div class="card"><div class="ic" style="background:#D9F7F2"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#00BFA6"/><path d="M9.500 15.500l4 4 7.500-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Approve in a click</h3><p>Managers get one tidy list. Approve one expense or the whole report.</p></div>
+      <div class="card"><div class="ic" style="background:#FFF1D6"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#FFC75F"/><path d="M15 8v14M19 11.500c-1-1.500-6.500-2-6.500 1s6.500 2 6.500 5-5.500 2.500-7 1" fill="none" stroke="#2F2E41" stroke-width="2.400" stroke-linecap="round"/></svg></div><h3>Pay everyone back</h3><p>Approved expenses go straight into the next payout. No spreadsheets.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h2>A simpler way to file an expense</h2>
+        <p>No more shoebox of paper. Your team files an expense in the time it takes to pay for the coffee.</p>
+        <a href="#" class="more">See how filing works →</a>
+      </div>
+      <div class="pic">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Illustration: a person reaches up to tap an approved expense on a giant phone, beside a plant.">
+          <path d="M70 220C56 120 150 40 270 44c110 4 210 50 220 150 10 96-70 176-190 180C180 378 84 316 70 220z" fill="#FFF1D6"/>
+          <rect x="40" y="392" width="480" height="6" rx="3" fill="#DCD9FF"/>
+          <rect x="120" y="70" width="170" height="322" rx="22" fill="#2F2E41"/>
+          <rect x="130" y="82" width="150" height="298" rx="14" fill="#fff"/>
+          <rect x="146" y="102" width="70" height="9" rx="4.500" fill="#2F2E41"/>
+          <g fill="#EFEEFF"><rect x="142" y="128" width="126" height="46" rx="8"/><rect x="142" y="184" width="126" height="46" rx="8"/><rect x="142" y="240" width="126" height="46" rx="8"/></g>
+          <circle cx="162" cy="151" r="10" fill="#00BFA6"/><circle cx="162" cy="207" r="10" fill="#00BFA6"/><circle cx="162" cy="263" r="10" fill="#FFC75F"/>
+          <g fill="#C9C6F2"><rect x="182" y="146" width="60" height="8" rx="4"/><rect x="182" y="202" width="48" height="8" rx="4"/><rect x="182" y="258" width="66" height="8" rx="4"/></g>
+          <rect x="142" y="320" width="126" height="40" rx="8" fill="#6C63FF"/>
+          <use href="#figA" transform="translate(84 20) scale(.62)"/>
+          <circle cx="470" cy="90" r="7" fill="#FF6584"/><circle cx="90" cy="120" r="6" fill="#6C63FF"/>
+        </svg>
+      </div>
+    </div>
+    <div class="row flip">
+      <div>
+        <h2>A simpler way to close the month</h2>
+        <p>Every expense lands in one report with its receipt attached. Export it or sync it to your books.</p>
+        <a href="#" class="more">See reports →</a>
+      </div>
+      <div class="pic">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Illustration: a person sits with a laptop on a stack of coins while report cards float nearby.">
+          <path d="M80 200C74 110 170 50 290 56c110 6 200 60 196 150-4 96-90 160-200 160C170 366 86 300 80 200z" fill="#EFEEFF"/>
+          <rect x="40" y="392" width="480" height="6" rx="3" fill="#DCD9FF"/>
+          <g transform="translate(190 2) scale(.64)">
+            <g><rect x="72" y="548" width="156" height="30" fill="#F2AE38"/><ellipse cx="150" cy="578" rx="78" ry="18" fill="#F2AE38"/><ellipse cx="150" cy="548" rx="78" ry="18" fill="#FFC75F"/></g>
+            <g transform="translate(4 -32)"><rect x="72" y="548" width="156" height="30" fill="#F2AE38"/><ellipse cx="150" cy="578" rx="78" ry="18" fill="#F2AE38"/><ellipse cx="150" cy="548" rx="78" ry="18" fill="#FFC75F"/></g>
+            <g transform="translate(-4 -64)"><rect x="72" y="548" width="156" height="30" fill="#F2AE38"/><ellipse cx="150" cy="578" rx="78" ry="18" fill="#F2AE38"/><ellipse cx="150" cy="548" rx="78" ry="18" fill="#FFC75F"/></g>
+            <g transform="translate(2 -96)"><rect x="72" y="548" width="156" height="30" fill="#F2AE38"/><ellipse cx="150" cy="578" rx="78" ry="18" fill="#F2AE38"/><ellipse cx="150" cy="548" rx="78" ry="18" fill="#FFC75F"/></g>
+            <use href="#figB"/>
+          </g>
+          <rect x="60" y="90" width="150" height="90" rx="12" fill="#fff"/>
+          <rect x="76" y="108" width="60" height="8" rx="4" fill="#2F2E41"/><rect x="76" y="126" width="110" height="7" rx="3.500" fill="#D8D6F3"/><rect x="76" y="142" width="84" height="7" rx="3.500" fill="#D8D6F3"/>
+          <circle cx="480" cy="150" r="7" fill="#FFC75F"/><circle cx="110" cy="300" r="6" fill="#00BFA6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <svg class="blob" viewBox="0 0 1100 420" aria-hidden="true"><path d="M90 220C60 110 200 30 420 30c200 0 360-30 520 40 130 58 120 220-20 290-150 74-360 40-520 44C240 408 114 330 90 220z" fill="#FFC75F"/></svg>
+  <div class="wrap">
+    <h2>Get started for free</h2>
+    <p>Set up your team in a few minutes.</p>
+    <form class="start" action="#"><input type="email" placeholder="Enter your work email" aria-label="Work email"><button class="btn" type="submit">Get started for free</button></form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="font-size:19px">Teamwise</span>
+    <ul><li><a href="#">Privacy</a></li><li><a href="#">Cookies</a></li><li><a href="#">Terms</a></li><li><a href="#">Help</a></li></ul>
+    <span>© 2018 Teamwise</span>
+  </div>
+</footer>
+
+</body>
+</html>

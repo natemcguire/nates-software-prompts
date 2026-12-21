@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logpile: hosted log search for small engineering teams</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Logpile is hosted log search for small engineering teams. Now in private beta.">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    background-color: #fff;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 18px;
+    color: #404040;
+  }
+  a { color: #0069d6; text-decoration: none; }
+  a:hover { color: #00438a; text-decoration: underline; }
+  a:focus, .btn:focus { outline: 2px solid #0069d6; outline-offset: 2px; }
+  p { margin: 0 0 9px; }
+  h1, h2, h3 { margin: 0; font-weight: bold; color: #404040; }
+  h2 { font-size: 24px; line-height: 36px; }
+  h2 small { font-size: 14px; font-weight: normal; color: #767676; margin-left: 6px; }
+  h3 { font-size: 18px; line-height: 36px; }
+  code {
+    font-family: Monaco, "Andale Mono", "Courier New", monospace;
+    font-size: 12px;
+    color: rgba(0,0,0,.75);
+    background-color: #fee9cc;
+    padding: 1px 3px;
+    border-radius: 3px;
+  }
+  td code { background: none; padding: 0; color: #404040; }
+
+  /* Topbar */
+  .topbar { position: fixed; top: 0; left: 0; right: 0; height: 40px; z-index: 10000; }
+  .topbar-inner {
+    height: 40px;
+    background-color: #222;
+    background-image: linear-gradient(to bottom, #333333, #222222);
+    box-shadow: 0 1px 3px rgba(0,0,0,.25), inset 0 -1px 0 rgba(0,0,0,.1);
+  }
+  .container { width: 940px; margin-left: auto; margin-right: auto; }
+  .container:after, .row:after { content: ""; display: table; clear: both; }
+  .topbar .brand {
+    float: left;
+    display: block;
+    padding: 8px 20px 12px;
+    margin-left: -20px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 200;
+    line-height: 1;
+  }
+  .topbar a { text-shadow: 0 -1px 0 rgba(0,0,0,.25); }
+  .topbar a:hover { text-decoration: none; }
+  .topbar a:focus { outline-color: #fff; outline-offset: -2px; }
+  .nav { float: left; display: block; margin: 0 10px 0 0; padding: 0; list-style: none; }
+  .nav.secondary-nav { float: right; margin-right: 0; }
+  .nav li { float: left; display: block; }
+  .nav a { display: block; padding: 10px 10px 11px; color: #bfbfbf; line-height: 19px; }
+  .nav a:hover { color: #fff; background-color: rgba(255,255,255,.05); }
+  .nav .active a { color: #fff; background-color: rgba(0,0,0,.5); }
+
+  .page { padding-top: 56px; }
+
+  /* Alert */
+  .alert-message {
+    position: relative;
+    padding: 7px 15px;
+    margin-bottom: 18px;
+    color: #404040;
+    background-color: #eedc94;
+    background-image: linear-gradient(to bottom, #fceec1, #eedc94);
+    text-shadow: 0 1px 0 rgba(255,255,255,.5);
+    border: 1px solid;
+    border-color: #eedc94 #eedc94 #e4c652;
+    border-color: rgba(0,0,0,.1) rgba(0,0,0,.1) rgba(0,0,0,.25);
+    border-radius: 4px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .alert-message p { margin: 0; }
+  .alert-message .close {
+    float: right;
+    margin-top: 2px;
+    color: #000;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 13.5px;
+    text-shadow: 0 1px 0 #fff;
+    opacity: .35;
+  }
+  .alert-message .close:hover { opacity: .6; text-decoration: none; }
+
+  /* Hero */
+  .hero-unit { background-color: #f5f5f5; margin-bottom: 30px; padding: 60px; border-radius: 6px; }
+  .hero-unit h1 { font-size: 60px; line-height: 1; letter-spacing: -1px; margin-bottom: 0; }
+  .hero-unit p { font-size: 18px; font-weight: 200; line-height: 27px; margin: 14px 0 22px; max-width: 760px; }
+  .hero-unit form { margin: 0; }
+  .hero-unit .help-inline { display: block; margin-top: 10px; font-size: 13px; line-height: 18px; color: #6b6b6b; }
+
+  /* Buttons */
+  .btn {
+    cursor: pointer;
+    display: inline-block;
+    background-color: #e6e6e6;
+    background-image: linear-gradient(to bottom, #ffffff, #ffffff 25%, #e6e6e6);
+    padding: 5px 14px 6px;
+    text-shadow: 0 1px 1px rgba(255,255,255,.75);
+    color: #333;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: normal;
+    border: 1px solid #ccc;
+    border-bottom-color: #bbb;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.05);
+  }
+  .btn:hover { background-position: 0 -15px; color: #333; text-decoration: none; }
+  .btn.primary {
+    color: #fff;
+    background-color: #0064cd;
+    background-image: linear-gradient(to bottom, #049cdb, #0064cd);
+    text-shadow: 0 -1px 0 rgba(0,0,0,.25);
+    border-color: #0064cd #0064cd #003f81;
+    border-color: rgba(0,0,0,.1) rgba(0,0,0,.1) rgba(0,0,0,.25);
+  }
+  .btn.large { font-size: 16px; line-height: normal; padding: 9px 14px 9px; border-radius: 6px; }
+  .btn.small { padding: 7px 9px 7px; font-size: 11px; }
+
+  /* Inputs */
+  input[type=email], input[type=text] {
+    display: inline-block;
+    width: 210px;
+    height: 18px;
+    padding: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 18px;
+    color: #808080;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.1);
+    vertical-align: top;
+    box-sizing: content-box;
+  }
+  input[type=email]:focus, input[type=text]:focus {
+    outline: 0;
+    border-color: rgba(82,168,236,.8);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.1), 0 0 8px rgba(82,168,236,.6);
+  }
+  input.xlarge { width: 270px; height: 20px; padding: 9px 9px; font-size: 15px; line-height: 20px; margin-right: 6px; color: #404040; }
+
+  /* Grid */
+  .row { margin-left: -20px; }
+  .span-one-third { float: left; width: 300px; margin-left: 20px; }
+  .span-one-third p { margin-bottom: 9px; }
+  .span-one-third h2 { letter-spacing: -.3px; }
+  .span8 { float: left; width: 460px; margin-left: 20px; }
+  .span16 { float: left; width: 940px; margin-left: 20px; }
+
+  .section { margin-top: 28px; padding-top: 14px; border-top: 1px solid #eee; }
+
+  /* Tables */
+  table { width: 100%; margin-bottom: 18px; padding: 0; border-collapse: separate; border-spacing: 0; font-size: 13px; border: 1px solid #ddd; border-radius: 4px; }
+  th, td { padding: 10px 10px 9px; line-height: 18px; text-align: left; }
+  th { padding-top: 9px; font-weight: bold; vertical-align: middle; }
+  td { vertical-align: top; border-top: 1px solid #ddd; }
+  th + th, td + td { border-left: 1px solid #ddd; }
+  .zebra-striped tbody tr:nth-child(odd) td { background-color: #f9f9f9; }
+  .zebra-striped tbody tr:hover td { background-color: #f5f5f5; }
+  td.t, td.h { white-space: nowrap; font-family: Monaco, "Andale Mono", "Courier New", monospace; font-size: 12px; }
+
+  /* Labels */
+  .label {
+    padding: 1px 3px 2px;
+    font-size: 9.75px;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background-color: #bfbfbf;
+    border-radius: 3px;
+  }
+  .label.important { background-color: #c43c35; }
+  .label.warning { background-color: #f89406; }
+  .label.success { background-color: #46a546; }
+  .label.notice { background-color: #62cffc; }
+
+  ul.plain { margin: 0 0 18px 25px; padding: 0; }
+  ul.plain li { line-height: 18px; color: #404040; }
+
+  footer { margin-top: 17px; padding: 17px 0 30px; border-top: 1px solid #eee; }
+  footer p { margin: 0; color: #666; }
+  .pull-right { float: right; }
+
+  @media (max-width: 980px) {
+    body { font-size: 15px; line-height: 22px; }
+    .topbar { position: absolute; }
+    .container { width: auto; padding: 0 16px; }
+    .topbar .brand { margin-left: 0; padding-left: 0; }
+    .nav li:nth-child(n+3) { display: none; }
+    .nav.secondary-nav li { display: block; }
+    .hero-unit { padding: 28px 20px; }
+    .hero-unit h1 { font-size: 40px; }
+    .hero-unit p { font-size: 17px; line-height: 25px; }
+    input.xlarge { width: 100%; box-sizing: border-box; height: 42px; margin: 0 0 10px; }
+    .btn.large { display: block; width: 100%; box-sizing: border-box; text-align: center; }
+    .row { margin-left: 0; }
+    .span-one-third, .span8, .span16 { float: none; width: auto; margin-left: 0; margin-bottom: 18px; }
+    .table-wrap { overflow-x: auto; }
+    td, th { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="container">
+      <a class="brand" href="#">Logpile</a>
+      <ul class="nav">
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#search">How it works</a></li>
+        <li><a href="#beta">Pricing</a></li>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+      <ul class="nav secondary-nav">
+        <li><a href="#">Status</a></li>
+        <li><a href="#">Sign in</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="container page">
+
+  <div class="alert-message warning">
+    <a class="close" href="#" aria-label="Dismiss">&times;</a>
+    <p><strong>Heads up!</strong> Logpile is in private beta. We send out 50 invites every Friday, in the order people signed up.</p>
+  </div>
+
+  <div class="hero-unit">
+    <h1>Grep for every server.</h1>
+    <p>Logpile is hosted log search for small engineering teams. Point your servers at one endpoint and search every line from all of them in one place. There is no cluster to run.</p>
+    <form action="#" method="post">
+      <input class="xlarge" type="email" name="email" placeholder="you@yourcompany.com" aria-label="Email address" autofocus>
+      <button class="btn primary large" type="submit">Sign up for the beta &raquo;</button>
+      <span class="help-inline">Free while we are in beta. No credit card.</span>
+    </form>
+  </div>
+
+  <div class="row" id="features">
+    <div class="span-one-third">
+      <h2>One line to ship logs</h2>
+      <p>Add one line to <code>rsyslog.conf</code> and restart. Logpile takes syslog over TCP or TLS, so there is no agent to install or keep running.</p>
+      <p><a class="btn" href="#">View details &raquo;</a></p>
+    </div>
+    <div class="span-one-third">
+      <h2>Search like you grep</h2>
+      <p>Plain text and regular expressions work as you expect. Narrow a search with <code>host:</code>, <code>level:</code> and <code>since:</code>, then share the link.</p>
+      <p><a class="btn" href="#">View details &raquo;</a></p>
+    </div>
+    <div class="span-one-third">
+      <h2>Alerts on any search</h2>
+      <p>Turn a saved search into an alert. Logpile emails you or posts to your chat room when the count of matching lines crosses the number you set.</p>
+      <p><a class="btn" href="#">View details &raquo;</a></p>
+    </div>
+  </div>
+
+  <div class="section" id="search">
+    <h2>What a search looks like <small>level:error OR level:warn since:5m</small></h2>
+    <div class="table-wrap">
+    <table class="zebra-striped">
+      <thead>
+        <tr><th>Time</th><th>Host</th><th>Level</th><th>Message</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="t">14:02:11</td><td class="h">web-03</td><td><span class="label important">Error</span></td><td><code>GET /checkout 500 in 2301ms: upstream timed out (pool=payments)</code></td></tr>
+        <tr><td class="t">14:02:09</td><td class="h">worker-01</td><td><span class="label warning">Warn</span></td><td><code>retrying job 48213 (attempt 3 of 5): connection reset by peer</code></td></tr>
+        <tr><td class="t">14:01:58</td><td class="h">db-01</td><td><span class="label notice">Info</span></td><td><code>checkpoint complete: wrote 1820 buffers (11.1%)</code></td></tr>
+        <tr><td class="t">14:01:44</td><td class="h">web-01</td><td><span class="label success">OK</span></td><td><code>deploy a41f9c2 finished in 38s, 4 of 4 hosts healthy</code></td></tr>
+        <tr><td class="t">14:01:40</td><td class="h">web-02</td><td><span class="label warning">Warn</span></td><td><code>slow query 1.9s: SELECT * FROM orders WHERE state = 'pending'</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="section" id="beta">
+    <div class="row">
+      <div class="span8">
+        <h2>How the beta works</h2>
+        <ul class="plain">
+          <li>Sign up with your work email.</li>
+          <li>We invite 50 teams every Friday.</li>
+          <li>The beta is free and keeps 7 days of logs.</li>
+          <li>We will email you before anything costs money.</li>
+        </ul>
+      </div>
+      <div class="span8">
+        <h2>Who is building it</h2>
+        <p>Logpile is two engineers who got tired of running <code>ssh</code> in a loop at 3am. We read every email sent to <a href="#">founders@logpile.example</a>.</p>
+        <p><a class="btn primary" href="#">Sign up for the beta &raquo;</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="pull-right"><a href="#">Back to top</a></p>
+    <p>&copy; Logpile 2011</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

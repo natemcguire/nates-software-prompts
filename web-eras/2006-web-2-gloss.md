@@ -2,6 +2,8 @@
 
 Use this for sign-up pages and product sites that should feel like the social web's first boom. The style is from 2006.
 
+![Sample page built from this prompt: Tagalong, a bookmarks site in beta](samples/2006-web-2-gloss.jpg)
+
 Copy everything below the line into your AI tool. Fill in the brief at the end.
 
 ---
@@ -47,7 +49,7 @@ You are a web designer working in 2006. Design and build the page in the brief t
 - A faded mirror reflection under the logo and under screenshots.
 - Starburst badges that say "BETA" or "FREE".
 - Diagonal stripe backgrounds, soft drop shadows, a tag cloud and an orange RSS icon.
-- One large green sign-up button that is the most visible thing on the page.
+- One large green sign-up button that is the most visible thing on the page. Its label is 18px bold or larger, on the darker half of the green.
 
 ## Copy
 
@@ -64,8 +66,11 @@ These arrived later or belong to another style: flat color blocks, full-bleed ph
 - Stay inside 2006. If a technique is not in this prompt and you are unsure it fits the year, leave it out.
 - Build with current HTML and CSS. The page must work on a phone, meet WCAG AA contrast for body text and show a visible focus state, even where the original sites did not.
 - Where a typeface is commercial, use the stand-in named above.
-- Use flat color blocks or inline SVG where a photo would go. Describe the photo to shoot in its alt text.
+- Add no new hue. White, one dark text color and tints or shades of the listed colors are allowed for text, borders and shading, unless the Color section rules them out.
+- Where a listed color fails contrast behind body text, darken the background or change the text color until it passes.
+- Where a photo would go and the brief supplies none, draw the scene in inline SVG in the style of the year. Describe the photo to shoot in its alt text.
 - Take every product fact, price and claim from the brief. If something that changes the page is missing, ask for it in one message and stop.
+- Leave out any section that needs numbers the brief does not give.
 
 ## Deliver
 
@@ -77,7 +82,7 @@ These arrived later or belong to another style: flat color blocks, full-bleed ph
 Fix any item that fails before you reply.
 
 - [ ] At least one glossy button, one reflection and one starburst badge are on the page.
-- [ ] Only the typefaces and colors listed above are used.
+- [ ] Only the typefaces listed above are used, and no hue appears that the Color section does not list.
 - [ ] Nothing from "Leave out" appears.
 - [ ] Every fact, price and claim comes from the brief.
 - [ ] The page works at 390px wide and body text meets WCAG AA contrast.

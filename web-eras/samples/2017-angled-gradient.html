@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline. The payouts API for online marketplaces.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#32325D;
+  --body:#525F7F;
+  --pale:#F6F9FC;
+  --blurple:#6772E5;
+  --indigo:#555ABF;
+  --sky:#87BBFD;
+  --mint:#3ECF8E;
+  --pink:#F6A4EB;
+  --shadow:0 13px 27px -5px rgba(50,50,93,.25),0 8px 16px -8px rgba(0,0,0,.3);
+  --shadow-lg:0 30px 60px -12px rgba(50,50,93,.25),0 18px 36px -18px rgba(0,0,0,.3);
+  --shadow-sm:0 4px 6px rgba(50,50,93,.11),0 1px 3px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Mulish,"Open Sans",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65;color:var(--body);background:var(--pale);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blurple);text-decoration:none;font-weight:600}
+a:hover{color:var(--slate)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
+code,pre{font-family:"Source Code Pro",Menlo,monospace}
+.container{max-width:1120px;margin:0 auto;padding:0 20px;position:relative}
+
+/* skewed header */
+.stripes{position:absolute;left:0;right:0;top:0;height:720px;transform:skewY(-12deg);transform-origin:0;background:linear-gradient(100deg,#555ABF 0%,#6772E5 55%,#87BBFD 100%);z-index:0}
+.stripes span{position:absolute;display:block}
+.stripes .a{left:0;width:31%;bottom:-24px;height:24px;background:#3ECF8E}
+.stripes .b{left:19%;width:27%;bottom:-12px;height:24px;background:#F6A4EB;opacity:.92}
+.stripes .c{left:0;width:19%;bottom:0;height:46px;background:#7B84EC}
+.stripes .d{left:40%;width:22%;bottom:12px;height:18px;background:#87BBFD;opacity:.75}
+.stripes .e{right:0;width:28%;bottom:-24px;height:24px;background:#87BBFD}
+.stripes .f{right:16%;width:26%;bottom:-8px;height:30px;background:#3ECF8E;opacity:.9}
+.stripes .g{right:0;width:16%;bottom:0;height:54px;background:#A9D0FF}
+.stripes .h{right:34%;width:14%;bottom:22px;height:14px;background:#F6A4EB;opacity:.9}
+.stripes .i{left:0;width:33%;top:0;height:300px;background:#5257BB;opacity:.55}
+.stripes .j{right:0;width:34%;top:60px;height:190px;background:#9CC8FF;opacity:.35}
+
+/* nav */
+.hero{position:relative;height:800px;z-index:1}
+.nav{display:flex;align-items:center;height:104px;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px}
+.nav ul{list-style:none;display:flex;gap:6px;margin-left:54px}
+.nav ul a,.nav .signin{color:#fff;font-size:17px;font-weight:600;padding:10px 16px;display:block;transition:opacity .15s}
+.nav ul a:hover,.nav .signin:hover{opacity:.7;color:#fff}
+.nav .signin{margin-left:auto;padding-right:0}
+.nav .signin span{display:inline-block;margin-left:6px}
+.menu{position:absolute;top:84px;left:230px;width:380px;height:200px;background:#fff;border-radius:4px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transform:rotateX(-12deg);transform-origin:50% -40px;transition:opacity .2s,transform .2s,left .25s,width .25s,height .25s;z-index:5;overflow:hidden}
+.menu.open{opacity:1;pointer-events:auto;transform:none}
+.menu div{position:absolute;inset:0;padding:22px 26px;opacity:0;transition:opacity .2s;color:var(--body);font-size:15px}
+.menu div.on{opacity:1}
+.menu b{display:block;color:var(--blurple);text-transform:uppercase;font-size:14px;letter-spacing:.025em;margin-top:10px}
+
+/* hero copy */
+.copy{padding-top:62px;width:450px;color:#fff}
+h1{font-size:48px;line-height:1.17;font-weight:400;letter-spacing:-.01em;color:#fff}
+.copy p{font-size:19px;line-height:1.6;margin-top:22px;color:#fff;max-width:430px}
+.cta{display:flex;gap:16px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:20px;font-size:15px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap;box-shadow:var(--shadow-sm);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 14px rgba(50,50,93,.1),0 3px 6px rgba(0,0,0,.08)}
+.btn.white{background:#fff;color:var(--blurple)}
+.btn.dark{background:var(--slate);color:#fff}
+.btn.dark:hover{color:#fff}
+.btn.blurple{background:var(--blurple);color:#fff}
+.btn.mint{background:var(--mint);color:#fff}
+.copy small{display:block;margin-top:22px;font-size:15px;color:#fff}
+.copy small code{font-size:13.5px;background:rgba(50,50,93,.28);padding:3px 7px;border-radius:4px}
+
+/* product mockup */
+.mock{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.dash{position:absolute;left:542px;top:148px;width:500px;background:#fff;border-radius:4px;box-shadow:var(--shadow-lg);overflow:hidden;font-size:13px;line-height:1.4;color:var(--body)}
+.dash .top{height:44px;display:flex;align-items:center;padding:0 18px;border-bottom:1px solid #E6EBF1;gap:18px;font-weight:600;font-size:13px;color:#8898AA}
+.dash .top .mark{width:18px;height:18px;border-radius:4px;background:linear-gradient(135deg,#6772E5,#87BBFD);flex:none}
+.dash .top .on{color:var(--blurple);box-shadow:0 13px 0 -11px var(--blurple);height:44px;display:flex;align-items:center}
+.dash .top .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#24B47E}
+.dash .top .live i{width:7px;height:7px;border-radius:50%;background:var(--mint);display:block}
+.dash .sum{display:flex;align-items:flex-end;padding:18px 18px 14px;gap:22px}
+.dash .sum label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8898AA}
+.dash .sum strong{display:block;font-size:27px;font-weight:400;color:var(--slate);letter-spacing:-.01em;line-height:1.3}
+.dash .sum em{font-style:normal;font-size:12px;font-weight:600;color:#24B47E}
+.dash .sum svg{margin-left:auto;width:200px;height:62px;display:block}
+.dash table{width:100%;border-collapse:collapse}
+.dash th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8898AA;padding:7px 0;background:var(--pale);border-top:1px solid #E6EBF1;border-bottom:1px solid #E6EBF1}
+.dash th:first-child,.dash td:first-child{padding-left:18px;width:214px}.dash th:nth-child(2){width:92px}
+.dash td{height:39px;border-bottom:1px solid #EEF2F6;white-space:nowrap}
+.dash td.amt{color:var(--slate);font-weight:600;font-variant-numeric:tabular-nums}
+.dash td.dim{color:#8898AA}
+.who{display:flex;align-items:center;gap:9px;color:var(--slate);font-weight:600}
+.who i{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:700;color:#fff;flex:none}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:10px}
+.tag.paid{background:#D7F6E7;color:#1B9B66}
+.tag.transit{background:#DCEBFF;color:#555ABF}
+.tag.pending{background:#E9EDF3;color:#525F7F}
+
+.phone{position:absolute;left:976px;top:262px;width:186px;height:372px;border-radius:30px;background:#fff;padding:8px;box-shadow:var(--shadow-lg),inset 0 0 0 1px #E6EBF1;animation:float 7s ease-in-out infinite}
+.phone .screen{height:100%;border-radius:23px;background:var(--pale);overflow:hidden;position:relative;font-size:10px;line-height:1.4}
+.phone .notch{position:absolute;top:7px;left:50%;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:rgba(255,255,255,.45)}
+.phone .head{background:linear-gradient(160deg,#6772E5,#87BBFD);color:#fff;padding:26px 14px 30px}
+.phone .head span{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.9}
+.phone .head b{display:block;font-size:24px;font-weight:400;letter-spacing:-.01em;line-height:1.25;margin-top:2px}
+.phone .note{margin:-18px 10px 0;background:#fff;border-radius:4px;box-shadow:var(--shadow);padding:10px;display:flex;gap:8px;align-items:center;color:var(--slate);font-weight:600;position:relative}
+.phone .note svg{width:20px;height:20px;flex:none}
+.phone .note small{display:block;font-weight:500;color:#8898AA;font-size:9px}
+.phone ul{list-style:none;margin:12px 10px 0;background:#fff;border-radius:4px;box-shadow:0 2px 5px rgba(50,50,93,.1)}
+.phone li{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #EEF2F6;color:var(--body)}
+.phone li:last-child{border:0}
+.phone li b{color:var(--slate);font-weight:600}
+.phone h6{margin:14px 12px 0;font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8898AA}
+.phone .bars{margin:8px 10px 0;height:44px;display:flex;align-items:flex-end;gap:5px}
+.phone .bars i{flex:1;background:#C9D6F7;border-radius:2px 2px 0 0;display:block}
+.phone .bars i.hi{background:var(--blurple)}
+
+.code{position:absolute;left:446px;top:490px;width:506px;background:var(--slate);border-radius:4px;box-shadow:var(--shadow-lg);overflow:hidden;animation:float 8s ease-in-out -3s infinite}
+.code .tabs{display:flex;gap:20px;padding:0 18px;height:38px;align-items:center;background:#2B2B52;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9AA5CE}
+.code .tabs .on{color:#fff;height:38px;display:flex;align-items:center;box-shadow:inset 0 -2px 0 var(--sky)}
+.code .tabs .res{margin-left:auto;color:var(--mint);display:flex;align-items:center;gap:6px;letter-spacing:.04em}
+.code .tabs .res i{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.code pre{padding:13px 0 15px;font-size:13px;line-height:21px;color:#E6EBF8;counter-reset:l;white-space:pre}
+.code pre span.l{display:block;padding-left:48px;position:relative}
+.code pre span.l:before{counter-increment:l;content:counter(l);position:absolute;left:0;width:32px;text-align:right;color:#6D76A8}
+.k{color:#87BBFD}.s{color:#7CE3B4}.n{color:#F6A4EB}.c{color:#9AA5CE}.p{color:#C4CCF0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.phone,.code{animation:none}}
+
+/* logos */
+.logos{position:relative;z-index:1;padding:24px 0 96px}
+.logos ul{list-style:none;display:flex;justify-content:space-between;align-items:center;color:#8898AA}
+.logos li{display:flex;align-items:center;gap:9px;font-size:21px;line-height:1;white-space:nowrap}
+.logos svg{width:26px;height:26px;flex:none}
+
+/* sections */
+section{position:relative;padding:110px 0}
+section.white:before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;transform:skewY(-12deg);transform-origin:0;z-index:0}
+section .container{z-index:1}
+h2{font-size:40px;line-height:1.2;font-weight:400;color:var(--slate);letter-spacing:-.005em}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blurple);margin-bottom:10px}
+.lead{max-width:560px;margin-top:16px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px}
+.cols svg{width:46px;height:46px;display:block;margin-bottom:18px}
+.cols h3{font-size:19px;font-weight:600;color:var(--slate);margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.bigcode{background:var(--slate);border-radius:4px;box-shadow:var(--shadow-lg);padding:22px 24px;color:#E6EBF8;font-size:14px;line-height:23px;overflow:auto}
+.iso{width:100%;height:auto;display:block}
+.band{background:none;text-align:center}
+.band .cta{justify-content:center}
+footer{background:#fff;padding:72px 0 56px;position:relative;font-size:15px}
+footer .grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+footer h4{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8898AA;margin-bottom:12px}
+footer ul{list-style:none}
+footer li{margin-bottom:6px}
+footer a{color:var(--body);font-weight:500}
+
+@media (max-width:1000px){
+  .stripes{height:760px}
+  .hero{height:auto;padding-bottom:40px}
+  .nav ul{display:none}
+  .copy{width:auto;padding-top:24px}
+  h1{font-size:36px}
+  .mock{position:relative;height:auto;margin-top:48px}
+  .dash,.code,.phone{position:relative;left:auto;top:auto;width:100%;margin-bottom:24px;animation:none}
+  .dash{overflow-x:auto}
+  .phone{display:none}
+  .code pre{font-size:11px;overflow:auto}
+  .logos ul{flex-wrap:wrap;gap:20px 28px;justify-content:center}
+  .cols,.two,footer .grid{grid-template-columns:1fr}
+  .cta{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="stripes" aria-hidden="true">
+  <span class="i"></span><span class="j"></span>
+  <span class="c"></span><span class="a"></span><span class="b"></span><span class="d"></span>
+  <span class="g"></span><span class="e"></span><span class="f"></span><span class="h"></span>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a href="#" class="logo" aria-label="Ledgerline home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 22.5 20 19v4.5L4 27z" fill="#fff"/><path d="M4 14 26 9.2v4.5L4 18.5z" fill="#fff" opacity=".75"/><path d="M4 5.5 15 3v4.5L4 10z" fill="#fff" opacity=".5"/></svg>
+        Ledgerline
+      </a>
+      <ul>
+        <li><a href="#" data-m="0">Products</a></li>
+        <li><a href="#" data-m="1">Developers</a></li>
+        <li><a href="#" data-m="2">Company</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+      <a href="#" class="signin">Sign in <span>→</span></a>
+      <div class="menu" id="menu">
+        <div>Payouts, split payments and seller onboarding.<b>Payouts →</b><b>Splits →</b><b>Onboarding →</b></div>
+        <div>API reference, client libraries and a test mode with fake money.<b>Documentation →</b><b>API status →</b></div>
+        <div>Who we are and where we work.<b>About →</b><b>Jobs →</b></div>
+      </div>
+    </nav>
+
+    <div class="copy">
+      <h1>The payouts API for online marketplaces</h1>
+      <p>Split each order, hold funds until delivery and pay your sellers on schedule. One integration covers onboarding, identity checks and bank transfers.</p>
+      <div class="cta">
+        <a href="#" class="btn white">Start now</a>
+        <a href="#" class="btn dark">Read the docs</a>
+      </div>
+      <small>Test mode needs no approval: <code>npm install ledgerline</code></small>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="dash">
+        <div class="top"><span class="mark"></span><span>Overview</span><span class="on">Payouts</span><span>Sellers</span><span>Disputes</span><span class="live"><i></i>Live</span></div>
+        <div class="sum">
+          <div><label>Paid out in June</label><strong>$184,220.40</strong><em>▲ 12.4% on May</em></div>
+          <svg viewBox="0 0 200 62" preserveAspectRatio="none">
+            <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6772E5" stop-opacity=".32"/><stop offset="1" stop-color="#6772E5" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 50 16 46 32 48 48 38 64 41 80 30 96 34 112 24 128 27 144 16 160 20 176 9 200 5V62H0z" fill="url(#ar)"/>
+            <path d="M0 50 16 46 32 48 48 38 64 41 80 30 96 34 112 24 128 27 144 16 160 20 176 9 200 5" fill="none" stroke="#6772E5" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="176" cy="9" r="3.5" fill="#fff" stroke="#6772E5" stroke-width="2"/>
+          </svg>
+        </div>
+        <table>
+          <tr><th>Seller</th><th>Amount</th><th>Status</th></tr>
+          <tr><td><span class="who"><i style="background:#6772E5">JG</i>Juniper Goods</span></td><td class="amt">$1,284.00</td><td><span class="tag paid">Paid</span></td></tr>
+          <tr><td><span class="who"><i style="background:#3ECF8E">NC</i>Northfield Ceramics</span></td><td class="amt">$642.50</td><td><span class="tag paid">Paid</span></td></tr>
+          <tr><td><span class="who"><i style="background:#87BBFD">HB</i>Halden Bikes</span></td><td class="amt">$3,910.00</td><td><span class="tag transit">In transit</span></td></tr>
+          <tr><td><span class="who"><i style="background:#F6A4EB">MR</i>Marlow &amp; Reed</span></td><td class="amt">$218.75</td><td><span class="tag paid">Paid</span></td></tr>
+          <tr><td><span class="who"><i style="background:#555ABF">OP</i>Oda Print Studio</span></td><td class="amt">$1,077.20</td><td><span class="tag pending">Pending</span></td></tr>
+        </table>
+      </div>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="head"><span>Juniper Goods · Balance</span><b>$1,284.00</b></div>
+          <div class="note">
+            <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#3ECF8E"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>Payout sent<small>Arrives Jun 12 · ····4401</small></div>
+          </div>
+          <h6>This week</h6>
+          <div class="bars"><i style="height:38%"></i><i style="height:56%"></i><i style="height:44%"></i><i style="height:72%"></i><i class="hi" style="height:100%"></i><i style="height:60%"></i><i style="height:30%"></i></div>
+          <h6>Recent orders</h6>
+          <ul>
+            <li><span>Order 31077</span><b>$86.00</b></li>
+            <li><span>Order 31064</span><b>$142.50</b></li>
+            <li><span>Order 31058</span><b>$39.00</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="code">
+        <div class="tabs"><span class="on">Node</span><span>Ruby</span><span>Python</span><span>Go</span><span>curl</span><span class="res"><i></i>200 OK</span></div>
+<pre><span class="l"><span class="k">const</span> ll = <span class="k">require</span>(<span class="s">'ledgerline'</span>)(<span class="s">'ll_test_9aKf27XnQe'</span>);</span><span class="l"> </span><span class="l"><span class="k">const</span> payout = <span class="k">await</span> ll.payouts.<span class="k">create</span>({</span><span class="l">  amount: <span class="n">128400</span>,</span><span class="l">  currency: <span class="s">'usd'</span>,</span><span class="l">  seller: <span class="s">'seller_8Jq2mVx4'</span>,</span><span class="l">  order: <span class="s">'order_31077'</span>,</span><span class="l">  speed: <span class="s">'next_day'</span></span><span class="l">});</span><span class="l"><span class="c">// payout.status === "in_transit"</span></span></pre>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="logos">
+  <div class="container">
+    <ul aria-label="Marketplaces that pay out with Ledgerline">
+      <li style="font-weight:700;letter-spacing:-.02em"><svg viewBox="0 0 26 26"><path d="M3 9l10-5 10 5v10l-10 5-10-5z" fill="none" stroke="#8898AA" stroke-width="2.2" stroke-linejoin="round"/><path d="M3 9l10 5 10-5" fill="none" stroke="#8898AA" stroke-width="2.2" stroke-linejoin="round"/></svg>crateful</li>
+      <li style="font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:17px">Loomstead</li>
+      <li style="font-weight:700"><svg viewBox="0 0 26 26"><circle cx="9" cy="13" r="6.5" fill="#8898AA"/><circle cx="17" cy="13" r="6.5" fill="none" stroke="#8898AA" stroke-width="2.2"/></svg>Borrowly</li>
+      <li style="font-weight:400;font-size:23px;letter-spacing:-.01em"><span>tuck<b style="font-weight:700">shop</b></span></li>
+      <li style="font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:18px"><svg viewBox="0 0 26 26"><path d="M2 18c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 4 3M2 12c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 4 3" fill="none" stroke="#8898AA" stroke-width="2.2" stroke-linecap="round"/></svg>Quayside</li>
+      <li style="font-weight:600;font-style:italic;font-size:23px">Farely</li>
+    </ul>
+  </div>
+</div>
+
+<section class="white">
+  <div class="container">
+    <div class="eyebrow">Built for platforms</div>
+    <h2>Move money to the people<br>who sell on your marketplace</h2>
+    <p class="lead">Ledgerline sits between the charge and the bank account. You decide who is owed what. We move it and keep the record.</p>
+    <div class="cols">
+      <div>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><rect x="4" y="10" width="30" height="22" rx="3" fill="#87BBFD"/><rect x="12" y="16" width="30" height="22" rx="3" fill="#6772E5"/><rect x="16" y="29" width="10" height="3" rx="1.5" fill="#fff"/></svg>
+        <h3>Split every order</h3>
+        <p>Send one charge to many sellers and keep your fee. Amounts are set per order through the API. <a href="#">Read the splits guide →</a></p>
+      </div>
+      <div>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="19" cy="23" r="15" fill="#3ECF8E"/><circle cx="29" cy="23" r="13" fill="#555ABF" opacity=".9"/><path d="M23.5 23.5l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Onboard and verify sellers</h3>
+        <p>Hosted forms collect identity and bank details. You get a webhook when a seller can be paid. <a href="#">Onboarding docs →</a></p>
+      </div>
+      <div>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><rect x="5" y="8" width="32" height="32" rx="3" fill="#F6A4EB"/><rect x="12" y="4" width="30" height="30" rx="3" fill="#6772E5"/><path d="M18 14h18M18 20h18M18 26h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>Pay out on your schedule</h3>
+        <p>Daily, weekly or when the buyer confirms delivery. Every transfer has a ledger entry you can query. <a href="#">Payout schedules →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container two">
+    <div>
+      <div class="eyebrow">Developers first</div>
+      <h2>A payout is one request</h2>
+      <p class="lead">Client libraries for Node, Ruby, Python and Go. Idempotency keys on every write. A test mode that behaves like production.</p>
+      <p style="margin-top:18px"><a href="#">Explore the API reference →</a></p>
+    </div>
+<pre class="bigcode"><span class="c">$ curl https://api.ledgerline.test/v1/payouts \</span>
+  -u <span class="s">ll_test_9aKf27XnQe:</span> \
+  -d amount=<span class="n">128400</span> \
+  -d currency=<span class="s">usd</span> \
+  -d seller=<span class="s">seller_8Jq2mVx4</span>
+
+{
+  <span class="k">"id"</span>: <span class="s">"po_5Tn0cR81"</span>,
+  <span class="k">"amount"</span>: <span class="n">128400</span>,
+  <span class="k">"status"</span>: <span class="s">"in_transit"</span>,
+  <span class="k">"arrival_date"</span>: <span class="s">"2017-06-12"</span>
+}</pre>
+  </div>
+</section>
+
+<section class="white">
+  <div class="container two">
+    <svg class="iso" viewBox="0 0 520 360" role="img" aria-label="Isometric drawing of three stacked payment cards and a phone">
+      <defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6772E5"/><stop offset="1" stop-color="#87BBFD"/></linearGradient></defs>
+      <g transform="translate(260 70)">
+        <g transform="matrix(.866 .5 -.866 .5 0 150)"><rect width="200" height="126" rx="8" fill="#32325D" opacity=".12"/></g>
+        <g transform="matrix(.866 .5 -.866 .5 0 120)"><rect width="200" height="126" rx="8" fill="#3ECF8E"/></g>
+        <g transform="matrix(.866 .5 -.866 .5 0 80)"><rect width="200" height="126" rx="8" fill="#F6A4EB"/></g>
+        <g transform="matrix(.866 .5 -.866 .5 0 40)"><rect width="200" height="126" rx="8" fill="url(#ig)"/><rect x="18" y="20" width="34" height="24" rx="4" fill="#fff" opacity=".85"/><rect x="18" y="92" width="110" height="8" rx="4" fill="#fff" opacity=".7"/></g>
+      </g>
+    </svg>
+    <div>
+      <div class="eyebrow">One ledger</div>
+      <h2>Every cent has an entry</h2>
+      <p class="lead">Charges, fees, refunds and payouts post to the same ledger. Reconcile by order, by seller or by day.</p>
+      <p style="margin-top:18px"><a href="#">How the ledger works →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container">
+    <h2>Ready to pay your sellers?</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Create an account and send a test payout in a few minutes.</p>
+    <div class="cta"><a href="#" class="btn blurple">Start now</a><a href="#" class="btn dark">Read the docs</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container grid">
+    <div><strong style="color:var(--slate);font-size:18px">Ledgerline</strong><p style="margin-top:8px">© 2017 Ledgerline, Inc.</p></div>
+    <div><h4>Products</h4><ul><li><a href="#">Payouts</a></li><li><a href="#">Splits</a></li><li><a href="#">Onboarding</a></li><li><a href="#">Pricing</a></li></ul></div>
+    <div><h4>Developers</h4><ul><li><a href="#">Documentation</a></li><li><a href="#">API reference</a></li><li><a href="#">API status</a></li><li><a href="#">Libraries</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Jobs</a></li><li><a href="#">Blog</a></li><li><a href="#">Press</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="#">Support</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var menu=document.getElementById('menu'),panes=menu.children,t;
+  var sizes=[[380,200],[420,170],[300,150]];
+  document.querySelectorAll('[data-m]').forEach(function(a){
+    a.addEventListener('mouseenter',function(){
+      clearTimeout(t);var i=+a.dataset.m;
+      menu.style.width=sizes[i][0]+'px';menu.style.height=sizes[i][1]+'px';
+      menu.style.left=(a.offsetLeft+a.offsetWidth/2-sizes[i][0]/2)+'px';
+      for(var j=0;j<panes.length;j++)panes[j].className=j===i?'on':'';
+      menu.classList.add('open');
+    });
+    a.addEventListener('mouseleave',function(){t=setTimeout(function(){menu.classList.remove('open')},150)});
+  });
+  menu.addEventListener('mouseenter',function(){clearTimeout(t)});
+  menu.addEventListener('mouseleave',function(){menu.classList.remove('open')});
+})();
+</script>
+</body>
+</html>

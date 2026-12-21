@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Oblik. Graduate Show 2016</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:16px/1.25 "Times New Roman",Times,serif;color:#000;background:#fff}
+a{color:#0000EE;text-decoration:underline}
+a:visited{color:#551A8B}
+a:hover,tr:hover td,tr:hover td a{background:#000;color:#fff}
+a:focus,input:focus,select:focus,button:focus{outline:3px solid #000;outline-offset:2px}
+h2{font:bold 16px/1.25 Arial,Helvetica,sans-serif;margin:0;padding:5px 8px;border-bottom:1px solid #000}
+p{margin:0 0 10px}
+.cols{display:grid;grid-template-columns:20% 34% 23% 23%}
+.bar{border-bottom:1px solid #000}
+.bar>div{padding:9px 8px;border-right:1px solid #000;white-space:nowrap;overflow:hidden}
+.bar>div:last-child{border-right:0}
+.bar b{font-family:Arial,Helvetica,sans-serif}
+.tick{border-bottom:1px solid #000;background:#000;color:#fff;font:16px/28px "Courier New",Courier,monospace;white-space:nowrap;overflow:hidden}
+.tick span{display:inline-block;padding-left:0;animation:run 60s linear infinite}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tick span{animation:none}}
+
+.main{position:relative;overflow:hidden}
+h1{font:bold 17.5vw/.8 Arial,Helvetica,sans-serif;letter-spacing:-.045em;margin:0;padding:10px 0 0 4px;position:relative;z-index:1}
+.rsvp{position:absolute;z-index:2;top:0;right:0;bottom:0;width:23%;background:#FFFF00;border-left:1px solid #000;mix-blend-mode:multiply;display:flex;flex-direction:column;justify-content:space-between}
+.rsvp .in{padding:8px}
+.rsvp form{border-top:1px solid #000;position:absolute;left:0;right:0;top:calc(28vw + 18px)}
+.rsvp label{display:block;margin:0 0 9px}
+.rsvp input[type=text],.rsvp input[type=email],.rsvp select{display:block;width:100%;margin-top:2px;font-size:16px}
+.rsvp label.c input{margin:0 6px 0 0}
+.rsvp button{font-size:16px}
+.grid{border-top:1px solid #000;margin-top:8px;position:relative;z-index:1}
+.grid>div{border-right:1px solid #000;min-width:0}
+.grid>div:nth-child(4){border-right:0}
+.pad{padding:8px}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #000;padding:3px 8px;text-align:left;vertical-align:top;font-weight:normal}
+.facts{border-bottom:1px solid #000}
+.facts td{border-left:0;border-right:0;border-top:0}
+.facts tr:last-child td{border-bottom:0}
+.facts td:first-child{width:86px;border-right:1px solid #000;font-family:"Courier New",Courier,monospace}
+ol.names{list-style:decimal-leading-zero inside;margin:0;padding:8px;columns:3;column-gap:0;column-rule:1px solid #000;border-bottom:1px solid #000}
+ol.names li{padding:0 0 0 8px;white-space:nowrap;line-height:1.18}
+ol.names{padding-left:0;padding-right:0}
+.disc td{border-top:0}
+.disc td:first-child{border-left:0}.disc td:last-child{border-right:0;text-align:right;width:60px;font-family:"Courier New",Courier,monospace}
+.disc td{border-top:0}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;border-bottom:1px solid #000}
+figcaption{padding:8px}
+.mono{font-family:"Courier New",Courier,monospace}
+
+.index{border-top:1px solid #000}
+.index h2{border-bottom:0}
+.index td,.index th{border-left:0}
+.index td:last-child,.index th:last-child{border-right:0}
+.index th{font:bold 16px Arial,Helvetica,sans-serif}
+.index td:first-child{font-family:"Courier New",Courier,monospace;width:60px}
+.foot{border-top:1px solid #000}
+.foot>div{padding:8px;border-right:1px solid #000}
+.foot>div:last-child{border-right:0;background:#FFFF00}
+
+@media (max-width:900px){
+  .cols{grid-template-columns:1fr}
+  .bar>div,.grid>div,.foot>div{border-right:0;border-bottom:1px solid #000;white-space:normal}
+  h1{font-size:22vw}
+  .rsvp{position:static;width:auto;border-left:0;border-top:1px solid #000;mix-blend-mode:normal}
+  .rsvp form{position:static}
+  ol.names{columns:2}
+  .index td:nth-child(4),.index td:nth-child(5),.index th:nth-child(4),.index th:nth-child(5){display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cols bar">
+  <div><b>Studio Oblik</b> School of Design</div>
+  <div>Index: <a href="#info">Info</a>, <a href="#graduates">Graduates</a>, <a href="#work">Work</a>, <a href="#plan">Plan</a>, <a href="#rsvp">RSVP</a>, <a href="#contact">Contact</a></div>
+  <div>9 to 12 June 2016, Hall 3</div>
+  <div class="mono">Last updated: 2016-05-31 14:02</div>
+</div>
+<div class="tick" aria-label="Notices"><span>42 GRADUATES +++ 42 PROJECTS +++ OPENING THURSDAY 9 JUNE 18:00 +++ ENTRY IS FREE +++ RSVP FOR THE OPENING NIGHT +++ HALL 3, OLD TRAM DEPOT, 14 DOCKSIDE ROAD +++ THE BAR TAKES CASH ONLY +++ BRING A COAT, THE HALL IS NOT HEATED +++ 42 GRADUATES +++ 42 PROJECTS +++ OPENING THURSDAY 9 JUNE 18:00 +++ ENTRY IS FREE +++ RSVP FOR THE OPENING NIGHT +++ HALL 3, OLD TRAM DEPOT, 14 DOCKSIDE ROAD +++ THE BAR TAKES CASH ONLY +++ BRING A COAT, THE HALL IS NOT HEATED +++ </span></div>
+
+<div class="main">
+  <h1>Graduate Show 2016</h1>
+
+  <div class="rsvp" id="rsvp">
+    <div class="in">
+      <p><b style="font-family:Arial,Helvetica,sans-serif">RSVP</b></p>
+      <p>Opening night.<br>Thursday 9 June 2016, 18:00 to 22:00.</p>
+      <p>Capacity: 400.<br>Places left: 131.</p>
+      <p><a href="mailto:rsvp@studio-oblik.example?subject=RSVP%209%20June">RSVP for the opening night</a></p>
+    </div>
+    <form class="in" action="#rsvp" onsubmit="return false">
+      <p>Or use the form.</p>
+      <label>Name <input type="text" name="name" autocomplete="name"></label>
+      <label>Email <input type="email" name="email" autocomplete="email"></label>
+      <label>Number of people <select name="n"><option>1</option><option>2</option></select></label>
+      <label class="c"><input type="checkbox" name="access">I need step-free access</label>
+      <label class="c"><input type="checkbox" name="list" checked>Tell me about the 2017 show</label>
+      <button type="submit">Send RSVP</button>
+      <p style="margin:10px 0 0">You get one email. It says yes.</p>
+    </form>
+  </div>
+
+  <div class="cols grid">
+    <div id="info">
+      <h2>Info</h2>
+      <table class="facts">
+        <tr><td>Dates</td><td>9 to 12 June 2016</td></tr>
+        <tr><td>Opening</td><td>Thu 9 June, 18:00 to 22:00</td></tr>
+        <tr><td>Hours</td><td>Fri to Sun, 11:00 to 19:00</td></tr>
+        <tr><td>Address</td><td>Hall 3, Old Tram Depot,<br>14 Dockside Road</td></tr>
+        <tr><td>Entry</td><td>Free</td></tr>
+        <tr><td>Graduates</td><td>42</td></tr>
+        <tr><td>Projects</td><td>42</td></tr>
+        <tr><td>Tram</td><td>Lines 4 and 11, stop Depot</td></tr>
+        <tr><td>Toilets</td><td>Yes</td></tr>
+      </table>
+      <div class="pad">
+        <a href="#plan">Map</a><br>
+        <a href="#work">Press kit (ZIP, 38 MB)</a><br>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div id="graduates">
+      <h2>Graduates (42)</h2>
+      <ol class="names">
+        <li><a href="#p01">Ada Krizman</a></li>
+        <li><a href="#p02">Beno Havlin</a></li>
+        <li><a href="#p03">Cilka Morav</a></li>
+        <li><a href="#p04">Dario Vukan</a></li>
+        <li><a href="#p05">Edita Sorman</a></li>
+        <li><a href="#p06">Filip Rakoc</a></li>
+        <li><a href="#p07">Greta Lindal</a></li>
+        <li><a href="#p08">Hana Obrat</a></li>
+        <li><a href="#p09">Ivo Zelenko</a></li>
+        <li><a href="#p10">Jana Krpan</a></li>
+        <li><a href="#p11">Karlo Mestin</a></li>
+        <li><a href="#p12">Lena Dvorek</a></li>
+        <li><a href="#p13">Marek Tisa</a></li>
+        <li><a href="#p14">Nika Prahal</a></li>
+        <li><a href="#p15">Oto Belin</a></li>
+        <li><a href="#p16">Petra Savin</a></li>
+        <li><a href="#p17">Rok Jarec</a></li>
+        <li><a href="#p18">Sara Vidan</a></li>
+        <li><a href="#p19">Tomo Hribal</a></li>
+        <li><a href="#p20">Una Kosir</a></li>
+        <li><a href="#p21">Vid Lazan</a></li>
+        <li><a href="#p22">Zala Petkov</a></li>
+        <li><a href="#p23">Anton Grabar</a></li>
+        <li><a href="#p24">Bela Rusin</a></li>
+        <li><a href="#p25">Cene Molek</a></li>
+        <li><a href="#p26">Dora Stanic</a></li>
+        <li><a href="#p27">Emil Vrtac</a></li>
+        <li><a href="#p28">Fani Oblak</a></li>
+        <li><a href="#p29">Gal Suster</a></li>
+        <li><a href="#p30">Hela Turk</a></li>
+        <li><a href="#p31">Igor Planin</a></li>
+        <li><a href="#p32">Jerca Malin</a></li>
+        <li><a href="#p33">Kaja Ferk</a></li>
+        <li><a href="#p34">Luka Brdnik</a></li>
+        <li><a href="#p35">Mila Zorec</a></li>
+        <li><a href="#p36">Nace Kolar</a></li>
+        <li><a href="#p37">Ota Remec</a></li>
+        <li><a href="#p38">Pia Zupin</a></li>
+        <li><a href="#p39">Rudi Cemas</a></li>
+        <li><a href="#p40">Sonja Trat</a></li>
+        <li><a href="#p41">Tine Vovk</a></li>
+        <li><a href="#p42">Urska Bizal</a></li>
+      </ol>
+      <table class="disc"><tr><td>Graphic</td><td>10</td></tr><tr><td>Product</td><td>9</td></tr><tr><td>Textile</td><td>8</td></tr><tr><td>Interaction</td><td>7</td></tr><tr><td>Spatial</td><td>8</td></tr><tr><td><b>Total</b></td><td><b>42</b></td></tr></table>
+    </div>
+    <div id="plan">
+      <h2>Plan</h2>
+      <figure>
+        <svg viewBox="0 0 300 236" role="img" aria-label="Floor plan of Hall 3. Three rows of fourteen bays, numbered 01 to 42. The entrance and the bar are on the south wall.">
+          <rect x="4.500" y="4.500" width="291" height="207" fill="#fff" stroke="#000"/>
+          <g fill="#fff" stroke="#000" font-family="Courier New,Courier,monospace" font-size="8" text-anchor="middle"><rect x="10" y="10" width="20" height="44"/><text x="20.0" y="35.0">01</text><rect x="30" y="10" width="20" height="44"/><text x="40.0" y="35.0">02</text><rect x="50" y="10" width="20" height="44"/><text x="60.0" y="35.0">03</text><rect x="70" y="10" width="20" height="44"/><text x="80.0" y="35.0">04</text><rect x="90" y="10" width="20" height="44"/><text x="100.0" y="35.0">05</text><rect x="110" y="10" width="20" height="44"/><text x="120.0" y="35.0">06</text><rect x="130" y="10" width="20" height="44"/><text x="140.0" y="35.0">07</text><rect x="150" y="10" width="20" height="44"/><text x="160.0" y="35.0">08</text><rect x="170" y="10" width="20" height="44"/><text x="180.0" y="35.0">09</text><rect x="190" y="10" width="20" height="44"/><text x="200.0" y="35.0">10</text><rect x="210" y="10" width="20" height="44"/><text x="220.0" y="35.0">11</text><rect x="230" y="10" width="20" height="44"/><text x="240.0" y="35.0">12</text><rect x="250" y="10" width="20" height="44"/><text x="260.0" y="35.0">13</text><rect x="270" y="10" width="20" height="44"/><text x="280.0" y="35.0">14</text><rect x="10" y="78" width="20" height="44"/><text x="20.0" y="103.0">15</text><rect x="30" y="78" width="20" height="44"/><text x="40.0" y="103.0">16</text><rect x="50" y="78" width="20" height="44"/><text x="60.0" y="103.0">17</text><rect x="70" y="78" width="20" height="44"/><text x="80.0" y="103.0">18</text><rect x="90" y="78" width="20" height="44"/><text x="100.0" y="103.0">19</text><rect x="110" y="78" width="20" height="44"/><text x="120.0" y="103.0">20</text><rect x="130" y="78" width="20" height="44"/><text x="140.0" y="103.0">21</text><rect x="150" y="78" width="20" height="44"/><text x="160.0" y="103.0">22</text><rect x="170" y="78" width="20" height="44"/><text x="180.0" y="103.0">23</text><rect x="190" y="78" width="20" height="44"/><text x="200.0" y="103.0">24</text><rect x="210" y="78" width="20" height="44"/><text x="220.0" y="103.0">25</text><rect x="230" y="78" width="20" height="44"/><text x="240.0" y="103.0">26</text><rect x="250" y="78" width="20" height="44"/><text x="260.0" y="103.0">27</text><rect x="270" y="78" width="20" height="44"/><text x="280.0" y="103.0">28</text><rect x="10" y="146" width="20" height="44"/><text x="20.0" y="171.0">29</text><rect x="30" y="146" width="20" height="44"/><text x="40.0" y="171.0">30</text><rect x="50" y="146" width="20" height="44"/><text x="60.0" y="171.0">31</text><rect x="70" y="146" width="20" height="44"/><text x="80.0" y="171.0">32</text><rect x="90" y="146" width="20" height="44"/><text x="100.0" y="171.0">33</text><rect x="110" y="146" width="20" height="44"/><text x="120.0" y="171.0">34</text><rect x="130" y="146" width="20" height="44"/><text x="140.0" y="171.0">35</text><rect x="150" y="146" width="20" height="44"/><text x="160.0" y="171.0">36</text><rect x="170" y="146" width="20" height="44"/><text x="180.0" y="171.0">37</text><rect x="190" y="146" width="20" height="44"/><text x="200.0" y="171.0">38</text><rect x="210" y="146" width="20" height="44"/><text x="220.0" y="171.0">39</text><rect x="230" y="146" width="20" height="44"/><text x="240.0" y="171.0">40</text><rect x="250" y="146" width="20" height="44"/><text x="260.0" y="171.0">41</text><rect x="270" y="146" width="20" height="44"/><text x="280.0" y="171.0">42</text></g>
+          <g font-family="Courier New,Courier,monospace" font-size="8" stroke="none" fill="#000">
+            <rect x="196" y="196" width="94" height="15" fill="#FFFF00" stroke="#000"/>
+            <text x="243" y="206.500" text-anchor="middle">BAR (CASH ONLY)</text>
+            <rect x="60" y="208" width="44" height="7" fill="#fff"/>
+            <path d="M60 211.500V204M104 211.500V204" stroke="#000" fill="none"/>
+            <text x="82" y="226" text-anchor="middle">ENTRANCE</text>
+            <path d="M82 216v-12M78 208l4-4 4 4" stroke="#000" fill="none"/>
+            <text x="150" y="68" text-anchor="middle">AISLE A</text>
+            <text x="150" y="136" text-anchor="middle">AISLE B</text>
+            <path d="M228 228h60M228 225v6M258 225v6M288 225v6" stroke="#000" fill="none"/>
+            <text x="222" y="230.500" text-anchor="end">0 10 20 m</text>
+            <path d="M14 232v-12l-3 4M14 220l3 4" stroke="#000" fill="none"/><text x="22" y="230">N</text>
+          </g>
+        </svg>
+        <figcaption>Fig. 1. Hall 3, plan. One bay per graduate. Bay numbers match the index.<br><a href="#plan">plan.pdf</a> (84 KB)</figcaption>
+      </figure>
+    </div>
+    <div></div>
+  </div>
+</div>
+
+<div class="index" id="work">
+  <h2>Work. Index of projects (42)</h2>
+  <table>
+    <tr><th>No.</th><th>Graduate</th><th>Project</th><th>Discipline</th><th>Bay</th></tr>
+    <tr id="p01"><td>01</td><td>Ada Krizman</td><td><a href="#p01">Timetable for a bus that does not come</a></td><td>Graphic</td><td>Bay 01</td></tr>
+    <tr id="p02"><td>02</td><td>Beno Havlin</td><td><a href="#p02">Chair, one hour</a></td><td>Product</td><td>Bay 02</td></tr>
+    <tr id="p03"><td>03</td><td>Cilka Morav</td><td><a href="#p03">Grey carpet, 4 by 6 m</a></td><td>Textile</td><td>Bay 03</td></tr>
+    <tr id="p04"><td>04</td><td>Dario Vukan</td><td><a href="#p04">Forty doors</a></td><td>Spatial</td><td>Bay 04</td></tr>
+    <tr id="p05"><td>05</td><td>Edita Sorman</td><td><a href="#p05">A typeface with no curves</a></td><td>Graphic</td><td>Bay 05</td></tr>
+    <tr id="p06"><td>06</td><td>Filip Rakoc</td><td><a href="#p06">Receipt printer diary</a></td><td>Interaction</td><td>Bay 06</td></tr>
+    <tr id="p07"><td>07</td><td>Greta Lindal</td><td><a href="#p07">Soap</a></td><td>Product</td><td>Bay 07</td></tr>
+    <tr id="p08"><td>08</td><td>Hana Obrat</td><td><a href="#p08">Signs for a town without signs</a></td><td>Graphic</td><td>Bay 08</td></tr>
+    <tr id="p09"><td>09</td><td>Ivo Zelenko</td><td><a href="#p09">Waiting room</a></td><td>Spatial</td><td>Bay 09</td></tr>
+    <tr id="p10"><td>10</td><td>Jana Krpan</td><td><a href="#p10">Blanket for two strangers</a></td><td>Textile</td><td>Bay 10</td></tr>
+    <tr id="p11"><td>11</td><td>Karlo Mestin</td><td><a href="#p11">Clock with one hand</a></td><td>Product</td><td>Bay 11</td></tr>
+    <tr id="p12"><td>12</td><td>Lena Dvorek</td><td><a href="#p12">Website, 1 KB</a></td><td>Interaction</td><td>Bay 12</td></tr>
+    <tr id="p13"><td>13</td><td>Marek Tisa</td><td><a href="#p13">Manual for a folding table</a></td><td>Graphic</td><td>Bay 13</td></tr>
+    <tr id="p14"><td>14</td><td>Nika Prahal</td><td><a href="#p14">Curtain, north window</a></td><td>Textile</td><td>Bay 14</td></tr>
+    <tr id="p15"><td>15</td><td>Oto Belin</td><td><a href="#p15">Stairs to nowhere, scale 1:5</a></td><td>Spatial</td><td>Bay 15</td></tr>
+    <tr id="p16"><td>16</td><td>Petra Savin</td><td><a href="#p16">Cutlery for left hands</a></td><td>Product</td><td>Bay 16</td></tr>
+    <tr id="p17"><td>17</td><td>Rok Jarec</td><td><a href="#p17">Error messages, collected</a></td><td>Interaction</td><td>Bay 17</td></tr>
+    <tr id="p18"><td>18</td><td>Sara Vidan</td><td><a href="#p18">Poster series, no images</a></td><td>Graphic</td><td>Bay 18</td></tr>
+    <tr id="p19"><td>19</td><td>Tomo Hribal</td><td><a href="#p19">Bench</a></td><td>Product</td><td>Bay 19</td></tr>
+    <tr id="p20"><td>20</td><td>Una Kosir</td><td><a href="#p20">Felt, pressed by hand</a></td><td>Textile</td><td>Bay 20</td></tr>
+    <tr id="p21"><td>21</td><td>Vid Lazan</td><td><a href="#p21">A room at 16 degrees</a></td><td>Spatial</td><td>Bay 21</td></tr>
+    <tr id="p22"><td>22</td><td>Zala Petkov</td><td><a href="#p22">Form 27-B, redrawn</a></td><td>Graphic</td><td>Bay 22</td></tr>
+    <tr id="p23"><td>23</td><td>Anton Grabar</td><td><a href="#p23">Button that does nothing</a></td><td>Interaction</td><td>Bay 23</td></tr>
+    <tr id="p24"><td>24</td><td>Bela Rusin</td><td><a href="#p24">Lamp, concrete</a></td><td>Product</td><td>Bay 24</td></tr>
+    <tr id="p25"><td>25</td><td>Cene Molek</td><td><a href="#p25">Uniform for a library</a></td><td>Textile</td><td>Bay 25</td></tr>
+    <tr id="p26"><td>26</td><td>Dora Stanic</td><td><a href="#p26">Atlas of car parks</a></td><td>Graphic</td><td>Bay 26</td></tr>
+    <tr id="p27"><td>27</td><td>Emil Vrtac</td><td><a href="#p27">Corridor</a></td><td>Spatial</td><td>Bay 27</td></tr>
+    <tr id="p28"><td>28</td><td>Fani Oblak</td><td><a href="#p28">Queue ticket machine</a></td><td>Interaction</td><td>Bay 28</td></tr>
+    <tr id="p29"><td>29</td><td>Gal Suster</td><td><a href="#p29">Stool, three legs</a></td><td>Product</td><td>Bay 29</td></tr>
+    <tr id="p30"><td>30</td><td>Hela Turk</td><td><a href="#p30">Rope, 200 m</a></td><td>Textile</td><td>Bay 30</td></tr>
+    <tr id="p31"><td>31</td><td>Igor Planin</td><td><a href="#p31">Index of indexes</a></td><td>Graphic</td><td>Bay 31</td></tr>
+    <tr id="p32"><td>32</td><td>Jerca Malin</td><td><a href="#p32">Bus shelter, flat pack</a></td><td>Spatial</td><td>Bay 32</td></tr>
+    <tr id="p33"><td>33</td><td>Kaja Ferk</td><td><a href="#p33">Calculator that rounds up</a></td><td>Interaction</td><td>Bay 33</td></tr>
+    <tr id="p34"><td>34</td><td>Luka Brdnik</td><td><a href="#p34">Shelf</a></td><td>Product</td><td>Bay 34</td></tr>
+    <tr id="p35"><td>35</td><td>Mila Zorec</td><td><a href="#p35">Flag for a street</a></td><td>Textile</td><td>Bay 35</td></tr>
+    <tr id="p36"><td>36</td><td>Nace Kolar</td><td><a href="#p36">Book of page numbers</a></td><td>Graphic</td><td>Bay 36</td></tr>
+    <tr id="p37"><td>37</td><td>Ota Remec</td><td><a href="#p37">Kiosk</a></td><td>Spatial</td><td>Bay 37</td></tr>
+    <tr id="p38"><td>38</td><td>Pia Zupin</td><td><a href="#p38">Voicemail archive</a></td><td>Interaction</td><td>Bay 38</td></tr>
+    <tr id="p39"><td>39</td><td>Rudi Cemas</td><td><a href="#p39">Bucket</a></td><td>Product</td><td>Bay 39</td></tr>
+    <tr id="p40"><td>40</td><td>Sonja Trat</td><td><a href="#p40">Tablecloth with instructions</a></td><td>Textile</td><td>Bay 40</td></tr>
+    <tr id="p41"><td>41</td><td>Tine Vovk</td><td><a href="#p41">Letterforms from road markings</a></td><td>Graphic</td><td>Bay 41</td></tr>
+    <tr id="p42"><td>42</td><td>Urska Bizal</td><td><a href="#p42">Exit</a></td><td>Spatial</td><td>Bay 42</td></tr>
+  </table>
+</div>
+
+<div class="cols foot" id="contact">
+  <div><b style="font-family:Arial,Helvetica,sans-serif">Contact</b><br>Studio Oblik<br>14 Dockside Road<br><a href="mailto:show@studio-oblik.example">show@studio-oblik.example</a></div>
+  <div>This page has one drawing, no photographs, no cookies and no tracking. It weighs 20 KB.<br><a href="#info">Back to top</a></div>
+  <div class="mono">Last updated:<br>2016-05-31 14:02</div>
+  <div><a href="#rsvp">RSVP</a><br>Places left: 131</div>
+</div>
+
+</body>
+</html>
