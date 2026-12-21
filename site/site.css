@@ -54,7 +54,7 @@ code { font: 400 0.9em/1.4 var(--mono); }
 
 /* ---------------------------------------------------------------- page */
 .page { min-width: 0; }
-main, .foot { max-width: 1180px; margin: 0 auto; padding: 0 56px; }
+main, .foot { max-width: 1292px; margin: 0; padding: 0 56px; }
 .top { padding: 64px 0 8px; }
 .eyebrow {
   margin: 0 0 14px;
