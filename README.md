@@ -1,6 +1,6 @@
 # nates-software-prompts
 
-Writing and design prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste.
+Writing and design prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste. Browse them with their samples at https://nates-software-prompts.pages.dev/.
 
 ```
 git clone https://github.com/natemcguire/nates-software-prompts.git
@@ -30,3 +30,16 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 3. Fill in the brief or paste your draft at the end. The style guide prompt has its blanks in the first paragraph. The README prompt needs no input when you run it in a coding agent.
 
 To apply a prompt to every session, add its rules to your project's `CLAUDE.md` or `AGENTS.md`.
+
+## Site
+
+`site/` builds the pages at https://nates-software-prompts.pages.dev/ from the Markdown files and the samples.
+
+```
+cd site
+npm install
+node build.mjs      # writes site/dist
+npm run deploy      # builds, then uploads site/dist to Cloudflare Pages with wrangler
+```
+
+The build makes thumbnails with `sips`, so it needs macOS. It needs Node 22 or later.

@@ -1,0 +1,12 @@
+{
+  "name": "nates-software-prompts-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "node build.mjs && wrangler pages deploy dist --project-name nates-software-prompts --branch main"
+  },
+  "devDependencies": {
+    "marked": "^15.0.0"
+  }
+}

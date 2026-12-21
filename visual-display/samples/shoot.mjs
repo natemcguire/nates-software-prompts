@@ -3,6 +3,7 @@
 //   node shoot.mjs 2017-angled-gradient [more-slugs...]
 // Reads <slug>.html in this folder and writes <slug>.jpg: the first 1440x900 screen.
 // A slug with a slash in it is a path to an HTML file anywhere: node shoot.mjs ../../samples/page.html
+// --width=390 and --height=3000 change the screen size.
 // It captures at 2x and scales down, so text stays sharp.
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,11 +11,13 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const WIDTH = 1440;
-const HEIGHT = 900;
 const here = dirname(fileURLToPath(import.meta.url));
 const chrome = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const slugs = process.argv.slice(2);
+const args = process.argv.slice(2);
+const size = (name, fallback) => Number((args.find((a) => a.startsWith(`--${name}=`)) || '').split('=')[1]) || fallback;
+const WIDTH = size('width', 1440);
+const HEIGHT = size('height', 900);
+const slugs = args.filter((a) => !a.startsWith('--'));
 // The file path without its extension.
 const baseOf = (slug) => (slug.includes('/') ? resolve(slug.replace(/\.html$/, '')) : join(here, slug));
 
@@ -113,7 +116,7 @@ try {
 
     const png = join(tmp, `${basename(baseOf(slug))}.png`);
     writeFileSync(png, Buffer.from(data, 'base64'));
-    execFileSync('sips', ['-Z', String(WIDTH), '-s', 'format', 'jpeg', '-s', 'formatOptions', '85',
+    execFileSync('sips', ['--resampleWidth', String(WIDTH), '-s', 'format', 'jpeg', '-s', 'formatOptions', '85',
       png, '--out', `${baseOf(slug)}.jpg`], { stdio: 'ignore' });
     console.log(`${basename(baseOf(slug))}.jpg`);
   }
