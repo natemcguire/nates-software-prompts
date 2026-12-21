@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue per seat by route, Northmere Regional, 2025</title>
+<style>
+@font-face { font-family: "ET Book"; font-weight: 400; font-style: normal; src: url("https://cdn.jsdelivr.net/gh/edwardtufte/et-book@gh-pages/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff"); }
+@font-face { font-family: "ET Book"; font-weight: 400; font-style: italic; src: url("https://cdn.jsdelivr.net/gh/edwardtufte/et-book@gh-pages/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff"); }
+@font-face { font-family: "ET Book"; font-weight: 700; font-style: normal; src: url("https://cdn.jsdelivr.net/gh/edwardtufte/et-book@gh-pages/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff"); }
+* { box-sizing: border-box; }
+html { background: #fffff8; }
+body { margin: 0; background: #fffff8; color: #111111; font-family: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: 16px; line-height: 1.4; }
+.page { max-width: 1440px; margin: 0 auto; padding: 50px 64px 36px; display: grid; grid-template-columns: 740px 1fr; column-gap: 84px; }
+h1 { grid-column: 1 / -1; font-weight: 400; font-size: 32px; line-height: 1.18; margin: 0 0 8px; max-width: 1100px; text-wrap: balance; }
+.sub { grid-column: 1 / -1; margin: 0 0 26px; font-size: 16px; color: #111111; }
+table { border-collapse: collapse; width: 100%; font-size: 18px; line-height: 1.2; font-variant-numeric: lining-nums tabular-nums; }
+caption { caption-side: top; text-align: left; font-size: 14px; color: #555555; padding: 0 0 10px; }
+thead th { font-weight: 400; font-size: 14px; line-height: 1.25; text-align: right; vertical-align: bottom; padding: 0 0 7px 20px; border-bottom: 0.75px solid #777777; }
+thead th:first-child { text-align: left; padding-left: 0; }
+thead th span { display: block; color: #555555; }
+tbody th { font-weight: 400; text-align: left; padding: 6.25px 0; }
+tbody td { text-align: right; padding: 6.25px 0 6.25px 20px; width: 128px; }
+tbody td:last-child, thead th:last-child, tfoot td:last-child { width: 146px; }
+tbody tr:first-child > * { padding-top: 15px; }
+tbody tr.label th { font-style: italic; font-size: 14px; color: #555555; padding: 13px 0 0; }
+tbody tr.label + tr > * { padding-top: 4px; }
+tbody.plain tr:first-child > * { padding-top: 17px; }
+tfoot th { font-weight: 400; text-align: left; padding: 9px 0 0; }
+tfoot td { text-align: right; padding: 9px 0 0 20px; }
+tfoot tr > * { border-top: 0.75px solid #777777; }
+tbody:last-of-type tr:last-child > * { padding-bottom: 10px; }
+.accent { color: #a00000; font-weight: 700; }
+.mark { color: #a00000; padding-left: 2px; }
+.under { margin: 16px 0 0; font-size: 14px; line-height: 1.42; color: #111111; }
+.under p { margin: 0 0 5px; }
+.under .src { color: #555555; }
+aside { font-size: 16px; line-height: 1.47; padding-top: 2px; max-width: 500px; }
+aside i { font-size: 16.5px; padding-right: 0.7em; }
+p { text-wrap: pretty; }
+aside h2 { font-weight: 400; font-style: italic; font-size: 17px; margin: 0 0 3px; }
+aside p { margin: 0 0 15px; }
+aside p.lead { margin-bottom: 6px; }
+aside .run { font-variant-numeric: lining-nums tabular-nums; }
+aside table.small { width: auto; font-size: 16px; line-height: 1.3; margin: 0 0 24px; }
+aside table.small td, aside table.small th { padding: 1px 0; text-align: right; font-weight: 400; width: auto; }
+aside table.small th { text-align: left; padding-right: 22px; }
+aside table.small td { padding-left: 22px; }
+aside table.small thead th { font-size: 14px; color: #555555; border-bottom: 0; padding: 0 0 2px 26px; text-align: right; }
+aside table.small tbody tr:first-child > * { padding-top: 1px; }
+aside table.small tbody td { width: auto; padding: 1px 0 1px 26px; }
+aside table.small tbody th { padding: 1px 0; }
+aside table.small tbody:last-of-type tr:last-child > * { padding-bottom: 1px; }
+@media (max-width: 1100px) {
+  .page { display: block; padding: 20px 16px 28px; }
+  h1 { font-size: 23px; }
+  aside { margin-top: 22px; }
+}
+@media (max-width: 600px) {
+  table { font-size: 14px; }
+  thead th { font-size: 12px; padding-left: 8px; }
+  tbody td, tfoot td { padding-left: 8px; width: auto; }
+  tbody tr.label th, caption, .under { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Revenue per seat fell on the three busiest routes after larger aircraft arrived and rose on eight of the other nine</h1>
+  <p class="sub">Northmere Regional, a fictional airline. All 12 routes, year to 31 December 2025, set against the year to 31 December 2024.</p>
+
+  <section>
+  <table aria-label="Northmere Regional routes in 2025, by passengers carried. Revenue per seat fell 11 to 14 percent on the three busiest routes, which changed to larger aircraft, and rose 1 to 9 percent on eight of the other nine.">
+    <caption>Year to 31 December 2025. Routes in order of passengers carried, most first.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Route</th>
+        <th scope="col">Passengers <span>thousands</span></th>
+        <th scope="col">Seats filled <span>percent</span></th>
+        <th scope="col">Revenue per seat <span>dollars</span></th>
+        <th scope="col">Revenue per seat, change from 2024 <span>percent</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="label"><th scope="rowgroup" colspan="5">Larger aircraft from March 2025</th></tr>
+      <tr>
+        <th scope="row">Tessaly to Port Averill</th>
+        <td data-value="215394">215</td>
+        <td data-value="70.9">71</td>
+        <td data-value="83.10" data-value-2024="96.40">83</td>
+        <td data-value="-13.80">−14</td>
+      </tr>
+      <tr>
+        <th scope="row">Tessaly to Brannock</th>
+        <td data-value="180936">181</td>
+        <td data-value="71.8">72</td>
+        <td data-value="78.90" data-value-2024="88.30">79</td>
+        <td data-value="-10.65">−11</td>
+      </tr>
+      <tr>
+        <th scope="row">Tessaly to Quillon</th>
+        <td data-value="148447">148</td>
+        <td data-value="69.4">69</td>
+        <td data-value="80.20" data-value-2024="91.70">80</td>
+        <td data-value="-12.54">−13</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="label"><th scope="rowgroup" colspan="5">Same aircraft in both years</th></tr>
+      <tr>
+        <th scope="row">Tessaly to Eastmere</th>
+        <td data-value="98760">99</td>
+        <td data-value="82.3">82</td>
+        <td data-value="87.10" data-value-2024="84.60">87</td>
+        <td data-value="2.96">+3</td>
+      </tr>
+      <tr>
+        <th scope="row">Port Averill to Brannock</th>
+        <td data-value="83704">84</td>
+        <td data-value="80.1">80</td>
+        <td data-value="77.90" data-value-2024="72.30">78</td>
+        <td data-value="7.75">+8</td>
+      </tr>
+      <tr>
+        <th scope="row">Tessaly to Hollin Ridge</th>
+        <td data-value="81092">81</td>
+        <td data-value="83.6">84</td>
+        <td data-value="103.60" data-value-2024="101.20">104</td>
+        <td data-value="2.37">+2</td>
+      </tr>
+    </tbody>
+    <tbody class="plain">
+      <tr>
+        <th scope="row">Tessaly to Vantry</th>
+        <td data-value="66780">67</td>
+        <td data-value="79.5">80</td>
+        <td data-value="86.30" data-value-2024="79.40">86</td>
+        <td data-value="8.69">+9</td>
+      </tr>
+      <tr>
+        <th scope="row">Tessaly to Saltmarsh<span class="mark">*</span></th>
+        <td data-value="50827">51</td>
+        <td data-value="74.2">74</td>
+        <td data-value="85.30" data-value-2024="93.80">85</td>
+        <td data-value="-9.06" class="accent">−9</td>
+      </tr>
+      <tr>
+        <th scope="row">Port Averill to Quillon</th>
+        <td data-value="48298">48</td>
+        <td data-value="77.9">78</td>
+        <td data-value="71.90" data-value-2024="68.90">72</td>
+        <td data-value="4.35">+4</td>
+      </tr>
+    </tbody>
+    <tbody class="plain">
+      <tr>
+        <th scope="row">Tessaly to Corbel Springs</th>
+        <td data-value="44730">45</td>
+        <td data-value="85.2">85</td>
+        <td data-value="126.10" data-value-2024="118.60">126</td>
+        <td data-value="6.32">+6</td>
+      </tr>
+      <tr>
+        <th scope="row">Tessaly to Orrin Lake</th>
+        <td data-value="33946">34</td>
+        <td data-value="88.4">88</td>
+        <td data-value="140.80" data-value-2024="131.40">141</td>
+        <td data-value="7.15">+7</td>
+      </tr>
+      <tr>
+        <th scope="row">Tessaly to Pellam</th>
+        <td data-value="17885">18</td>
+        <td data-value="73.6">74</td>
+        <td data-value="65.10" data-value-2024="64.20">65</td>
+        <td data-value="1.40">+1</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">All 12 routes</th>
+        <td data-value="1070799">1,071</td>
+        <td data-value="75.36">75</td>
+        <td data-value="85.92" data-value-2024="90.51">86</td>
+        <td data-value="-5.07">−5</td>
+      </tr>
+    </tfoot>
+  </table>
+  <div class="under">
+    <p><span class="mark" style="padding:0">*</span> The runway at Saltmarsh was closed for six weeks from 8 September 2025. It is the one route that kept its aircraft and still earned less per seat.</p>
+    <p class="src">Source: Northmere Regional route reports, January 2024 to December 2025. Sample data, invented for this example.</p>
+  </div>
+  </section>
+
+  <aside>
+    <p class="lead">The three busiest routes went from 50 seats a flight to 70. Seats flown rose 27 percent and passengers 9 percent. These routes fly 54 percent of all seats, so the figure for all 12 routes fell too.</p>
+    <table class="small" aria-label="The three busiest routes together: seats flown, passengers and seats filled in 2024 and 2025">
+      <thead><tr><th scope="col" style="text-align:left;padding-left:0">Three busiest routes together</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Seats flown, thousands</th><td data-value="605000">605</td><td data-value="769700">770</td></tr>
+        <tr><th scope="row">Passengers, thousands</th><td data-value="500876">501</td><td data-value="544777">545</td></tr>
+        <tr><th scope="row">Seats filled, percent</th><td data-value="82.79">83</td><td data-value="70.78">71</td></tr>
+      </tbody>
+    </table>
+    <p><i>Form</i>A table. The paste held 96 numbers: four measures for 12 routes in two years. Readers look up their own route and want exact values. The main table prints 52 numbers and the small one above prints 6.</p>
+    <p><i>Order</i>Rows run by passengers carried in 2025, most first, in groups of three. The first group is also the three routes that changed aircraft.</p>
+    <p><i>Columns</i>The change from 2024 is printed in place of the 2024 figure, because a change is compared down a column. Seats filled sits beside revenue per seat because it explains it.</p>
+    <p><i>Rounding</i>Passengers to the nearest thousand and the rest to whole numbers, so every cell has two or three figures. Changes and the bottom row are worked from the unrounded values kept in the page. The bottom row is a sum for passengers and an average over all seats flown for the rest.</p>
+    <p><i>Left out</i>The share of flights on time ran from 81 to 88 percent on every route in both years and ranks nothing, so this sentence carries it. The 2024 passengers and seats filled by route are left out too.</p>
+  </aside>
+</main>
+</body>
+</html>

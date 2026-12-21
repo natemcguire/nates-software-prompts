@@ -16,10 +16,12 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [anti-slop-writing.md](anti-slop-writing.md) | Writing or editing prose so it reads as plain and specific |
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
 | [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, editorial, restrained color |
+| [enterprise-dashboard.md](enterprise-dashboard.md) | Dashboards inside business software: alerts, key measures, bullet graphs, work tables, filters, roles and page states |
 | [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: Red Antler circa 2017, Mad Men, award-winning |
 | [visual-style-guide.md](visual-style-guide.md) | Style guides: text styles, color, layout and charts for documents, decks and dashboards |
 | [style-guide-example.md](style-guide-example.md) | A finished style guide made with visual-style-guide.md: type, color, layout, charts and tables, with sources |
 | [web-eras/](web-eras/README.md) | Web pages in the style of one year, 2006 to 2025: 30 prompts, each with the year's cultural moments and the sites people copied |
+| [visual-display/](visual-display/README.md) | Data graphics by the principles in Edward Tufte's The Visual Display of Quantitative Information: 11 prompts for integrity, data-ink, time-series, maps, small multiples, tables and sparklines |
 
 ## Usage
 

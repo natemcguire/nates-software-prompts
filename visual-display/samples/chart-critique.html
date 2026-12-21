@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart review: Shipments and On-Time Performance</title>
+<style>
+@font-face { font-family: "ET Book"; font-weight: 400; font-style: normal; src: url("https://cdn.jsdelivr.net/gh/edwardtufte/et-book@gh-pages/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff"); }
+@font-face { font-family: "ET Book"; font-weight: 400; font-style: italic; src: url("https://cdn.jsdelivr.net/gh/edwardtufte/et-book@gh-pages/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff"); }
+@font-face { font-family: "ET Book"; font-weight: 700; font-style: normal; src: url("https://cdn.jsdelivr.net/gh/edwardtufte/et-book@gh-pages/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff"); }
+* { box-sizing: border-box; }
+html { background: #fffff8; }
+body { margin: 0 auto; padding: 20px 44px 16px; max-width: 1440px; background: #fffff8; color: #111111; font-family: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: 13.5px; line-height: 1.36; }
+h1 { font-size: 25px; line-height: 1.2; font-weight: 400; margin: 0 0 5px; max-width: 1352px; text-wrap: balance; }
+.sub { font-size: 15px; margin: 0 0 10px; color: #333333; }
+.page { display: grid; grid-template-columns: 520px 1fr; gap: 0 40px; align-items: start; }
+h2 { font-size: 14px; font-weight: 700; margin: 0 0 3px; }
+h2 span { font-weight: 400; font-style: italic; color: #555555; }
+p { margin: 0; }
+.specimen { margin: 0 0 6px; }
+.specimen svg { display: block; font-family: Calibri, Carlito, Arial, Helvetica, sans-serif; }
+.cap { font-size: 12.5px; color: #555555; font-style: italic; margin: 0 0 12px; }
+.block { margin: 0 0 11px; }
+.lie { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; margin-top: 2px; }
+.lie b { font-weight: 700; color: #a00000; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 12px; }
+th { text-align: left; font-weight: 400; font-style: italic; color: #555555; font-size: 12.5px; padding: 0 12px 2px 0; border-bottom: 0.75px solid #777777; }
+td { vertical-align: top; padding: 2.5px 12px 2.5px 0; }
+td.n, th.n { text-align: right; padding-right: 16px; }
+tr.sum td { border-top: 0.75px solid #777777; font-weight: 700; }
+.zero { font-weight: 700; }
+.fix th:nth-child(2) { width: 41%; }
+.fix th:nth-child(3) { width: 21%; }
+.fix td:first-child { width: 22px; color: #555555; }
+.two { display: grid; grid-template-columns: 520px 1fr; gap: 0 40px; border-top: 0.75px solid #777777; padding-top: 8px; margin-top: 2px; }
+ol, ul { margin: 0; padding: 0 0 0 17px; }
+li { margin: 0 0 1px; }
+.src { font-size: 12px; color: #555555; margin: 8px 0 0; }
+@media (max-width: 900px) {
+  body { padding: 16px; }
+  h1 { font-size: 21px; }
+  .page, .two { display: block; }
+  .specimen { overflow-x: auto; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<h1>This slide scores 4 of 16. Its column axis starts at 380, so an 18% rise in shipments is drawn as a 231% rise in column height, a Lie Factor of 12.9.</h1>
+<p class="sub">Review of one slide from the Brackenwell Logistics operations review for the third quarter of 2026, scored on eight areas</p>
+<div class="page">
+<div>
+<figure class="specimen">
+<svg width="520" height="322" viewBox="0 0 520 322" role="img" aria-labelledby="cc-title cc-desc">
+<title id="cc-title">The slide under review</title>
+<desc id="cc-desc">A slide titled Shipments and On-Time Performance. Eight blue gradient columns show quarterly shipments from 412 to 486 thousand on a left axis that runs from 380 to 500. An orange line shows the on-time rate falling from about 94% to about 88.5% on a right axis that runs from 86% to 96%. The plot has a gray fill, gridlines, two borders, vertical axis titles and a boxed key.</desc>
+<defs><linearGradient id="cc-col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9dc3e6"/><stop offset="0.45" stop-color="#5b9bd5"/><stop offset="1" stop-color="#2e5f8f"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="519" height="321" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#1f3864">Q3 2026 Operations Review</text>
+<text x="504" y="24" font-size="11" fill="#7f7f7f" text-anchor="end">Brackenwell Logistics</text>
+<rect x="12.5" y="34.5" width="495" height="276" fill="#ffffff" stroke="#7f7f7f" stroke-width="1"/>
+<text x="258" y="54" font-size="13" font-weight="700" fill="#404040" text-anchor="middle">Shipments &amp; On-Time Performance</text>
+<rect x="70" y="66" width="376" height="180" fill="#e3e3e3" stroke="#7f7f7f" stroke-width="1"/>
+<line x1="70" y1="246.0" x2="446" y2="246.0" stroke="#8c8c8c" stroke-width="1"/>
+<text x="64" y="250.0" font-size="11" fill="#404040" text-anchor="end">380</text>
+<line x1="70" y1="216.0" x2="446" y2="216.0" stroke="#8c8c8c" stroke-width="1"/>
+<text x="64" y="220.0" font-size="11" fill="#404040" text-anchor="end">400</text>
+<line x1="70" y1="186.0" x2="446" y2="186.0" stroke="#8c8c8c" stroke-width="1"/>
+<text x="64" y="190.0" font-size="11" fill="#404040" text-anchor="end">420</text>
+<line x1="70" y1="156.0" x2="446" y2="156.0" stroke="#8c8c8c" stroke-width="1"/>
+<text x="64" y="160.0" font-size="11" fill="#404040" text-anchor="end">440</text>
+<line x1="70" y1="126.0" x2="446" y2="126.0" stroke="#8c8c8c" stroke-width="1"/>
+<text x="64" y="130.0" font-size="11" fill="#404040" text-anchor="end">460</text>
+<line x1="70" y1="96.0" x2="446" y2="96.0" stroke="#8c8c8c" stroke-width="1"/>
+<text x="64" y="100.0" font-size="11" fill="#404040" text-anchor="end">480</text>
+<line x1="70" y1="66.0" x2="446" y2="66.0" stroke="#8c8c8c" stroke-width="1"/>
+<text x="64" y="70.0" font-size="11" fill="#404040" text-anchor="end">500</text>
+<line x1="446" y1="246.0" x2="450" y2="246.0" stroke="#7f7f7f" stroke-width="1"/>
+<text x="453" y="250.0" font-size="11" fill="#404040">86%</text>
+<line x1="446" y1="210.0" x2="450" y2="210.0" stroke="#7f7f7f" stroke-width="1"/>
+<text x="453" y="214.0" font-size="11" fill="#404040">88%</text>
+<line x1="446" y1="174.0" x2="450" y2="174.0" stroke="#7f7f7f" stroke-width="1"/>
+<text x="453" y="178.0" font-size="11" fill="#404040">90%</text>
+<line x1="446" y1="138.0" x2="450" y2="138.0" stroke="#7f7f7f" stroke-width="1"/>
+<text x="453" y="142.0" font-size="11" fill="#404040">92%</text>
+<line x1="446" y1="102.0" x2="450" y2="102.0" stroke="#7f7f7f" stroke-width="1"/>
+<text x="453" y="106.0" font-size="11" fill="#404040">94%</text>
+<line x1="446" y1="66.0" x2="450" y2="66.0" stroke="#7f7f7f" stroke-width="1"/>
+<text x="453" y="70.0" font-size="11" fill="#404040">96%</text>
+<rect x="82.5" y="201.0" width="28" height="45.0" fill="#000000" opacity="0.28"/>
+<rect x="79.5" y="198.0" width="28" height="48.0" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="93.5" y="241" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">412</text>
+<text x="93.5" y="261" font-size="11" fill="#404040" text-anchor="middle">Q4&#39;24</text>
+<rect x="129.5" y="192.0" width="28" height="54.0" fill="#000000" opacity="0.28"/>
+<rect x="126.5" y="189.0" width="28" height="57.0" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="140.5" y="241" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">418</text>
+<text x="140.5" y="261" font-size="11" fill="#404040" text-anchor="middle">Q1&#39;25</text>
+<rect x="176.5" y="172.5" width="28" height="73.5" fill="#000000" opacity="0.28"/>
+<rect x="173.5" y="169.5" width="28" height="76.5" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="187.5" y="241" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">431</text>
+<text x="187.5" y="261" font-size="11" fill="#404040" text-anchor="middle">Q2&#39;25</text>
+<rect x="223.5" y="159.0" width="28" height="87.0" fill="#000000" opacity="0.28"/>
+<rect x="220.5" y="156.0" width="28" height="90.0" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="234.5" y="241" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">440</text>
+<text x="234.5" y="261" font-size="11" fill="#404040" text-anchor="middle">Q3&#39;25</text>
+<rect x="270.5" y="141.0" width="28" height="105.0" fill="#000000" opacity="0.28"/>
+<rect x="267.5" y="138.0" width="28" height="108.0" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="281.5" y="241" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">452</text>
+<text x="281.5" y="261" font-size="11" fill="#404040" text-anchor="middle">Q4&#39;25</text>
+<rect x="317.5" y="145.5" width="28" height="100.5" fill="#000000" opacity="0.28"/>
+<rect x="314.5" y="142.5" width="28" height="103.5" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="328.5" y="241" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">449</text>
+<text x="328.5" y="261" font-size="11" fill="#404040" text-anchor="middle">Q1&#39;26</text>
+<rect x="364.5" y="112.5" width="28" height="133.5" fill="#000000" opacity="0.28"/>
+<rect x="361.5" y="109.5" width="28" height="136.5" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="375.5" y="241" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">471</text>
+<text x="375.5" y="261" font-size="11" fill="#404040" text-anchor="middle">Q2&#39;26</text>
+<rect x="411.5" y="90.0" width="28" height="156.0" fill="#000000" opacity="0.28"/>
+<rect x="408.5" y="87.0" width="28" height="159.0" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="422.5" y="241" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">486</text>
+<text x="422.5" y="261" font-size="11" fill="#404040" text-anchor="middle">Q3&#39;26</text>
+<polyline points="93.5,100.2 140.5,105.6 187.5,103.8 234.5,127.2 281.5,139.8 328.5,152.4 375.5,177.6 422.5,199.2" fill="none" stroke="#ed7d31" stroke-width="2.5"/>
+<path d="M93.5 95.7L98.0 100.2L93.5 104.7L89.0 100.2Z" fill="#ed7d31" stroke="#ffffff" stroke-width="0.75"/>
+<path d="M140.5 101.1L145.0 105.6L140.5 110.1L136.0 105.6Z" fill="#ed7d31" stroke="#ffffff" stroke-width="0.75"/>
+<path d="M187.5 99.3L192.0 103.8L187.5 108.3L183.0 103.8Z" fill="#ed7d31" stroke="#ffffff" stroke-width="0.75"/>
+<path d="M234.5 122.7L239.0 127.2L234.5 131.7L230.0 127.2Z" fill="#ed7d31" stroke="#ffffff" stroke-width="0.75"/>
+<path d="M281.5 135.3L286.0 139.8L281.5 144.3L277.0 139.8Z" fill="#ed7d31" stroke="#ffffff" stroke-width="0.75"/>
+<path d="M328.5 147.9L333.0 152.4L328.5 156.9L324.0 152.4Z" fill="#ed7d31" stroke="#ffffff" stroke-width="0.75"/>
+<path d="M375.5 173.1L380.0 177.6L375.5 182.1L371.0 177.6Z" fill="#ed7d31" stroke="#ffffff" stroke-width="0.75"/>
+<path d="M422.5 194.7L427.0 199.2L422.5 203.7L418.0 199.2Z" fill="#ed7d31" stroke="#ffffff" stroke-width="0.75"/>
+<text transform="translate(28 156) rotate(-90)" font-size="11" font-weight="700" fill="#404040" text-anchor="middle">Shipments (000s)</text>
+<text transform="translate(498 156) rotate(90)" font-size="11" font-weight="700" fill="#404040" text-anchor="middle">On-Time %</text>
+<rect x="150.5" y="276.5" width="220" height="22" fill="#ffffff" stroke="#7f7f7f" stroke-width="1"/>
+<rect x="160" y="282" width="10" height="10" fill="url(#cc-col)" stroke="#1f4e79" stroke-width="0.75"/>
+<text x="175" y="291" font-size="11" fill="#404040">Shipments (000s)</text>
+<line x1="276" y1="287" x2="300" y2="287" stroke="#ed7d31" stroke-width="2.5"/>
+<path d="M288 282.5l4.5 4.5l-4.5 4.5l-4.5 -4.5Z" fill="#ed7d31"/>
+<text x="305" y="291" font-size="11" fill="#404040">On-Time %</text>
+</svg>
+</figure>
+<p class="cap">The graphic under review, as pasted and not redrawn. Sent with it: the audience is the board, and the point to make is that service is slipping as volume grows.</p>
+<div class="block"><h2>1. Purpose</h2><p>The slide tries to show that on-time delivery has fallen over eight quarters while the number of shipments has grown.</p></div>
+<div class="block"><h2>Values read</h2><p>Shipments, from the labels in the columns: 412, 418, 431, 440, 452, 449, 471, 486 thousand. On-time rate, from the right axis to about half a point: 94, 94, 94, 92.5, 92, 91, 90, 88.5%. Not readable: the exact on-time values, and whether a shipment is a parcel or a consignment.</p></div>
+<div class="block"><h2>Lie Factor <span>for the largest change shown, shipments from Q4'24 to Q3'26</span></h2>
+<div class="lie"><span>In the data</span><span>412 to 486 thousand, a rise of 18.0%</span><span>On the page</span><span>column height above the 380 baseline, 32 to 106 units, a rise of 231%</span><span>Lie Factor</span><span><b>231 / 18.0 = 12.9</b></span></div></div>
+</div>
+<div>
+<h2>2. Scores</h2>
+<table>
+<tr><th>Area</th><th class="n">Score</th><th>Evidence from this slide</th></tr>
+<tr><td>Truth</td><td class="n zero">0</td><td>The left axis starts at 380. The Q3'26 column is 3.3 times as tall as Q4'24 for a value 1.18 times as large.</td></tr>
+<tr><td>Context</td><td class="n">2</td><td>Eight quarters of history for both measures, so each quarter can be set against the year before.</td></tr>
+<tr><td>Data-ink</td><td class="n zero">0</td><td>A gray plot fill, seven gridlines, two borders and a boxed key outweigh the eight columns and one line.</td></tr>
+<tr><td>Chartjunk</td><td class="n">1</td><td>Gradient fills and drop shadows on all eight columns. No pictures, no 3D and no hatching.</td></tr>
+<tr><td>Labels</td><td class="n zero">0</td><td>The key is boxed, both axis titles run vertically, the quarters are coded “Q4'24” and the orange line has no values.</td></tr>
+<tr><td>Form</td><td class="n">1</td><td>A time plot suits eight quarters, but two value axes share it. The line meets the column tops at Q4'25 by choice of range.</td></tr>
+<tr><td>Density</td><td class="n zero">0</td><td>Sixteen numbers fill a whole slide. A table of sixteen cells would hold them in a tenth of the space.</td></tr>
+<tr><td>Words</td><td class="n zero">0</td><td>The title is a topic, “Shipments &amp; On-Time Performance”. The fall in service is left for the reader to find.</td></tr>
+<tr class="sum"><td>Total</td><td class="n">4</td><td>of 16</td></tr>
+</table>
+<h2>3. Fixes <span>most harmful first</span></h2>
+<table class="fix">
+<tr><th></th><th>Problem</th><th>Principle</th><th>Fix</th></tr>
+<tr><td>1</td><td>The column axis starts at 380. An 18% rise in shipments is drawn as a 231% rise in column height.</td><td>Truth. Sizes in proportion to numbers.</td><td>A column needs a zero base. Draw shipments as a line instead, with 412 and 486 written at its ends.</td></tr>
+<tr><td>2</td><td>Two value axes share one plot. The ranges, 380 to 500 and 86% to 96%, decide where the line crosses.</td><td>Truth and form. One value axis to a plot.</td><td>Stack two plots on one quarter axis, shipments above and on-time rate below.</td></tr>
+<tr><td>3</td><td>The title names a topic and leaves the point to the reader.</td><td>Words. The title is the finding.</td><td>“Shipments rose 18% in seven quarters while on-time delivery fell about 5.5 points, from 94% to 88.5%.”</td></tr>
+<tr><td>4</td><td>The on-time line has no values. It reads only to about half a point from the right axis.</td><td>Labels. Real numbers on the data.</td><td>Write the first and last on-time values at their points. Send the eight exact values.</td></tr>
+<tr><td>5</td><td>A boxed key under the plot, two vertical axis titles and coded quarters.</td><td>Labels. Names on the data, left to right.</td><td>Name each line at its right end with its unit. Write “2025” and “2026” once. Delete the key.</td></tr>
+<tr><td>6</td><td>A gray plot fill, seven gridlines, two borders, gradients and shadows.</td><td>Data-ink. Erase what shows no data.</td><td>Erase all of it. The first and last values written on the lines replace the gridlines.</td></tr>
+</table>
+</div>
+</div>
+<div class="two">
+<div><h2>4. Keep</h2>
+<ul>
+<li>Eight quarters in a row, evenly spaced, enough history to judge the latest one.</li>
+<li>The value written in each column, 412 to 486.</li>
+<li>A unit on each axis title.</li>
+<li>Both measures over the same eight quarters.</li>
+</ul></div>
+<div><h2>5. Redesign <span>described, not drawn</span></h2>
+<ol>
+<li>Form: two small line plots stacked on one quarter axis, shipments above and on-time rate below.</li>
+<li>Erased: the columns, the fill, the gridlines, both borders, the key and the right-hand axis.</li>
+<li>Labeled: each line named at its right end with its unit, and its first and last values.</li>
+<li>Compared: each quarter with the year before. Ask for the on-time target and draw it as a thin gray rule.</li>
+<li>Title: the finding in fix 3, with the dates.</li>
+</ol></div>
+</div>
+<p class="src">Source: sample data, invented for this example. Brackenwell Logistics and its figures do not exist. The slide was drawn for this sample in the style of a default office chart.</p>
+</body>
+</html>

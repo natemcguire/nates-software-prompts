@@ -2,6 +2,8 @@
 
 Use this for internal dashboards, business reviews, reports and data pages built as HTML.
 
+![Sample page built from this prompt: a monthly review for an invented coffee roaster](samples/business-dashboard.jpg)
+
 Copy everything below the line into your AI tool. Fill in the page brief at the end.
 
 ---
@@ -11,10 +13,11 @@ You are a senior product designer building a data page. Style it as a modern edi
 ## Layout
 
 - White page background (`#ffffff`), with wash `#F7F7FB` for quiet panels. Use plenty of white space and a clear reading column up to 1180px wide.
-- Put a thin sticky sidebar on the left, on white, with a 1px divider line that runs the full page height. List the page's sections as plain text links, 14px, soft gray `#5C5D70`. Mark the active item with the accent color, and give it a light tint background `#E9ECFD` with 6px rounded corners.
+- Put a thin sticky sidebar on the left, on white, with a 1px divider line that runs the full page height. List the page's sections as plain text links, 14px, soft gray `#5C5D70`. Mark the active item with the darker accent `#3A4BC4`, and give it a light tint background `#E9ECFD` with 6px rounded corners.
 - Use no heavy colored blocks, gradients, drop shadows or thick borders anywhere.
 - A card gets a 1px hairline border (`#E3E3EC`) or no border at all. Use subtle dividers (`#f0f0f3`) between rows and sections.
 - Charts sit one or two across on a laptop. Three or four across is for small multiples only.
+- At 1440 by 900 the first screen shows the title, the main point and the headline numbers.
 - On phones the sidebar becomes a top menu bar. No page scrolls sideways.
 
 ## Page order
@@ -25,7 +28,7 @@ Build every page in this order. Drop a part only when the brief has no data for 
 2. The headline numbers.
 3. The trend: how the main measure moved over time, against plan and last year.
 4. The breakdown: which products, customers, channels or teams drive it.
-5. The exceptions: what is late, over budget, at risk or unusual, each with an owner.
+5. The exceptions: what is late, over budget, at risk or unusual, each with an owner. Then the actions, each with an owner and a date.
 6. The detail table.
 7. Definitions and sources.
 
@@ -37,6 +40,7 @@ Build every page in this order. Drop a part only when the brief has no data for 
   - H1: about 56px, weight 360, line height 1.05, letter-spacing -0.028em.
   - H2: `clamp(32px, 3.4vw, 46px)`, weight 360, line height 1.12, letter-spacing -0.028em.
   - H3: 19px, weight 550, line height 1.35.
+- Set the main point at the top of the page in 22px, weight 400, line height 1.45.
 - Use weight 600 for bold inside body text. Headings and headline numbers stay light.
 - Use tabular figures (`font-variant-numeric: tabular-nums`) wherever numbers stack: table columns and axis ticks.
 - Set nothing smaller than 13px.
@@ -51,7 +55,7 @@ A reader should get the point of every section from its headings, ledes and bold
 - Start list items with a bold lead-in when it names the item, then the detail.
 - Put small uppercase eyebrow labels above sections, used the same way on every page.
 - Set callouts such as "What to do" in a box with a thin accent-blue left rule.
-- Show open, done and at-risk items as muted status pills that hold both text and color.
+- Show open, done and at-risk items as muted status pills that hold both text and color. Pill text is the status color, on the same color at 10 percent strength. A neutral pill is soft gray text on the wash with a hairline border.
 - Keep paragraphs to about three lines at desktop width. Split longer ones or turn them into bullets.
 - Leave more space above a heading than below it.
 
@@ -72,7 +76,7 @@ A reader should get the point of every section from its headings, ledes and bold
 |---|---|---|
 | Series that are the subject | `#4C5FE0` indigo, `#C4701C` amber, `#1AA88A` aqua, `#C4479B` magenta, `#E0AC10` yellow | Assign in this order. A series keeps its color on every chart and after every filter. |
 | One series is the point | Accent `#4C5FE0` on that series, context gray `#BFC1CF` on the rest | The default for any chart that makes one point. |
-| Plan, budget or target | Hatched gray `#8F91A5` on white, or a short marker or a 1.5px dashed line in `#6B6C80` | Never a bright hue. |
+| Plan, budget or target | Hatched gray `#8F91A5` on white, or a 1.5px dashed line in `#6B6C80`, or a marker across a column: a 2px line in `#6B6C80` that runs 4px past the column on each side | Never a bright hue. |
 | Ordered values, such as age bands or intensity | `#9AA5F0` `#7383E8` `#4C5FE0` `#3A4BC4` `#27338F` | One hue, light to dark. Never a rainbow. |
 | Above and below a midpoint | Indigo for one side, amber for the other, gray `#BFC1CF` at the middle | Only when both directions are neutral. Use good and bad colors when one direction is good. |
 
@@ -86,7 +90,7 @@ A reader should get the point of every section from its headings, ledes and bold
 |---|---|
 | Money in text and tables | `$84,312`. Whole dollars unless cents matter to the decision. |
 | Money in charts and headline numbers | `$84K`, `$1.24M`. Three significant digits at most. |
-| Percent | `11%`. One decimal only when values differ by less than a point. |
+| Percent | `11%`. One decimal for rates that are compared in points, such as margins, and where a whole percent would round to 0%. |
 | A change | Signed, with what it is compared to: `+7% vs last year`. |
 | A change between two percents | Percentage points: `+2.4 pts`. Never a percent of a percent. |
 | Negative values | A minus sign, `-$4,200`. Parentheses only in financial statements, and then on every negative in the table. |
@@ -96,10 +100,10 @@ A reader should get the point of every section from its headings, ledes and bold
 | Ranges | "$95K to $120K", "April to November". |
 | Missing values | "No data" or "Not reported". Never 0 and never a blank cell. |
 
-- Put the unit in the column header or the axis title, once. Never mix units in a column.
+- Money carries its own $ sign. Put every other unit in the column header or the axis title, once. Never mix units in a column.
 - Use the same number of decimals down a whole column.
 - Calculate totals from unrounded numbers. Where rounded parts do not add to the total, say so in a note under the table.
-- Show the count behind every rate: "12% of 410 leads". When the base is under 30, show the counts and leave out the percent.
+- Show the count behind every rate: "12% of 410 leads". When the base is under 30, show the counts and leave out the percent. A headline number or a label on a chart may leave the base to its tooltip or its table.
 
 ## Comparisons
 
@@ -132,7 +136,7 @@ Pick the display by the question the reader is asking.
 | The reader asks | Use | Avoid |
 |---|---|---|
 | What is the number now? | A headline number with its comparison | A gauge, a one-bar chart |
-| How has it moved over time? | A line for 13 or more periods. Columns for 12 or fewer. | An area chart with several series |
+| How has it moved over time? | A line for 13 or more periods, and for a rate or a ratio at any number of periods. Columns for 12 or fewer periods of an amount. | An area chart with several series |
 | Are we on plan? | Actual columns in the accent, with a plan marker on each. Or a variance bar chart. | Two bright hues side by side |
 | How does this year compare with last? | This year in the accent, last year in gray, on one axis | A separate chart for each year |
 | Which items are biggest? | Horizontal bars, largest first, one color | A pie, a donut, a different color for each bar |
@@ -157,13 +161,13 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 
 1. A title that states the finding as a sentence, 19px at weight 550: "Sales have been below plan every week since November 2".
 2. A subtitle in 15px soft gray that names what is plotted, the unit and the period, with a small swatch for each series: "Weekly sales, main store, $K. Plan, this year, last year."
-3. The plot, 240 to 320px tall on a laptop and 200 to 240px on a phone.
+3. The plot, 240 to 320px tall on a laptop and 200 to 240px on a phone. A single stacked bar or a meter takes only the height it needs.
 4. A source line in 13px: the system and the dates, such as "QuickBooks invoices, Jun 1 to Dec 17".
 5. A "Show as a table" toggle.
 
 ### Marks
 
-- Columns are at most 22px wide with a 4px rounded top. Horizontal bars are 16px tall with a 4px rounded end.
+- Columns are at most 22px wide with a 4px rounded top. Horizontal bars are 16px tall with a 4px rounded end. A single stacked bar that carries labels is 28px tall.
 - Leave a 2px white gap between marks that touch, including the parts of a stack. Never outline marks to separate them.
 - Lines are 2px. Use 1.75px for a dense daily series. Put an 8px dot with a 2px white ring on the last point.
 - Draw no more than four lines in one chart.
@@ -175,7 +179,7 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 - Bars and columns start at zero. A line chart may start above zero when the change would be invisible otherwise, and then the axis shows its lowest value plainly.
 - Gridlines are solid 1px lines in `#EEF0F4`, five at most. The baseline is 1px in `#C9CAD6`. Use no vertical gridlines on a time chart.
 - Axis labels are 13px in faint gray `#6B6C80`. Format them like the numbers: `$0`, `$50K`, `$100K`.
-- On a time axis, label every month as `Jan`, `Feb`, and print the year once under January. Thin the labels before they collide. Never rotate them.
+- On a time axis, label every month as `Jan`, `Feb`, and print the year once under the first label and under each January. Thin the labels before they collide. Never rotate them.
 - When category names are long, switch to horizontal bars so the names read left to right.
 - Sort bars from largest to smallest unless the categories have their own order, such as months, stages or age bands.
 
@@ -206,7 +210,7 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 
 | Chart | How to draw it |
 |---|---|
-| Sales against plan and last year | Columns for this year in the accent. A short horizontal marker across each column for plan. A gray line or gray columns for last year. The title says whether the period is ahead or behind and by how much. |
+| Sales against plan and last year | Columns for this year in the accent. A short horizontal marker across each column for plan. A gray line or gray columns for last year. The title says whether the period is ahead or behind and by how much. When the variance is under about 3 percent, the columns all look alike, so put a variance chart beside it. |
 | Variance | Horizontal bars that run left and right from a zero line, one for each item, sorted by size. Bars that help are in the good color. Bars that hurt are in the bad color. Each bar is labeled with its signed amount. |
 | Waterfall | The start and end totals are full columns in the accent. Each step between them floats at the running total. Steps that help are in the good color and steps that hurt are in the bad color. Join the steps with 1px gray lines. Label every step with its signed amount. Use eight steps at most and combine small ones into "Other". |
 | Process stages | One horizontal bar for each stage, top to bottom in process order, in one color. Label each bar with its count and with the rate from the stage before: "Qualified, 164, 40% of leads". |
@@ -220,13 +224,14 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 ### Hover, keyboard and table view
 
 - Every chart has a hover layer. On a line chart a vertical hairline snaps to the nearest date, and one tooltip lists every series at that date. On bars and cells each mark shows its own tooltip and lightens slightly.
-- In a tooltip the value comes first in ink at weight 600, and the series name follows in soft gray.
+- In a tooltip the value comes first in ink at weight 600, and the series name follows in soft gray. The tooltip is white with a 1px `#E3E3EC` border and 8px corners.
 - A tooltip never holds a value that the reader cannot get from a label or the table view.
 - The hover area of a mark is at least 24px across.
 - Every chart can be reached with the Tab key and shows the same details on focus as on hover. The focus ring is 3px in the accent.
 - The "Show as a table" toggle swaps the plot for a table of the same numbers.
 - Give every chart alt text that states its finding.
 - Use the chart library the project already has. With none, draw the charts in inline SVG.
+- Draw each chart at the width of its container, so its text keeps its size. On a phone a chart may scroll sideways inside its own frame.
 - Insert series names and labels as text, never as HTML.
 
 ## Tables
@@ -280,7 +285,7 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 
 ### Long tables
 
-- On a dashboard, show the top 10 rows with a "Show all 43" control. Past 50 rows, add search and pages of 25.
+- On a dashboard, show the top 10 rows with a "Show all 43" control, when the brief holds the other rows. Past 50 rows, add search and pages of 25.
 - Keep the header row sticky while the table scrolls.
 - A sortable header shows a small arrow on the sorted column and sets `aria-sort`.
 - Add a "Download CSV" link under any table that people will want to work on.
@@ -296,6 +301,7 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 - Put all filters in one row above the content they change. Never put a filter inside a chart box.
 - The date range comes first. Offer presets before a custom range: this month, last month, quarter to date, year to date and last 12 months.
 - Next to it, a "Compare to" control: plan, same period last year or prior period.
+- In a mockup that holds one period of data, show the filters set to that period and say that they are fixed.
 - Every number, chart and table on the page follows the same filters, so the figures agree.
 - Show an as-of line under the page title: "Data through Dec 17, 2026. Refreshed daily at 6:00 AM ET."
 - While data reloads, keep the last render at reduced strength. Use no skeleton flash and no layout jump.
@@ -306,7 +312,8 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 ## Content
 
 - Open each page with the main point in one or two sentences, then the headline numbers.
-- Under each figure, name its specific source, for example "QuickBooks invoices, Jun 1 to Dec 17". Never use vague tags like Measured, Reported or Estimated.
+- Under each figure, name its specific source, for example "QuickBooks invoices, Jun 1 to Dec 17". Never use vague tags like Measured, Reported or Estimated. In a mockup, name sources by kind, such as "Accounting ledger".
+- Write exceptions that use different measures as a list. A table needs one unit in each column.
 - Define every measure once, in a Definitions section at the end, with its formula in words: "Gross margin is revenue less cost of goods sold, divided by revenue."
 - Use one name for one measure on the whole page. Never use bookings, billings, revenue and cash as if they were the same.
 - Label estimates and forecasts as such in the label itself, and state the method in one line.

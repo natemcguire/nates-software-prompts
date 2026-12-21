@@ -2,11 +2,12 @@
 // Screenshot sample pages with headless Chrome on macOS. Needs Node 22 or later.
 //   node shoot.mjs 2017-angled-gradient [more-slugs...]
 // Reads <slug>.html in this folder and writes <slug>.jpg: the first 1440x900 screen.
+// A slug with a slash in it is a path to an HTML file anywhere: node shoot.mjs ../../samples/page.html
 // It captures at 2x and scales down, so text stays sharp.
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const WIDTH = 1440;
@@ -14,13 +15,15 @@ const HEIGHT = 900;
 const here = dirname(fileURLToPath(import.meta.url));
 const chrome = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const slugs = process.argv.slice(2);
+// The file path without its extension.
+const baseOf = (slug) => (slug.includes('/') ? resolve(slug.replace(/\.html$/, '')) : join(here, slug));
 
 if (!slugs.length) {
   console.error('usage: node shoot.mjs <slug> [more-slugs...]');
   process.exit(1);
 }
 for (const slug of slugs) {
-  if (!existsSync(join(here, `${slug}.html`))) {
+  if (!existsSync(`${baseOf(slug)}.html`)) {
     console.error(`missing ${slug}.html`);
     process.exit(1);
   }
@@ -91,7 +94,7 @@ try {
 
     // Virtual time runs the page's first 8 seconds at once and waits for fonts to load.
     const loaded = once('Page.loadEventFired', sessionId);
-    await send('Page.navigate', { url: pathToFileURL(join(here, `${slug}.html`)).href }, sessionId);
+    await send('Page.navigate', { url: pathToFileURL(`${baseOf(slug)}.html`).href }, sessionId);
     await within(loaded, 30000, `${slug} did not load`);
     const settled = once('Emulation.virtualTimeBudgetExpired', sessionId);
     await send('Emulation.setVirtualTimePolicy',
@@ -108,11 +111,11 @@ try {
     }, sessionId);
     await send('Target.closeTarget', { targetId });
 
-    const png = join(tmp, `${slug}.png`);
+    const png = join(tmp, `${basename(baseOf(slug))}.png`);
     writeFileSync(png, Buffer.from(data, 'base64'));
     execFileSync('sips', ['-Z', String(WIDTH), '-s', 'format', 'jpeg', '-s', 'formatOptions', '85',
-      png, '--out', join(here, `${slug}.jpg`)], { stdio: 'ignore' });
-    console.log(`${slug}.jpg`);
+      png, '--out', `${baseOf(slug)}.jpg`], { stdio: 'ignore' });
+    console.log(`${basename(baseOf(slug))}.jpg`);
   }
   socket.close();
 } catch (error) {
