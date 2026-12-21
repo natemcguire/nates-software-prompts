@@ -68,8 +68,21 @@ const pages = {
 const promptCount = [...pages.writing, ...pages.design, ...pages.eras, ...pages.visual].filter((p) => p.isPrompt).length;
 
 // ---------------------------------------------------------------- templates
-function shell({ title, description, depth, content, bodyClass = '' }) {
+// The look follows business-dashboard.md: white page, thin left sidebar, light headings, hairlines.
+const NAV = [
+  ['overview', 'Overview', 'index.html'],
+  ['writing', 'Writing', 'index.html#writing'],
+  ['design', 'Design', 'index.html#design'],
+  ['web-eras', 'Web design by year', 'web-eras/index.html'],
+  ['visual-display', 'Data graphics', 'visual-display/index.html'],
+];
+
+function shell({ title, description, depth, content, active = '', home = false }) {
   const up = '../'.repeat(depth);
+  const links = NAV.map(([key, label, href]) => {
+    const to = home && key !== 'overview' ? `#${key}` : home ? '#top' : `${up}${href}`;
+    return `<a href="${to}" data-nav="${key}"${key === active ? ' aria-current="true"' : ''}>${label}</a>`;
+  }).join('\n      ');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -79,32 +92,29 @@ function shell({ title, description, depth, content, bodyClass = '' }) {
 <meta name="description" content="${esc(description)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Courier+Prime:wght@400;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}assets/site.css">
 </head>
-<body class="${bodyClass}">
+<body id="top"${home ? ' data-home' : ''}>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="bar">
-  <a class="brand" href="${up}index.html"><span>Nate's Software</span> Prompts</a>
-  <nav aria-label="Sections">
-    <a href="${up}index.html#writing">Writing</a>
-    <a href="${up}index.html#design">Design</a>
-    <a href="${up}web-eras/index.html">Web by year</a>
-    <a href="${up}visual-display/index.html">Data graphics</a>
-    <a class="bar-out" href="${REPO}" rel="noopener">GitHub</a>
-  </nav>
-</header>
+<aside class="side">
+  <div class="side-in">
+    <a class="brand" href="${up}index.html">Nate's Software<span>Prompts</span></a>
+    <nav aria-label="Sections">
+      ${links}
+    </nav>
+    <a class="side-out" href="${REPO}" rel="noopener">GitHub</a>
+  </div>
+</aside>
+<div class="page">
 <main id="main">
 ${content}
 </main>
 <footer class="foot">
-  <div class="foot-in">
-    <p class="foot-name">Nate's Software Prompts</p>
-    <p>${promptCount} prompts as Markdown files. Every company, person and number in the samples is invented.</p>
-    <pre><code>git clone ${REPO}.git</code></pre>
-    <p><a href="${REPO}" rel="noopener">The repository on GitHub</a></p>
-  </div>
+  <p>${promptCount} prompts as Markdown files. Every company, person and number in the samples is invented.</p>
+  <p><code>git clone ${REPO}.git</code></p>
 </footer>
+</div>
 <script src="${up}assets/site.js" defer></script>
 </body>
 </html>
@@ -112,175 +122,157 @@ ${content}
 }
 
 const thumb = (p) => `thumbs/${p.folder ? `${p.folder}-` : ''}${p.slug}.jpg`;
+// "Use this for proposals and memos." reads as "Proposals and memos." in a table.
+const useFor = (p) => {
+  const text = (p.use || 'A finished style guide made with the visual style guide prompt.').replace(/^Use this (for|to) /, '');
+  return inline(text[0].toUpperCase() + text.slice(1));
+};
 
-// A proof: the sample image on a white card, with its name under it.
-function proof(p, up, hrefBase) {
-  const label = p.year ? `<b>${p.year}</b> ${esc(p.name)}` : esc(p.name);
-  return `<a class="proof" href="${hrefBase}${p.slug}.html">
+// A card: the sample image in a hairline frame, with its name under it.
+function card(p, up, hrefBase) {
+  return `<a class="card" href="${hrefBase}${p.slug}.html">
   <img src="${up}${thumb(p)}" width="720" height="450" loading="lazy" alt="${esc(p.image.alt)}">
-  <span class="proof-cap">${label}</span>
+  <span class="card-name">${esc(p.name)}</span>
+  ${p.year ? `<span class="card-note">${p.year}</span>` : ''}
 </a>`;
 }
 
-function row(p, hrefBase) {
-  return `<a class="row" href="${hrefBase}${p.slug}.html">
-  <span class="row-name">${esc(p.name)}</span>
-  <span class="row-use">${inline(p.use || 'A finished style guide made with the visual style guide prompt.')}</span>
-  <span class="row-go">${p.isPrompt ? 'Open the prompt' : 'Open the example'}</span>
-</a>`;
+function listTable(list, hrefBase) {
+  return `<div class="table-wrap"><table class="list">
+  <thead><tr><th>Prompt</th><th>Use it for</th></tr></thead>
+  <tbody>
+    ${list.map((p) => `<tr><td><a href="${hrefBase}${p.slug}.html">${esc(p.name)}</a></td><td>${useFor(p)}</td></tr>`).join('\n    ')}
+  </tbody>
+</table></div>`;
 }
 
 function home() {
   const [bd, ed, ...restDesign] = pages.design;
-  const stack = [pages.visual[0], pages.eras.find((p) => p.slug === '2017-angled-gradient'), ed];
+  const samples = [...pages.design, ...pages.eras, ...pages.visual].filter((p) => p.sample).length;
   const content = `
-<section class="hero">
-  <div class="blinds" aria-hidden="true"></div>
-  <div class="hero-in">
-    <div class="hero-copy">
-      <h1>Prompts for writing and design, with the work each one produces.</h1>
-      <p class="hero-sub">${promptCount} prompts for Claude, ChatGPT or any other AI tool. Open one, copy it, paste it in and fill in the brief.</p>
-      <p class="hero-acts">
-        <a class="btn btn-red" href="#writing">Browse the prompts</a>
-        <a class="btn btn-line" href="${REPO}" rel="noopener">View on GitHub</a>
-      </p>
-    </div>
-    <div class="hero-board" aria-hidden="true">
-      ${stack.map((p, i) => `<img class="pin pin-${i + 1}" src="${thumb(p)}" width="720" height="450" alt="">`).join('\n      ')}
-    </div>
+<header class="top">
+  <p class="eyebrow">Prompt library</p>
+  <h1>Prompts for writing and design</h1>
+  <p class="point">${promptCount} prompts for Claude, ChatGPT or any other AI tool. Open one, copy it, paste it in and fill in the brief. ${samples} of them come with a sample of the work they produce.</p>
+  <div class="stats">
+    <div><span class="stat-label">Prompts</span><span class="stat-value">${promptCount}</span><span class="stat-note">Markdown files</span></div>
+    <div><span class="stat-label">Web design styles</span><span class="stat-value">${pages.eras.length}</span><span class="stat-note">2006 to 2025</span></div>
+    <div><span class="stat-label">Data graphics</span><span class="stat-value">${pages.visual.length}</span><span class="stat-note">After Tufte</span></div>
+    <div><span class="stat-label">Sample pages</span><span class="stat-value">${samples}</span><span class="stat-note">Built from the prompts</span></div>
   </div>
+</header>
+
+<section class="sec" id="writing">
+  <p class="eyebrow">Writing</p>
+  <h2>Prose that reads as plain and specific</h2>
+  <p class="lede">Three prompts for business documents, everyday prose and project READMEs.</p>
+  ${listTable(pages.writing, '')}
 </section>
 
-<section class="band band-paper" id="writing">
-  <div class="band-in">
-    <h2>Writing</h2>
-    <p class="band-lede">Three prompts for prose that reads as plain and specific.</p>
-    <div class="rows">
-      ${pages.writing.map((p) => row(p, '')).join('\n      ')}
-    </div>
+<section class="sec" id="design">
+  <p class="eyebrow">Design</p>
+  <h2>Dashboards, style guides and advertising</h2>
+  <p class="lede">The two dashboard prompts come with a sample screen.</p>
+  <div class="cards cards-2">
+    ${[bd, ed].map((p) => `<a class="card" href="${p.slug}.html">
+      <img src="samples/${p.slug}.jpg" width="1440" height="900" loading="lazy" alt="${esc(p.image.alt)}">
+      <span class="card-name">${esc(p.name)}</span>
+      <span class="card-note">${useFor(p)}</span>
+    </a>`).join('\n    ')}
   </div>
+  ${listTable(restDesign, '')}
 </section>
 
-<section class="band band-ivory" id="design">
-  <div class="band-in">
-    <h2>Design</h2>
-    <p class="band-lede">Dashboards, style guides and advertising. The two dashboard prompts come with a sample screen.</p>
-    <div class="pair">
-      ${[bd, ed].map((p) => `<a class="proof proof-big" href="${p.slug}.html">
-        <img src="samples/${p.slug}.jpg" width="1440" height="900" loading="lazy" alt="${esc(p.image.alt)}">
-        <span class="proof-cap">${esc(p.name)}</span>
-        <span class="proof-use">${inline(p.use)}</span>
-      </a>`).join('\n      ')}
-    </div>
-    <div class="rows">
-      ${restDesign.map((p) => row(p, '')).join('\n      ')}
-    </div>
+<section class="sec" id="web-eras">
+  <p class="eyebrow">Web design by year</p>
+  <h2>${pages.eras.length} styles from 2006 to 2025</h2>
+  <p class="lede">Each prompt builds a page in the style of one year. Each image is the first screen of a page built from its prompt.</p>
+  <div class="cards">
+    ${pages.eras.map((p) => card(p, '', 'web-eras/')).join('\n    ')}
   </div>
+  <p class="more"><a href="web-eras/index.html">See each year with its reference sites</a></p>
 </section>
 
-<section class="band band-walnut" id="web-eras">
-  <div class="band-in">
-    <h2>Web design by year</h2>
-    <p class="band-lede">${pages.eras.length} prompts, each for a style that defined a year of the web from 2006 to 2025. Each image is the first screen of a page built from its prompt.</p>
-    <div class="proofs">
-      ${pages.eras.map((p) => proof(p, '', 'web-eras/')).join('\n      ')}
-    </div>
-    <p class="band-more"><a class="btn btn-line" href="web-eras/index.html">See the years with their reference sites</a></p>
+<section class="sec" id="visual-display">
+  <p class="eyebrow">Data graphics</p>
+  <h2>${pages.visual.length} prompts for charts, maps and tables</h2>
+  <p class="lede">Each one makes or checks a data graphic by the principles in Edward Tufte's book The Visual Display of Quantitative Information.</p>
+  <div class="cards">
+    ${pages.visual.map((p) => card(p, '', 'visual-display/')).join('\n    ')}
   </div>
-</section>
-
-<section class="band band-teal" id="visual-display">
-  <div class="band-in">
-    <h2>Data graphics</h2>
-    <p class="band-lede">${pages.visual.length} prompts that make or check a chart, a map or a table by the principles in Edward Tufte's book The Visual Display of Quantitative Information.</p>
-    <div class="proofs proofs-3">
-      ${pages.visual.map((p) => proof(p, '', 'visual-display/')).join('\n      ')}
-    </div>
-    <p class="band-more"><a class="btn btn-line" href="visual-display/index.html">See which prompt to start with</a></p>
-  </div>
+  <p class="more"><a href="visual-display/index.html">See which prompt to start with</a></p>
 </section>`;
   return shell({
     title: "Nate's Software Prompts",
     description: `${promptCount} writing and design prompts for Claude, ChatGPT or any other AI tool, with the work each one produces.`,
-    depth: 0, content, bodyClass: 'home',
+    depth: 0, content, active: 'overview', home: true,
   });
 }
 
 function promptPage(p, list) {
   const depth = p.folder ? 1 : 0;
-  const up = '../'.repeat(depth);
   const i = list.indexOf(p);
   const prev = list[i - 1];
   const next = list[i + 1];
   const file = `${p.folder ? `${p.folder}/` : ''}${p.slug}.md`;
   const copyLabel = p.isPrompt ? 'Copy the prompt' : 'Copy the guide';
-  const section = p.folder === 'web-eras' ? ['Web design by year', 'index.html']
-    : p.folder === 'visual-display' ? ['Data graphics', 'index.html']
-      : WRITING.includes(p.slug) ? ['Writing', 'index.html#writing'] : ['Design', 'index.html#design'];
-  const tone = p.folder === 'visual-display' ? 'head-teal' : 'head-walnut';
+  const section = p.folder === 'web-eras' ? ['web-eras', 'Web design by year', 'index.html']
+    : p.folder === 'visual-display' ? ['visual-display', 'Data graphics', 'index.html']
+      : WRITING.includes(p.slug) ? ['writing', 'Writing', 'index.html#writing'] : ['design', 'Design', 'index.html#design'];
+  const how = p.how.replace(/Copy everything below the line into your AI tool\.\s*/, 'Paste it into your AI tool. ').replace(/Copy everything below the line\.?/, 'Copy the prompt.');
   const content = `
-<section class="head ${tone}">
-  <div class="head-in">
-    <p class="crumb"><a href="${section[1]}">${section[0]}</a></p>
-    <h1>${p.year ? `<span class="year">${p.year}</span> ` : ''}${esc(p.name)}</h1>
-    ${p.use ? `<p class="head-use">${inline(p.use)}</p>` : ''}
-    <p class="head-acts">
-      <button class="btn btn-red" type="button" data-copy>${copyLabel}</button>
-      ${p.sample ? `<a class="btn btn-line" href="${p.sample}">Open the sample page</a>` : ''}
-      <a class="btn btn-line" href="${REPO}/blob/main/${file}" rel="noopener">View the file on GitHub</a>
-    </p>
-    ${p.how ? `<p class="head-how">${inline(p.how.replace(/Copy everything below the line into your AI tool\.\s*/, 'Paste it into your AI tool. ').replace(/Copy everything below the line\.?/, 'Copy the prompt.'))}</p>` : ''}
-  </div>
-</section>
+<header class="top">
+  <p class="eyebrow"><a href="${section[2]}">${section[1]}</a>${p.year ? `, ${p.year}` : ''}</p>
+  <h1>${esc(p.name)}</h1>
+  ${p.use ? `<p class="point">${inline(p.use)}</p>` : ''}
+  <p class="acts">
+    <button class="btn btn-main" type="button" data-copy>${copyLabel}</button>
+    ${p.sample ? `<a class="btn" href="${p.sample}">Open the sample page</a>` : ''}
+    <a class="btn" href="${REPO}/blob/main/${file}" rel="noopener">View the file on GitHub</a>
+  </p>
+  ${how ? `<p class="callout">${inline(how)}</p>` : ''}
+</header>
 ${p.image ? `<figure class="plate">
   ${p.sample ? `<a href="${p.sample}">` : ''}<img src="${p.image.src}" width="1440" height="900" alt="${esc(p.image.alt)}">${p.sample ? '</a>' : ''}
   <figcaption>${esc(p.image.alt)}. Every name and number in it is invented.</figcaption>
 </figure>` : ''}
-<article class="memo${p.image ? '' : ' memo-up'}">
-  <dl class="memo-head">
-    <div><dt>To:</dt><dd>Your AI tool</dd></div>
-    <div><dt>From:</dt><dd>Nate's Software</dd></div>
-    <div><dt>Re:</dt><dd>${esc(p.title)}</dd></div>
-  </dl>
-  ${p.extra.length ? `<div class="memo-note">${render(p.extra.join('\n\n'))}</div>` : ''}
+<section class="sec sec-read">
+  <p class="eyebrow">${p.isPrompt ? 'The prompt' : 'The guide'}</p>
+  ${p.extra.length ? `<div class="note">${render(p.extra.join('\n\n'))}</div>` : ''}
   <div class="prose">
 ${render(p.body)}
   </div>
-  <p class="memo-end"><button class="btn btn-red" type="button" data-copy>${copyLabel}</button></p>
+  <p class="acts acts-end"><button class="btn btn-main" type="button" data-copy>${copyLabel}</button></p>
   <textarea id="raw" hidden>${esc(p.body)}</textarea>
-</article>
+</section>
 <nav class="turn" aria-label="More prompts">
-  ${prev ? `<a class="turn-prev" href="${prev.slug}.html"><span>Before</span>${prev.year ? `${prev.year} ` : ''}${esc(prev.name)}</a>` : '<span></span>'}
+  ${prev ? `<a href="${prev.slug}.html"><span>Before</span>${prev.year ? `${prev.year} ` : ''}${esc(prev.name)}</a>` : '<span></span>'}
   ${next ? `<a class="turn-next" href="${next.slug}.html"><span>Next</span>${next.year ? `${next.year} ` : ''}${esc(next.name)}</a>` : '<span></span>'}
 </nav>`;
-  return shell({ title: `${p.title} | Nate's Software Prompts`, description: p.use.replace(/[`*]/g, ''), depth, content, bodyClass: 'sheet' });
+  return shell({ title: `${p.title} | Nate's Software Prompts`, description: p.use.replace(/[`*]/g, ''), depth, content, active: section[0] });
 }
 
-// A folder page: its proofs, then the reference parts of the folder's README.
-function folderPage(folder, heading, lede, list, tone, keep) {
+// A folder page: its cards, then the reference parts of the folder's README.
+function folderPage(folder, heading, lede, list, keep) {
   const readme = readFileSync(join(root, folder, 'README.md'), 'utf8');
   const parts = readme.split(/\n(?=## )/).filter((part) => keep.some((k) => part.startsWith(`## ${k}`)));
   const content = `
-<section class="head head-flat ${tone}">
-  <div class="head-in">
-    <p class="crumb"><a href="../index.html">All prompts</a></p>
-    <h1>${heading}</h1>
-    <p class="head-use">${lede}</p>
+<header class="top">
+  <p class="eyebrow"><a href="../index.html">All prompts</a></p>
+  <h1>${heading}</h1>
+  <p class="point">${lede}</p>
+</header>
+<section class="sec sec-first">
+  <div class="cards">
+    ${list.map((p) => card(p, '../', '')).join('\n    ')}
   </div>
 </section>
-<section class="band ${tone === 'head-teal' ? 'band-teal' : 'band-walnut'} band-flush">
-  <div class="band-in">
-    <div class="proofs${folder === 'visual-display' ? ' proofs-3' : ''}">
-      ${list.map((p) => proof(p, '../', '')).join('\n      ')}
-    </div>
-  </div>
-</section>
-<article class="memo memo-wide memo-plain">
-  <div class="prose">
+<section class="sec">
+  <div class="prose prose-wide">
 ${render(parts.join('\n'))}
   </div>
-</article>`;
-  return shell({ title: `${heading} | Nate's Software Prompts`, description: lede.replace(/<[^>]+>/g, ''), depth: 1, content, bodyClass: 'sheet' });
+</section>`;
+  return shell({ title: `${heading} | Nate's Software Prompts`, description: lede, depth: 1, content, active: folder });
 }
 
 // ---------------------------------------------------------------- write
@@ -317,13 +309,13 @@ for (const p of pages.design) writeFileSync(join(dist, `${p.slug}.html`), prompt
 for (const p of pages.eras) writeFileSync(join(dist, 'web-eras', `${p.slug}.html`), promptPage(p, pages.eras));
 for (const p of pages.visual) writeFileSync(join(dist, 'visual-display', `${p.slug}.html`), promptPage(p, pages.visual));
 writeFileSync(join(dist, 'web-eras', 'index.html'), folderPage('web-eras', 'Web design by year',
-  `${pages.eras.length} prompts that each build a web page in the style of one year, from 2006 to 2025.`, pages.eras, 'head-walnut', ['Prompts', 'Notes']));
+  `${pages.eras.length} prompts that each build a web page in the style of one year, from 2006 to 2025.`, pages.eras, ['Prompts', 'Notes']));
 writeFileSync(join(dist, 'visual-display', 'index.html'), folderPage('visual-display', 'Data graphics',
   `${pages.visual.length} prompts that make or check a data graphic by the principles in Edward Tufte's book The Visual Display of Quantitative Information.`,
-  pages.visual, 'head-teal', ['Which one to use', 'Prompts', 'Notes']));
+  pages.visual, ['Which one to use', 'Prompts', 'Notes']));
 writeFileSync(join(dist, '404.html'), shell({
-  title: "Page not found | Nate's Software Prompts", description: 'This page does not exist.', depth: 0, bodyClass: 'sheet',
-  content: `<section class="head head-walnut"><div class="head-in"><h1>This page does not exist.</h1><p class="head-use">The prompt may have been renamed.</p><p class="head-acts"><a class="btn btn-red" href="/">See all the prompts</a></p></div></section>`,
-}));
+  title: "Page not found | Nate's Software Prompts", description: 'This page does not exist.', depth: 0,
+  content: `<header class="top"><p class="eyebrow">Not found</p><h1>This page does not exist</h1><p class="point">The prompt may have been renamed.</p><p class="acts"><a class="btn btn-main" href="/">See all the prompts</a></p></header>`,
+}).replace(/(href|src)="(assets\/|index\.html|web-eras\/|visual-display\/)/g, '$1="/$2'));
 
 console.log(`${promptCount} prompts, ${readdirSync(dist, { recursive: true }).length} files in site/dist`);
