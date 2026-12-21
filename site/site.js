@@ -23,20 +23,19 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   });
 }
 
-// On the home page, mark the sidebar link of the section in view.
-if (document.body.hasAttribute('data-home') && 'IntersectionObserver' in window) {
-  const links = new Map([...document.querySelectorAll('[data-nav]')].map((a) => [a.dataset.nav, a]));
-  const mark = (key) => {
-    for (const [name, a] of links) a.toggleAttribute('aria-current', name === key);
+// On the home page, mark the sidebar link of the section that has reached the top of the window.
+if (document.body.hasAttribute('data-home')) {
+  const links = [...document.querySelectorAll('[data-nav]')];
+  const sections = ['writing', 'design', 'web-eras', 'visual-display'].map((id) => document.getElementById(id));
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const reached = sections.filter((section) => section.getBoundingClientRect().top <= 140).pop();
+    const key = reached ? reached.id : 'overview';
+    for (const a of links) a.toggleAttribute('aria-current', a.dataset.nav === key);
   };
-  const seen = new Set();
-  const watch = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) seen.add(entry.target.id);
-      else seen.delete(entry.target.id);
-    }
-    const order = ['writing', 'design', 'web-eras', 'visual-display'];
-    mark(order.find((id) => seen.has(id)) || 'overview');
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  for (const id of ['writing', 'design', 'web-eras', 'visual-display']) watch.observe(document.getElementById(id));
+  addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(mark); }
+  }, { passive: true });
+  mark();
 }
