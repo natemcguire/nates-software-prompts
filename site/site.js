@@ -26,7 +26,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 // On the home page, mark the sidebar link of the section that has reached the top of the window.
 if (document.body.hasAttribute('data-home')) {
   const links = [...document.querySelectorAll('[data-nav]')];
-  const sections = ['writing', 'design', 'web-eras', 'visual-display'].map((id) => document.getElementById(id));
+  const sections = ['writing', 'design', 'software', 'web-eras', 'visual-display'].map((id) => document.getElementById(id));
   let queued = false;
   const mark = () => {
     queued = false;

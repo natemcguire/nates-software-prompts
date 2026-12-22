@@ -15,6 +15,7 @@ const REPO = 'https://github.com/natemcguire/nates-software-prompts';
 
 const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing'];
 const DESIGN = ['business-dashboard', 'enterprise-dashboard', 'creative-advertising', 'visual-style-guide', 'style-guide-example'];
+const SOFTWARE = ['web-application-setup'];
 const VISUAL = ['graphical-excellence', 'graphical-integrity', 'data-ink', 'chart-critique', 'time-series',
   'relational-graphics', 'data-maps', 'small-multiples', 'tables', 'words-and-graphics', 'sparklines'];
 const ERAS = readdirSync(join(root, 'web-eras')).filter((f) => /^\d{4}-.*\.md$/.test(f)).map((f) => f.slice(0, -3)).sort();
@@ -62,10 +63,11 @@ function load(folder, slug) {
 const pages = {
   writing: WRITING.map((s) => load('', s)),
   design: DESIGN.map((s) => load('', s)),
+  software: SOFTWARE.map((s) => load('', s)),
   eras: ERAS.map((s) => load('web-eras', s)),
   visual: VISUAL.map((s) => load('visual-display', s)),
 };
-const promptCount = [...pages.writing, ...pages.design, ...pages.eras, ...pages.visual].filter((p) => p.isPrompt).length;
+const promptCount = [...pages.writing, ...pages.design, ...pages.software, ...pages.eras, ...pages.visual].filter((p) => p.isPrompt).length;
 
 // ---------------------------------------------------------------- templates
 // The look follows business-dashboard.md: white page, thin left sidebar, light headings, hairlines.
@@ -73,6 +75,7 @@ const NAV = [
   ['overview', 'Overview', 'index.html'],
   ['writing', 'Writing', 'index.html#writing'],
   ['design', 'Design', 'index.html#design'],
+  ['software', 'Software', 'index.html#software'],
   ['web-eras', 'Web design by year', 'web-eras/index.html'],
   ['visual-display', 'Data graphics', 'visual-display/index.html'],
 ];
@@ -152,7 +155,7 @@ function home() {
   const content = `
 <header class="top">
   <p class="eyebrow">Prompt library</p>
-  <h1>Prompts for writing and design</h1>
+  <h1>Prompts for writing, design and software</h1>
   <p class="point">${promptCount} prompts for Claude, ChatGPT or any other AI tool. Open one, copy it, paste it in and fill in the brief. ${samples} of them come with a sample of the work they produce.</p>
   <div class="stats">
     <div><span class="stat-label">Prompts</span><span class="stat-value">${promptCount}</span><span class="stat-note">Markdown files</span></div>
@@ -183,6 +186,13 @@ function home() {
   ${listTable(restDesign, '')}
 </section>
 
+<section class="sec" id="software">
+  <p class="eyebrow">Software</p>
+  <h2>How a web application is set up</h2>
+  <p class="lede">For a coding agent that starts or repairs a multi-user application.</p>
+  ${listTable(pages.software, '')}
+</section>
+
 <section class="sec" id="web-eras">
   <p class="eyebrow">Web design by year</p>
   <h2>${pages.eras.length} styles from 2006 to 2025</h2>
@@ -204,7 +214,7 @@ function home() {
 </section>`;
   return shell({
     title: "Nate's Software Prompts",
-    description: `${promptCount} writing and design prompts for Claude, ChatGPT or any other AI tool, with the work each one produces.`,
+    description: `${promptCount} writing, design and software prompts for Claude, ChatGPT or any other AI tool, with the work each one produces.`,
     depth: 0, content, active: 'overview', home: true,
   });
 }
@@ -218,7 +228,8 @@ function promptPage(p, list) {
   const copyLabel = p.isPrompt ? 'Copy the prompt' : 'Copy the guide';
   const section = p.folder === 'web-eras' ? ['web-eras', 'Web design by year', 'index.html']
     : p.folder === 'visual-display' ? ['visual-display', 'Data graphics', 'index.html']
-      : WRITING.includes(p.slug) ? ['writing', 'Writing', 'index.html#writing'] : ['design', 'Design', 'index.html#design'];
+      : WRITING.includes(p.slug) ? ['writing', 'Writing', 'index.html#writing']
+        : SOFTWARE.includes(p.slug) ? ['software', 'Software', 'index.html#software'] : ['design', 'Design', 'index.html#design'];
   const how = p.how.replace(/Copy everything below the line into your AI tool\.\s*/, 'Paste it into your AI tool. ').replace(/Copy everything below the line\.?/, 'Copy the prompt.');
   const content = `
 <header class="top">
@@ -306,6 +317,7 @@ for (const p of [...pages.design, ...pages.eras, ...pages.visual]) {
 writeFileSync(join(dist, 'index.html'), home());
 for (const p of pages.writing) writeFileSync(join(dist, `${p.slug}.html`), promptPage(p, pages.writing));
 for (const p of pages.design) writeFileSync(join(dist, `${p.slug}.html`), promptPage(p, pages.design));
+for (const p of pages.software) writeFileSync(join(dist, `${p.slug}.html`), promptPage(p, pages.software));
 for (const p of pages.eras) writeFileSync(join(dist, 'web-eras', `${p.slug}.html`), promptPage(p, pages.eras));
 for (const p of pages.visual) writeFileSync(join(dist, 'visual-display', `${p.slug}.html`), promptPage(p, pages.visual));
 writeFileSync(join(dist, 'web-eras', 'index.html'), folderPage('web-eras', 'Web design by year',

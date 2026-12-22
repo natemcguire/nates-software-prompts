@@ -1,6 +1,6 @@
 # nates-software-prompts
 
-Writing and design prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste. Browse them with their samples at https://nates-software-prompts.pages.dev/.
+Writing, design and software prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste. Browse them with their samples at https://nates-software-prompts.pages.dev/.
 
 ```
 git clone https://github.com/natemcguire/nates-software-prompts.git
@@ -17,6 +17,7 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
 | [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, editorial, restrained color |
 | [enterprise-dashboard.md](enterprise-dashboard.md) | Dashboards inside business software: alerts, key measures, bullet graphs, work tables, filters, roles and page states |
+| [web-application-setup.md](web-application-setup.md) | Starting or repairing a multi-user web application: user tables, roles, internal and external users, data per client and routes |
 | [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: Red Antler circa 2017, Mad Men, award-winning |
 | [visual-style-guide.md](visual-style-guide.md) | Style guides: text styles, color, layout and charts for documents, decks and dashboards |
 | [style-guide-example.md](style-guide-example.md) | A finished style guide made with visual-style-guide.md: type, color, layout, charts and tables, with sources |
