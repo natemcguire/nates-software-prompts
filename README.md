@@ -15,6 +15,7 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [business-writing.md](business-writing.md) | Proposals, statements of work, memos and reports |
 | [anti-slop-writing.md](anti-slop-writing.md) | Writing or editing prose so it reads as plain and specific |
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
+| [business-ux-writing.md](business-ux-writing.md) | The words in business software: page titles, navigation, buttons, labels, info tooltips, status words, errors and empty states |
 | [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, editorial, restrained color |
 | [enterprise-dashboard.md](enterprise-dashboard.md) | Dashboards inside business software: alerts, key measures, bullet graphs, work tables, filters, roles and page states |
 | [web-application-setup.md](web-application-setup.md) | Starting or repairing a multi-user web application: user tables, roles, internal and external users, data per client and routes |
