@@ -17,13 +17,40 @@ Each rule names its source in brackets:
 | [GOV.UK] | GOV.UK Design System and the GOV.UK content style guide |
 | [Ours] | Our own decision, where the four references are silent or our readers differ. Most [Ours] values come from our proposal design. |
 
+## Two densities
+
+A page is one of two kinds. Do not build something in between.
+
+| | Dashboard | Proposal, report or deck |
+|---|---|---|
+| Job | Read it fast and act | Read it once, in order |
+| H1 | 30 / 1.2, weight 500 (26 on phones) | 58 / 61, weight 360 (40 on phones) |
+| H2 | 22 / 1.25, weight 500 (20 on phones) | 32 to 46 / 1.12, weight 360 (32 on phones) |
+| H3 | 16.5, weight 550 | 19, weight 550 |
+| Intro and lede | 16 to 16.5 | 19 to 20 |
+| Above an H2 | 28 (22 on phones) | 104 (48 on phones) |
+| Big figure | 30, weight 400 (26 on phones) | 40, weight 350 (30 on phones) |
+| Table cell padding | 8 | 13 |
+| Page width | 1320 | 1180 or less |
+
+The sizes in the rest of this guide are the proposal's. Where this table differs, a dashboard follows the table. A page that people open every day is a dashboard. A page that is read once is a proposal [Ours].
+
+### Lists and to-do lists on a dashboard
+
+- A list is rows with 1px rules. Never a card for each item.
+- On a computer a row uses the whole width. The action and its detail are on the left. Who, amount, source or the answer buttons have their own columns on the right, in the same place on every row.
+- On a phone a row is one column. The facts go on one line under the action, the amount first. Answer buttons go across the width and are 44px tall or more.
+- The action is the heaviest text in the row. The detail is soft gray under it.
+- A finished item is struck through and shorter than an open one. Its long text is closed.
+- The first item shows on the first screen, on a phone too.
+
 ## Quick reference
 
 | Area | Rule |
 |---|---|
 | Type | Hanken Grotesk, weights 300 to 600, for everything. Fallback `-apple-system, "Segoe UI", sans-serif`. Tabular figures everywhere. |
-| Scale | H1 58/61 360 · H2 32 to 46/1.12 360 · H3 19/26 550 · lede 19/29 400 · intro 20/31 400 · body 16.5/26 400 · table 14.5/21 · caption 13 to 15 · minimum 13 |
-| Phones | H1 40 · H2 32 · H3 19 · body 16 · lede 17.5 |
+| Scale, proposals | H1 58/61 360 · H2 32 to 46/1.12 360 · H3 19/26 550 · lede 19/29 400 · intro 20/31 400 · body 16.5/26 400 · table 14.5/21 · caption 13 to 15 · minimum 13 |
+| Phones, proposals | H1 40 · H2 32 · H3 19 · body 16 · lede 17.5 |
 | Case | Sentence case for every heading, title, label and button. No block capitals. |
 | Emphasis | Headings and big figures are light (330 to 360). Bold (600) marks the one or two key facts in a paragraph. No italics. Underline only on links. |
 | Ink | Ink `#1E1E2A` · mid `#484A66` · soft `#5C5D70` · faint `#6B6C80`. Every text color is 4.5:1 or more on white. |
@@ -35,7 +62,7 @@ Each rule names its source in brackets:
 | Focus | A chart with one point gets the accent on that series and gray on the rest. |
 | Stat box | 1px `#E3E3EC` border, 16px corners, equal columns with 1px dividers. Label on top in soft gray, figure 40px weight 350 under it, all figures on one line. |
 | Boxes | Charts sit in the same 1px, 16px-corner box. Callouts are tint boxes with 14px corners, no rule. |
-| Spacing | 4, 8, 12, 16, 24, 32, 40, 48, 72, 104 px. 72 above an H2 on the dashboard, 104 in proposals. |
+| Spacing | 4, 8, 12, 16, 24, 32, 40, 48, 72, 104 px. 28 above an H2 on a dashboard, 104 in proposals. |
 | Tables | 1px `#E3E3EC` row rules, no vertical rules, no stripes. Header 14 to 15px regular soft gray. Total row weight 600 with a 1px ink rule above. |
 | Access | Text 4.5:1, chart marks under 3:1 get labels and a table view. Never color alone. Alt text on every image. |
 
@@ -169,7 +196,7 @@ What the WARN means for us: a chart that uses orange, aqua or yellow also shows 
 | 06 | 32 | Inside a chart box |
 | 07 | 40 | Above an H3 |
 | 08 | 48 | Page top |
-| 09 | 72 | Above an H2 on the dashboard |
+| 09 | 72 | Between large blocks in a proposal |
 | 10 | 104 | Above an H2 in a proposal |
 
 Source: [Carbon] spacing scale, stretched at the top end to the proposal's 72 and 104 [Ours].
@@ -335,7 +362,7 @@ When more than 4 series would share one chart, draw one small chart per series o
 
 ## Changes this guide made to our dashboards
 
-1. Every page now uses the proposal look: Hanken Grotesk, light headings (360) and light figures (350), ink `#1E1E2A`, accent `#4C5FE0` [Ours].
+1. Every page now uses one look: Hanken Grotesk, ink `#1E1E2A`, accent `#4C5FE0`. Proposals keep light headings (360) and white space. Dashboards are tighter, with smaller headings (500) [Ours].
 2. Headline figures sit in one bordered stat box with equal columns, labels on top and figures on a shared line [Ours].
 3. Charts sit in bordered boxes. Their titles state the finding, with the topic and series names on one line under it [Knaflic].
 4. Charts with one point show that series in blue and the rest in gray [Knaflic].

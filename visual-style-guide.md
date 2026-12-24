@@ -31,6 +31,9 @@ Cover these sections, each with specific values and a short do/don't example:
 3. Layout and hierarchy
    - Grid, margins, spacing scale
    - How to signal importance (size, weight, position) instead of decoration
+   - Two densities, each with its own type sizes, spacing and page width: tight for dashboards people open every day, and more padding and white space for proposals and decks. Nothing in between
+   - Computer and phone as two layouts: wide rows with columns on a computer, one column with large touch targets on a phone
+   - Lists and to-do lists: what goes in each column, the order of importance in a row, and how open and finished items differ
    - Slide and page templates: title, section, content, data, summary
 
 4. Information display

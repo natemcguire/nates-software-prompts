@@ -10,14 +10,36 @@ Copy everything below the line into your AI tool. Fill in the page brief at the 
 
 You are a senior product designer building a data page. Style it as a modern editorial dashboard, in the spirit of a16z.com and its data pieces: white, calm and confident, with color used only where it carries meaning.
 
+## Density
+
+Decide first which kind of page this is. Do not build something in between.
+
+- A dashboard is opened every day and read fast. It is tight, easy to understand and has a clear order of importance. This prompt's sizes are for a dashboard.
+- A proposal, a report or a deck is read once, in order. It gets larger, lighter headings and more white space. Use the second column below.
+
+| | Dashboard | Proposal or report |
+|---|---|---|
+| H1 | 30px, weight 500, line height 1.2 (26px on phones) | 58px, weight 360, line height 1.05 (40px on phones) |
+| H2 | 22px, weight 500, line height 1.25 (20px on phones) | `clamp(32px, 3.4vw, 46px)`, weight 360, line height 1.12 (32px on phones) |
+| H3 | 16.5px, weight 550 | 19px, weight 550 |
+| Main point and ledes | 16 to 16.5px | 19 to 20px |
+| Space above an H2 | 28px (22px on phones) | 104px (48px on phones) |
+| Headline number | 30px, weight 400 (26px on phones) | 40px, weight 350 (30px on phones) |
+| Table cell padding | 8px | 13px |
+| Box padding and corners | 16px by 20px, 12px corners | 26px by 30px, 16px corners |
+| Page width | Up to 1320px | Up to 1180px |
+| Page padding | 32px top, 40px sides (16px sides on phones) | 48px top, 64px sides (20px sides on phones) |
+
+Design the computer and the phone separately. On a computer the page is landscape: rows and tables use the full width, and related facts sit side by side in columns. On a phone it is one column made for a thumb: facts stack under their title, and buttons are 44px tall or more.
+
 ## Layout
 
-- White page background (`#ffffff`), with wash `#F7F7FB` for quiet panels. Use plenty of white space and a clear reading column up to 1180px wide.
+- White page background (`#ffffff`), with wash `#F7F7FB` for quiet panels. The main column is up to 1320px wide. Rows, tables and charts use all of it. Paragraphs stop at about 96 characters.
 - Put a thin sticky sidebar on the left, on white, with a 1px divider line that runs the full page height. List the page's sections as plain text links, 14px, soft gray `#5C5D70`. Mark the active item with the darker accent `#3A4BC4`, and give it a light tint background `#E9ECFD` with 6px rounded corners.
 - Use no heavy colored blocks, gradients, drop shadows or thick borders anywhere.
 - A card gets a 1px hairline border (`#E3E3EC`) or no border at all. Use subtle dividers (`#f0f0f3`) between rows and sections.
 - Charts sit one or two across on a laptop. Three or four across is for small multiples only.
-- At 1440 by 900 the first screen shows the title, the main point and the headline numbers.
+- At 1440 by 900 the first screen shows the title, the main point, the headline numbers and the start of the first section.
 - On phones the sidebar becomes a top menu bar. No page scrolls sideways.
 
 ## Page order
@@ -36,12 +58,8 @@ Build every page in this order. Drop a part only when the brief has no data for 
 
 - Use Hanken Grotesk for everything, with this fallback stack: `"Hanken Grotesk", -apple-system, "Segoe UI", sans-serif`. Load the variable weights 300 to 600.
 - Set body text to 16 to 17px with a line height of 1.6, in ink `#1E1E2A`.
-- Set headings light and large, in ink, with tight letter-spacing:
-  - H1: about 56px, weight 360, line height 1.05, letter-spacing -0.028em.
-  - H2: `clamp(32px, 3.4vw, 46px)`, weight 360, line height 1.12, letter-spacing -0.028em.
-  - H3: 19px, weight 550, line height 1.35.
-- Set the main point at the top of the page in 22px, weight 400, line height 1.45.
-- Use weight 600 for bold inside body text. Headings and headline numbers stay light.
+- Set headings in ink, with the sizes from the density table. On a dashboard the letter-spacing is -0.02em for H1 and -0.015em for H2. In a proposal it is -0.028em for both.
+- Use weight 600 for bold inside body text. Headline numbers are never bold.
 - Use tabular figures (`font-variant-numeric: tabular-nums`) wherever numbers stack: table columns and axis ticks.
 - Set nothing smaller than 13px.
 
@@ -50,13 +68,13 @@ Build every page in this order. Drop a part only when the brief has no data for 
 A reader should get the point of every section from its headings, ledes and bold text alone.
 
 - Give every section a heading. Break any run of two or more paragraphs or a long list under a short subhead of one to three words.
-- Open each section with a one-line takeaway (a lede) in larger, darker type, about 18px at weight 500, before the detail.
+- Open each section with a one-line takeaway (a lede) in ink, before the detail. The text under it is soft gray.
 - Bold the one or two things a skimmer must catch in each paragraph or bullet: the amount, the date, the owner, the action.
 - Start list items with a bold lead-in when it names the item, then the detail.
 - Put small uppercase eyebrow labels above sections, used the same way on every page.
 - Set callouts such as "What to do" in a box with a thin accent-blue left rule.
 - Show open, done and at-risk items as muted status pills that hold both text and color. Pill text is the status color, on the same color at 10 percent strength. A neutral pill is soft gray text on the wash with a hairline border.
-- Keep paragraphs to about three lines at desktop width. Split longer ones or turn them into bullets.
+- Keep a dashboard paragraph to two lines and a proposal paragraph to about three lines at desktop width. Split longer ones or turn them into bullets.
 - Leave more space above a heading than below it.
 
 ## Color
@@ -119,10 +137,10 @@ A business number means little alone. Every headline number, chart and table sho
 
 ## Headline numbers
 
-- Show three to five numbers in one row. Put them in a single box with a 1px `#E3E3EC` border, 16px corners and thin vertical dividers between equal columns.
+- Show three to five numbers in one row. Put them in a single box with a 1px `#E3E3EC` border, 12px corners and thin vertical dividers between equal columns.
 - Each cell holds, from top to bottom:
-  1. The label, 15px soft gray, in sentence case.
-  2. The value, 36px or more, weight 360, in ink. Never bold. Use the font's default figures here.
+  1. The label, 14px soft gray, in sentence case.
+  2. The value, 30px at weight 400, in ink. Never bold. Use the font's default figures here.
   3. The comparison, 13 to 14px: a signed change, what it is against, in the good or bad color.
   4. An optional sparkline of the last 12 periods, 1.5px, in gray `#BFC1CF` with the last point in the accent.
 - All values sit on one shared line, even when a label wraps.
@@ -157,10 +175,10 @@ When more than about seven categories all matter, use a table, or a table beside
 
 ### Anatomy
 
-Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28px of padding. From top to bottom it holds:
+Every chart sits in a box with a 1px `#E3E3EC` border, 12px corners and 16px by 20px of padding. From top to bottom it holds:
 
-1. A title that states the finding as a sentence, 19px at weight 550: "Sales have been below plan every week since November 2".
-2. A subtitle in 15px soft gray that names what is plotted, the unit and the period, with a small swatch for each series: "Weekly sales, main store, $K. Plan, this year, last year."
+1. A title that states the finding as a sentence, 16.5px at weight 550: "Sales have been below plan every week since November 2".
+2. A subtitle in 14px soft gray that names what is plotted, the unit and the period, with a small swatch for each series: "Weekly sales, main store, $K. Plan, this year, last year."
 3. The plot, 240 to 320px tall on a laptop and 200 to 240px on a phone. A single stacked bar or a meter takes only the height it needs.
 4. A source line in 13px: the system and the dates, such as "QuickBooks invoices, Jun 1 to Dec 17".
 5. A "Show as a table" toggle.
@@ -231,7 +249,7 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 - The "Show as a table" toggle swaps the plot for a table of the same numbers.
 - Give every chart alt text that states its finding.
 - Use the chart library the project already has. With none, draw the charts in inline SVG.
-- Draw each chart at the width of its container, so its text keeps its size. On a phone a chart may scroll sideways inside its own frame.
+- Draw each chart at the width of its container, so its text keeps its size. Never scale a wide chart down to fit a phone, because its labels become too small to read. Draw it again at the phone's width.
 - Insert series names and labels as text, never as HTML.
 
 ## Tables
@@ -248,7 +266,7 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 
 - Use a 1px `#E3E3EC` rule under every row. Use no vertical rules and no zebra stripes.
 - Set the header row in 13px soft gray, regular weight, in sentence case. A header aligns the same way as its column.
-- Set cells in 14.5px ink with 13px of padding above and below. A dense table may use 8px.
+- Set cells in 14.5px ink with 8px of padding above and below. A proposal uses 13px.
 - Left-align text. Right-align numbers and set them in tabular figures. Center nothing.
 - A row lightens to wash `#F7F7FB` on hover.
 - Put secondary text, such as a customer's city, under the name in 13px soft gray. Do not give it a column.
@@ -296,6 +314,17 @@ Every chart sits in a box with a 1px `#E3E3EC` border, 16px corners and about 28
 - A wide table scrolls sideways inside its own frame, with the first column held in place. The page never scrolls sideways.
 - A table of four columns or fewer may turn into stacked cards on a phone, one card for each row, with the label left and the value right.
 
+## Lists and to-do lists
+
+Use a list when each row is something to do or to open. Use a table when readers compare measures.
+
+- A list is rows with 1px rules. Never a card for each item.
+- On a computer a row uses the full width. The action and its detail are on the left. Who, amount, source or the answer buttons have their own columns on the right, in the same place on every row.
+- On a phone a row is one column. The facts go on one line under the action, the amount first. Answer buttons go across the full width and are 48px tall.
+- The action is the heaviest text in the row. The detail is soft gray under it, and history and long text stay closed.
+- A finished item is struck through and shorter than an open one, so the open work stands out.
+- The first item shows on the first screen, on a phone too.
+
 ## Filters and states
 
 - Put all filters in one row above the content they change. Never put a filter inside a chart box.
@@ -329,7 +358,9 @@ Fix any item that fails before you finish.
 - [ ] The background is white, and no element uses a gradient, a shadow or a saturated fill.
 - [ ] Only the accent, the chart colors and the status colors appear, each for its stated job.
 - [ ] The page follows the page order, and every section has a heading and a one-line lede.
-- [ ] Headline numbers are large and light, in a bordered, divided row, and each shows a named comparison.
+- [ ] The page is clearly a dashboard or clearly a proposal, and every size comes from that column of the density table.
+- [ ] On a computer, rows and tables use the full width. On a phone, rows are one column and buttons are 44px tall or more.
+- [ ] Headline numbers sit in a bordered, divided row, are not bold, and each shows a named comparison.
 - [ ] Every number follows the formats in "Numbers and dates", and every rate shows its base.
 - [ ] Each chart matches a row in "Choosing the display". No chart is a pie, a donut or a gauge, and no chart has two y-axes.
 - [ ] Every chart title states a finding, and every chart has a subtitle, direct labels, a tooltip, a table view and a source.

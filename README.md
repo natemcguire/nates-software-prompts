@@ -16,11 +16,12 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 | [anti-slop-writing.md](anti-slop-writing.md) | Writing or editing prose so it reads as plain and specific |
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
 | [business-ux-writing.md](business-ux-writing.md) | The words in business software: page titles, navigation, buttons, labels, info tooltips, status words, errors and empty states |
-| [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, editorial, restrained color |
+| [business-dashboard.md](business-dashboard.md) | Business dashboards and data pages: white, tight and easy to scan, restrained color, with separate sizes for proposals |
 | [enterprise-dashboard.md](enterprise-dashboard.md) | Dashboards inside business software: alerts, key measures, bullet graphs, work tables, filters, roles and page states |
 | [web-application-setup.md](web-application-setup.md) | Starting or repairing a multi-user web application: user tables, roles, internal and external users, data per client and routes |
 | [creative-advertising.md](creative-advertising.md) | Ads, campaigns, landing pages and brand creative: Red Antler circa 2017, Mad Men, award-winning |
 | [visual-style-guide.md](visual-style-guide.md) | Style guides: text styles, color, layout and charts for documents, decks and dashboards |
+| [the-list.md](the-list.md) | Lists and to-do lists: wide rows with columns on a computer, one column with large buttons on a phone. Style only |
 | [style-guide-example.md](style-guide-example.md) | A finished style guide made with visual-style-guide.md: type, color, layout, charts and tables, with sources |
 | [web-eras/](web-eras/README.md) | Web pages in the style of one year, 2006 to 2025: 30 prompts, each with the year's cultural moments and the sites people copied |
 | [visual-display/](visual-display/README.md) | Data graphics by the principles in Edward Tufte's The Visual Display of Quantitative Information: 11 prompts for integrity, data-ink, time-series, maps, small multiples, tables and sparklines |

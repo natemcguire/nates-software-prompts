@@ -14,7 +14,7 @@ const dist = join(here, 'dist');
 const REPO = 'https://github.com/natemcguire/nates-software-prompts';
 
 const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing', 'business-ux-writing'];
-const DESIGN = ['business-dashboard', 'enterprise-dashboard', 'creative-advertising', 'visual-style-guide', 'style-guide-example'];
+const DESIGN = ['business-dashboard', 'enterprise-dashboard', 'the-list', 'creative-advertising', 'visual-style-guide', 'style-guide-example'];
 const SOFTWARE = ['web-application-setup'];
 const VISUAL = ['graphical-excellence', 'graphical-integrity', 'data-ink', 'chart-critique', 'time-series',
   'relational-graphics', 'data-maps', 'small-multiples', 'tables', 'words-and-graphics', 'sparklines'];
@@ -70,7 +70,7 @@ const pages = {
 const promptCount = [...pages.writing, ...pages.design, ...pages.software, ...pages.eras, ...pages.visual].filter((p) => p.isPrompt).length;
 
 // ---------------------------------------------------------------- templates
-// The look follows business-dashboard.md: white page, thin left sidebar, light headings, hairlines.
+// The look follows business-dashboard.md: white page, thin left sidebar, hairlines. It keeps the larger light headings.
 const NAV = [
   ['overview', 'Overview', 'index.html'],
   ['writing', 'Writing', 'index.html#writing'],
