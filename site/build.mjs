@@ -13,7 +13,7 @@ const root = join(here, '..');
 const dist = join(here, 'dist');
 const REPO = 'https://github.com/natemcguire/nates-software-prompts';
 
-const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing', 'business-ux-writing'];
+const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing', 'business-ux-writing', 'slack-prompt'];
 const DESIGN = ['business-dashboard', 'enterprise-dashboard', 'the-list', 'creative-advertising', 'visual-style-guide', 'style-guide-example'];
 const SOFTWARE = ['web-application-setup'];
 const VISUAL = ['graphical-excellence', 'graphical-integrity', 'data-ink', 'chart-critique', 'time-series',
@@ -38,7 +38,11 @@ function load(folder, slug) {
   const text = readFileSync(join(root, folder, `${slug}.md`), 'utf8');
   const cut = text.indexOf('\n---\n');
   const head = cut === -1 ? text : text.slice(0, cut);
-  const body = cut === -1 ? text.slice(text.indexOf('\n') + 1).trim() : text.slice(cut + 5).trim();
+  let body = cut === -1 ? text.slice(text.indexOf('\n') + 1).trim() : text.slice(cut + 5).trim();
+  // A prompt kept whole in one code block is plain text: the page shows it as written and the button copies the text without the fence.
+  const fenced = body.match(/^(`{3,}|~{3,})[^\n]*\n([\s\S]*)\n\1$/);
+  const plain = Boolean(fenced) && !fenced[2].split('\n').some((line) => line.startsWith(fenced[1]));
+  if (plain) body = fenced[2];
   const blocks = head.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const fullTitle = blocks.shift().replace(/^#\s+/, '');
   const title = fullTitle.replace(/\s+Prompt$/, '');
@@ -57,7 +61,7 @@ function load(folder, slug) {
   const name = year ? title.replace(/^\d{4}\s+/, '') : title;
   const sample = existsSync(join(root, folder, 'samples', `${slug}.html`)) ? `samples/${slug}.html` : '';
   if (!image && sample) image = { alt: `Sample built from the ${name} prompt`, src: `samples/${slug}.jpg` };
-  return { folder, slug, title, name, year, use, how, extra, image, sample, body, isPrompt: cut !== -1 };
+  return { folder, slug, title, name, year, use, how, extra, image, sample, body, plain, isPrompt: cut !== -1 };
 }
 
 const pages = {
@@ -168,7 +172,7 @@ function home() {
 <section class="sec" id="writing">
   <p class="eyebrow">Writing</p>
   <h2>Prose that reads as plain and specific</h2>
-  <p class="lede">Four prompts for business documents, everyday prose, project READMEs and the words in business software.</p>
+  <p class="lede">Five prompts for business documents, everyday prose, project READMEs, the words in business software and Slack messages.</p>
   ${listTable(pages.writing, '')}
 </section>
 
@@ -230,7 +234,8 @@ function promptPage(p, list) {
     : p.folder === 'visual-display' ? ['visual-display', 'Data graphics', 'index.html']
       : WRITING.includes(p.slug) ? ['writing', 'Writing', 'index.html#writing']
         : SOFTWARE.includes(p.slug) ? ['software', 'Software', 'index.html#software'] : ['design', 'Design', 'index.html#design'];
-  const how = p.how.replace(/Copy everything below the line into your AI tool\.\s*/, 'Paste it into your AI tool. ').replace(/Copy everything below the line\.?/, 'Copy the prompt.');
+  const how = p.how.replace(/Copy everything below the line into your AI tool\.\s*/, 'Paste it into your AI tool. ').replace(/Copy everything below the line\.?/, 'Copy the prompt.')
+    .replace(/Copy the text in the box below the line/, 'Copy the prompt');
   const content = `
 <header class="top">
   <p class="eyebrow"><a href="${section[2]}">${section[1]}</a>${p.year ? `, ${p.year}` : ''}</p>
@@ -251,7 +256,7 @@ ${p.image ? `<figure class="plate">
   <p class="eyebrow">${p.isPrompt ? 'The prompt' : 'The guide'}</p>
   ${p.extra.length ? `<div class="note">${render(p.extra.join('\n\n'))}</div>` : ''}
   <div class="prose">
-${render(p.body)}
+${p.plain ? `<pre class="plain">${esc(p.body)}</pre>` : render(p.body)}
   </div>
   <p class="acts acts-end"><button class="btn btn-main" type="button" data-copy>${copyLabel}</button></p>
   <textarea id="raw" hidden>${esc(p.body)}</textarea>

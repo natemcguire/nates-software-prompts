@@ -174,6 +174,7 @@ tbody tr:hover { background: var(--wash); }
 .prose code { background: var(--wash); border: 1px solid var(--divider); border-radius: 4px; padding: 1px 5px; }
 .prose pre { background: var(--wash); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font: 400 14px/1.55 var(--mono); margin: 0 0 20px; }
 .prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.prose pre.plain { white-space: pre-wrap; overflow-x: visible; }
 .prose blockquote { margin: 0 0 18px; padding-left: 16px; border-left: 2px solid var(--accent); color: var(--soft); }
 .prose hr { border: 0; border-top: 1px solid var(--divider); margin: 36px 0; }
 .prose img { border: 1px solid var(--line); border-radius: 10px; }
