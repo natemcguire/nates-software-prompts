@@ -47,4 +47,6 @@ node build.mjs      # writes site/dist
 npm run deploy      # builds, then uploads site/dist to Cloudflare Pages with wrangler
 ```
 
-The build makes thumbnails with `sips`, so it needs macOS. It needs Node 22 or later.
+The build makes thumbnails with `sips`, so it needs macOS. It needs Node 22 or later, Google Chrome and `ffmpeg`.
+
+Every page gets the tags a shared link needs, a 1200x630 image and a 6 second silent video. `site/share.mjs` makes the image and video. The first build takes about 90 seconds. Later builds remake only what changed.

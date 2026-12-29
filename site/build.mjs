@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 // Builds the static site into site/dist from the Markdown prompts and their samples.
 //   cd site && npm install && node build.mjs
-// Thumbnails are made with sips, so the build needs macOS.
+// Thumbnails are made with sips, so the build needs macOS. Share images and videos need Google Chrome and ffmpeg.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
+import { makeShare } from './share.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const dist = join(here, 'dist');
 const REPO = 'https://github.com/natemcguire/nates-software-prompts';
+const SITE = 'https://nates-software-prompts.pages.dev';
+const SITE_NAME = "Nate's Software Prompts";
 
 const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing', 'business-ux-writing', 'slack-prompt', 'social-media-posts'];
 const DESIGN = ['business-dashboard', 'enterprise-dashboard', 'the-list', 'creative-advertising', 'visual-style-guide', 'style-guide-example'];
@@ -84,7 +87,39 @@ const NAV = [
   ['visual-display', 'Data graphics', 'visual-display/index.html'],
 ];
 
-function shell({ title, description, depth, content, active = '', home = false }) {
+// Everything a shared link and a search engine read. `share` names the image and video in dist/share.
+function meta({ title, description, path, share, alt }) {
+  const media = `${SITE}/share/${share}`;
+  return `<link rel="canonical" href="${SITE}${path}">
+<meta property="og:site_name" content="${esc(SITE_NAME)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}${path}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${media}.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(alt)}">
+<meta property="og:video" content="${media}.mp4">
+<meta property="og:video:secure_url" content="${media}.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${media}.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
+}
+const shareKey = (p) => `${p.folder ? `${p.folder}-` : ''}${p.slug}`;
+const plainUse = (p) => (p.use || 'A finished style guide made with the visual style guide prompt.').replace(/[`*]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+const useLine = (p) => { const t = plainUse(p).replace(/^Use this (for|to) /, ''); return t[0].toUpperCase() + t.slice(1); };
+const sectionName = (p) => (p.folder === 'web-eras' ? `Web design, ${p.year}` : p.folder === 'visual-display' ? 'Data graphics'
+  : WRITING.includes(p.slug) ? 'Writing' : SOFTWARE.includes(p.slug) ? 'Software' : 'Design');
+
+function shell({ title, shareTitle, description, path, share = 'home', noindex = false, depth, content, active = '', home = false }) {
   const up = '../'.repeat(depth);
   const links = NAV.map(([key, label, href]) => {
     const to = home && key !== 'overview' ? `#${key}` : home ? '#top' : `${up}${href}`;
@@ -97,6 +132,8 @@ function shell({ title, description, depth, content, active = '', home = false }
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#ffffff">
+${noindex ? '<meta name="robots" content="noindex">\n' : ''}${meta({ title: shareTitle, description, path, share, alt: `${shareTitle}. ${description}` })}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
@@ -219,7 +256,7 @@ function home() {
   return shell({
     title: "Nate's Software Prompts",
     description: `${promptCount} writing, design and software prompts for Claude, ChatGPT or any other AI tool, with the work each one produces.`,
-    depth: 0, content, active: 'overview', home: true,
+    shareTitle: 'Prompts for writing, design and software', path: '/', depth: 0, content, active: 'overview', home: true,
   });
 }
 
@@ -265,7 +302,7 @@ ${p.plain ? `<pre class="plain">${esc(p.body)}</pre>` : render(p.body)}
   ${prev ? `<a href="${prev.slug}.html"><span>Before</span>${prev.year ? `${prev.year} ` : ''}${esc(prev.name)}</a>` : '<span></span>'}
   ${next ? `<a class="turn-next" href="${next.slug}.html"><span>Next</span>${next.year ? `${next.year} ` : ''}${esc(next.name)}</a>` : '<span></span>'}
 </nav>`;
-  return shell({ title: `${p.title} | Nate's Software Prompts`, description: p.use.replace(/[`*]/g, ''), depth, content, active: section[0] });
+  return shell({ title: `${p.title} | Nate's Software Prompts`, shareTitle: p.title, description: plainUse(p), path: `/${file.slice(0, -3)}`, share: shareKey(p), depth, content, active: section[0] });
 }
 
 // A folder page: its cards, then the reference parts of the folder's README.
@@ -288,7 +325,24 @@ function folderPage(folder, heading, lede, list, keep) {
 ${render(parts.join('\n'))}
   </div>
 </section>`;
-  return shell({ title: `${heading} | Nate's Software Prompts`, description: lede, depth: 1, content, active: folder });
+  return shell({ title: `${heading} | Nate's Software Prompts`, shareTitle: heading, description: lede, path: `/${folder}/`, share: folder, depth: 1, content, active: folder });
+}
+
+// A sample page as built, plus the tags a shared link needs. The file in the repo stays free of them.
+function samplePage(folder, file) {
+  const slug = file.slice(0, -5);
+  const p = [...pages.design, ...pages.eras, ...pages.visual].find((q) => q.slug === slug && join(q.folder, 'samples') === folder);
+  let html = readFileSync(join(root, folder, file), 'utf8');
+  if (!p) throw new Error(`${folder}/${file} has no prompt`);
+  const title = `${p.title} sample`;
+  const description = `A sample page built from the ${p.title} prompt. Every name and number in it is invented.`;
+  const add = [meta({ title, description, path: `/${folder}/${slug}`, share: shareKey(p), alt: `${p.title}. ${plainUse(p)}` })];
+  if (!/<title>/i.test(html)) add.unshift(`<title>${esc(title)}</title>`);
+  if (!/name="description"/i.test(html)) add.unshift(`<meta name="description" content="${esc(description)}">`);
+  if (!/name="theme-color"/i.test(html)) add.unshift('<meta name="theme-color" content="#ffffff">');
+  if (!/name="viewport"/i.test(html)) add.unshift('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  if (!/<html[^>]* lang=/i.test(html) || !/<\/head>/i.test(html)) throw new Error(`${folder}/${file} needs a lang and a head`);
+  return html.replace(/<\/head>/i, () => `${add.join('\n')}\n</head>`);
 }
 
 // ---------------------------------------------------------------- write
@@ -302,7 +356,8 @@ cpSync(join(here, 'site.js'), join(dist, 'assets', 'site.js'));
 for (const folder of ['samples', 'web-eras/samples', 'visual-display/samples']) {
   mkdirSync(join(dist, folder), { recursive: true });
   for (const f of readdirSync(join(root, folder))) {
-    if (/\.(html|jpg)$/.test(f)) cpSync(join(root, folder, f), join(dist, folder, f));
+    if (/\.jpg$/.test(f)) cpSync(join(root, folder, f), join(dist, folder, f));
+    if (/\.html$/.test(f)) writeFileSync(join(dist, folder, f), samplePage(folder, f));
   }
 }
 
@@ -331,8 +386,24 @@ writeFileSync(join(dist, 'visual-display', 'index.html'), folderPage('visual-dis
   `${pages.visual.length} prompts that make or check a data graphic by the principles in Edward Tufte's book The Visual Display of Quantitative Information.`,
   pages.visual, ['Which one to use', 'Prompts', 'Notes']));
 writeFileSync(join(dist, '404.html'), shell({
-  title: "Page not found | Nate's Software Prompts", description: 'This page does not exist.', depth: 0,
+  title: "Page not found | Nate's Software Prompts", shareTitle: 'Page not found', description: 'This page does not exist.', path: '/', noindex: true, depth: 0,
   content: `<header class="top"><p class="eyebrow">Not found</p><h1>This page does not exist</h1><p class="point">The prompt may have been renamed.</p><p class="acts"><a class="btn btn-main" href="/">See all the prompts</a></p></header>`,
 }).replace(/(href|src)="(assets\/|index\.html|web-eras\/|visual-display\/)/g, '$1="/$2'));
 
+const all = [...pages.writing, ...pages.design, ...pages.software, ...pages.eras, ...pages.visual];
+const samplesOf = (list) => list.filter((p) => p.image).map((p) => join(root, p.folder, p.image.src));
+const mixed = samplesOf(pages.eras).flatMap((f, i) => (i % 5 === 0 ? [f, samplesOf(pages.visual)[i / 5]] : [])).filter(Boolean);
+const made = await makeShare([
+  { key: 'home', eyebrow: `${promptCount} prompts`, title: 'Prompts for writing, design and software', line: 'For Claude, ChatGPT or any other AI tool. Open one, copy it and paste it in.', grid: mixed },
+  { key: 'web-eras', eyebrow: `${pages.eras.length} prompts`, title: 'Web design by year', line: 'Each one builds a web page in the style of one year, from 2006 to 2025.', grid: samplesOf(pages.eras) },
+  { key: 'visual-display', eyebrow: `${pages.visual.length} prompts`, title: 'Data graphics', line: 'Charts, maps and tables by the principles in Edward Tufte\'s book.', grid: samplesOf(pages.visual) },
+  ...all.map((p) => ({ key: shareKey(p), eyebrow: sectionName(p), title: p.name, line: useLine(p), ...(p.image ? { image: join(root, p.folder, p.image.src) } : { text: p.body.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') }) })),
+], (size) => `<!doctype html><style>body{margin:0;width:${size}px;height:${size}px;background:#4c5fe0;color:#fff;display:grid;place-items:center;font:600 ${Math.round(size * 0.62)}px/1 "Hanken Grotesk",-apple-system,sans-serif}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600&display=swap">N`,
+join(here, 'node_modules', '.share'), dist);
+
+const paths = ['/', '/web-eras/', '/visual-display/', ...all.map((p) => `/${p.folder ? `${p.folder}/` : ''}${p.slug}`), ...all.filter((p) => p.sample).map((p) => `/${p.folder ? `${p.folder}/` : ''}samples/${p.slug}`)];
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+
+console.log(`${made} share images and videos made, the rest kept`);
 console.log(`${promptCount} prompts, ${readdirSync(dist, { recursive: true }).length} files in site/dist`);
