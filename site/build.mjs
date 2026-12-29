@@ -13,7 +13,7 @@ const root = join(here, '..');
 const dist = join(here, 'dist');
 const REPO = 'https://github.com/natemcguire/nates-software-prompts';
 
-const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing', 'business-ux-writing', 'slack-prompt'];
+const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing', 'business-ux-writing', 'slack-prompt', 'social-media-posts'];
 const DESIGN = ['business-dashboard', 'enterprise-dashboard', 'the-list', 'creative-advertising', 'visual-style-guide', 'style-guide-example'];
 const SOFTWARE = ['web-application-setup'];
 const VISUAL = ['graphical-excellence', 'graphical-integrity', 'data-ink', 'chart-critique', 'time-series',
@@ -172,7 +172,7 @@ function home() {
 <section class="sec" id="writing">
   <p class="eyebrow">Writing</p>
   <h2>Prose that reads as plain and specific</h2>
-  <p class="lede">Five prompts for business documents, everyday prose, project READMEs, the words in business software and Slack messages.</p>
+  <p class="lede">Six prompts for business documents, everyday prose, project READMEs, the words in business software, Slack messages and social media posts.</p>
   ${listTable(pages.writing, '')}
 </section>
 
