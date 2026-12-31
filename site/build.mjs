@@ -13,6 +13,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const dist = join(here, 'dist');
 const REPO = 'https://github.com/natemcguire/nates-software-prompts';
+const FORGE = 'https://forge.nates-software.com/nate/nates-software-prompts';
 const SITE = 'https://nates-software-prompts.pages.dev';
 const SITE_NAME = "Nate's Software Prompts";
 
@@ -147,7 +148,10 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}${meta({ title: shar
     <nav aria-label="Sections">
       ${links}
     </nav>
-    <a class="side-out" href="${REPO}" rel="noopener">GitHub</a>
+    <div class="side-links">
+      <a class="side-out" href="${FORGE}" rel="noopener">Self-hosted GitForge</a>
+      <a class="side-out" href="${REPO}" rel="noopener">GitHub</a>
+    </div>
   </div>
 </aside>
 <div class="page">
@@ -156,6 +160,7 @@ ${content}
 </main>
 <footer class="foot">
   <p>${promptCount} prompts as Markdown files. Every company, person and number in the samples is invented.</p>
+  <p>Self-hosted on <a href="${FORGE}" rel="noopener">GitForge</a> and mirrored on <a href="${REPO}" rel="noopener">GitHub</a>.</p>
   <p><code>git clone ${REPO}.git</code></p>
 </footer>
 </div>
@@ -281,6 +286,7 @@ function promptPage(p, list) {
   <p class="acts">
     <button class="btn btn-main" type="button" data-copy>${copyLabel}</button>
     ${p.sample ? `<a class="btn" href="${p.sample}">Open the sample page</a>` : ''}
+    <a class="btn" href="${FORGE}/blob/${file}" rel="noopener">View on self-hosted GitForge</a>
     <a class="btn" href="${REPO}/blob/main/${file}" rel="noopener">View the file on GitHub</a>
   </p>
   ${how ? `<p class="callout">${inline(how)}</p>` : ''}

@@ -1,6 +1,6 @@
 # nates-software-prompts
 
-Writing, design and software prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste. Browse them with their samples at https://nates-software-prompts.pages.dev/.
+Writing, design and software prompts for Claude, ChatGPT or any other AI tool. Each one is a Markdown file you copy and paste. Browse them with their samples at https://nates-software-prompts.pages.dev/. Self-hosted on GitForge at https://forge.nates-software.com/nate/nates-software-prompts and mirrored on GitHub.
 
 ```
 git clone https://github.com/natemcguire/nates-software-prompts.git

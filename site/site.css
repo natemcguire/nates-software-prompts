@@ -50,7 +50,7 @@ code { font: 400 0.9em/1.4 var(--mono); }
 }
 .side nav a:hover, .side-out:hover { color: var(--ink); text-decoration: none; background: var(--wash); }
 .side nav a[aria-current] { color: var(--accent-deep); background: var(--tint); }
-.side-out { margin-top: auto; }
+.side-links { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
 
 /* ---------------------------------------------------------------- page */
 .page { min-width: 0; }
@@ -207,7 +207,7 @@ tbody tr:hover { background: var(--wash); }
   .brand span { display: none; }
   .side nav { flex-direction: row; gap: 2px; }
   .side nav a, .side-out { white-space: nowrap; }
-  .side-out { margin-top: 0; }
+  .side-links { margin-top: 0; flex-direction: row; gap: 2px; }
   html { scroll-padding-top: 64px; }
   main, .foot { padding-left: 20px; padding-right: 20px; }
   .top { padding-top: 40px; }
