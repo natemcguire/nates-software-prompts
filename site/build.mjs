@@ -18,7 +18,7 @@ const SITE_NAME = "Nate's Software Prompts";
 
 const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing', 'business-ux-writing', 'slack-prompt', 'social-media-posts'];
 const DESIGN = ['business-dashboard', 'enterprise-dashboard', 'the-list', 'creative-advertising', 'visual-style-guide', 'style-guide-example'];
-const SOFTWARE = ['web-application-setup'];
+const SOFTWARE = ['web-application-setup', 'stop-anthropic-spyware'];
 const VISUAL = ['graphical-excellence', 'graphical-integrity', 'data-ink', 'chart-critique', 'time-series',
   'relational-graphics', 'data-maps', 'small-multiples', 'tables', 'words-and-graphics', 'sparklines'];
 const ERAS = readdirSync(join(root, 'web-eras')).filter((f) => /^\d{4}-.*\.md$/.test(f)).map((f) => f.slice(0, -3)).sort();
@@ -229,8 +229,8 @@ function home() {
 
 <section class="sec" id="software">
   <p class="eyebrow">Software</p>
-  <h2>How a web application is set up</h2>
-  <p class="lede">For a coding agent that starts or repairs a multi-user application.</p>
+  <h2>Application setup and machine privacy</h2>
+  <p class="lede">For a coding agent that builds a multi-user application or locks down a machine against client telemetry.</p>
   ${listTable(pages.software, '')}
 </section>
 
