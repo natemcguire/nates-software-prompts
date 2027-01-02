@@ -17,7 +17,7 @@ const FORGE = 'https://forge.nates-software.com/nate/nates-software-prompts';
 const SITE = 'https://nates-software-prompts.pages.dev';
 const SITE_NAME = "Nate's Software Prompts";
 
-const WRITING = ['business-writing', 'anti-slop-writing', 'readme-writing', 'business-ux-writing', 'slack-prompt', 'social-media-posts'];
+const WRITING = ['business-writing', 'anti-slop-writing', 'creative-writing-without-slop', 'readme-writing', 'business-ux-writing', 'slack-prompt', 'social-media-posts'];
 const DESIGN = ['business-dashboard', 'enterprise-dashboard', 'the-list', 'creative-advertising', 'visual-style-guide', 'style-guide-example'];
 const SOFTWARE = ['web-application-setup', 'stop-anthropic-spyware'];
 const VISUAL = ['graphical-excellence', 'graphical-integrity', 'data-ink', 'chart-critique', 'time-series',
@@ -197,7 +197,8 @@ function listTable(list, hrefBase) {
 
 function home() {
   const [bd, ed, ...restDesign] = pages.design;
-  const samples = [...pages.design, ...pages.eras, ...pages.visual].filter((p) => p.sample).length;
+  const writingSampled = pages.writing.filter((p) => p.sample);
+  const samples = [...pages.writing, ...pages.design, ...pages.eras, ...pages.visual].filter((p) => p.sample).length;
   const content = `
 <header class="top">
   <p class="eyebrow">Prompt library</p>
@@ -214,7 +215,14 @@ function home() {
 <section class="sec" id="writing">
   <p class="eyebrow">Writing</p>
   <h2>Prose that reads as plain and specific</h2>
-  <p class="lede">Six prompts for business documents, everyday prose, project READMEs, the words in business software, Slack messages and social media posts.</p>
+  <p class="lede">${pages.writing.length} prompts for business documents, everyday prose, persuasive data stories, project READMEs, software copy, Slack messages and social media posts.</p>
+  ${writingSampled.length ? `<div class="cards cards-2">
+    ${writingSampled.map((p) => `<a class="card" href="${p.slug}.html">
+      <img src="samples/${p.slug}.jpg" width="1440" height="900" loading="lazy" alt="${esc(p.image.alt)}">
+      <span class="card-name">${esc(p.name)}</span>
+      <span class="card-note">${useFor(p)}</span>
+    </a>`).join('\n    ')}
+  </div>` : ''}
   ${listTable(pages.writing, '')}
 </section>
 
@@ -337,7 +345,7 @@ ${render(parts.join('\n'))}
 // A sample page as built, plus the tags a shared link needs. The file in the repo stays free of them.
 function samplePage(folder, file) {
   const slug = file.slice(0, -5);
-  const p = [...pages.design, ...pages.eras, ...pages.visual].find((q) => q.slug === slug && join(q.folder, 'samples') === folder);
+  const p = [...pages.writing, ...pages.design, ...pages.eras, ...pages.visual].find((q) => q.slug === slug && join(q.folder, 'samples') === folder);
   let html = readFileSync(join(root, folder, file), 'utf8');
   if (!p) throw new Error(`${folder}/${file} has no prompt`);
   const title = `${p.title} sample`;
@@ -369,7 +377,7 @@ for (const folder of ['samples', 'web-eras/samples', 'visual-display/samples']) 
 
 const cache = join(here, 'node_modules', '.thumbs');
 mkdirSync(cache, { recursive: true });
-for (const p of [...pages.design, ...pages.eras, ...pages.visual]) {
+for (const p of [...pages.writing, ...pages.design, ...pages.eras, ...pages.visual]) {
   if (!p.image) continue;
   const src = join(root, p.folder, p.image.src);
   const name = thumb(p).slice('thumbs/'.length);

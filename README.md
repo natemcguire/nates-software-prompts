@@ -14,6 +14,7 @@ pbcopy < business-writing.md    # macOS: copies the prompt
 |---|---|
 | [business-writing.md](business-writing.md) | Proposals, statements of work, memos and reports |
 | [anti-slop-writing.md](anti-slop-writing.md) | Writing or editing prose so it reads as plain and specific |
+| [creative-writing-without-slop.md](creative-writing-without-slop.md) | Persuasive data stories, research reports, visual essays and executive briefs built as web pages: sharp, colorful and easy to scan, with zero AI slop |
 | [readme-writing.md](readme-writing.md) | Project READMEs, checked against the code |
 | [business-ux-writing.md](business-ux-writing.md) | The words in business software: page titles, navigation, buttons, labels, info tooltips, status words, errors and empty states |
 | [slack-prompt.md](slack-prompt.md) | Slack messages: a friendly summary first, then short labeled lines with enough context to act on, in Slack formatting and with no filler |

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why 1 in 3 Online Orders Comes Back | Northmark Retail Lab (Sample)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF8F4;
+  --white: #FFFFFF;
+  --wash: #F1EFE9;
+  --ink: #151821;
+  --soft: #535A6B;
+  --faint: #737B8C;
+  --line: #E3DFD6;
+  --accent: #2448E8;
+  --accent-soft: #E8EDFF;
+  --coral: #E04A2F;
+  --coral-soft: #FDECE8;
+  --mark: #FFE896;
+  --deep: #141926;
+  --mint: #53E0B8;
+  --sage-bg: #ECF3EF;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17.5px/1.62 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+strong { font-weight: 650; color: var(--ink); }
+mark {
+  background: var(--mark);
+  color: var(--ink);
+  padding: 0.06em 0.3em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+}
+.wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
+
+/* Top bar */
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 30;
+}
+.topbar-in {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 0; font-size: 14px;
+}
+.brand { font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.nav-links { display: flex; gap: 20px; align-items: center; color: var(--soft); }
+.nav-links a { color: var(--soft); text-decoration: none; font-weight: 500; }
+.nav-links a:hover { color: var(--ink); }
+.pill {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+}
+
+/* Cover */
+.cover { padding: 48px 0 54px; border-bottom: 1px solid var(--line); }
+.cover-grid {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 44px; align-items: center;
+}
+.eyebrow {
+  font-size: 12.5px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 14px; display: inline-block;
+}
+h1 {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(40px, 4.9vw, 64px); line-height: 1.02; letter-spacing: -0.03em;
+  text-wrap: balance; margin-bottom: 20px;
+}
+.lede {
+  font-size: 19px; line-height: 1.55; color: var(--soft); max-width: 52ch;
+}
+.cover-meta {
+  margin-top: 22px; font-size: 14px; color: var(--faint);
+  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;
+}
+.cover-cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+  padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff;
+  font-size: 14.5px; font-weight: 600; text-decoration: none;
+}
+.cover-cta:hover { background: var(--accent); }
+
+/* Hero visual proof card */
+.hero-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+  padding: 26px 28px; box-shadow: 0 12px 34px rgba(21, 24, 33, 0.05);
+}
+.hero-card-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+}
+.hero-card-head span { font-size: 13px; font-weight: 650; color: var(--ink); }
+.hero-card-head small { font-size: 12.5px; color: var(--faint); }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  margin-bottom: 22px;
+}
+.stat-box { padding: 12px 14px; border-radius: 12px; background: var(--paper); }
+.stat-box.accent { background: var(--accent-soft); }
+.stat-box.coral { background: var(--coral-soft); }
+.stat-num {
+  font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1;
+  letter-spacing: -0.03em; color: var(--ink); display: block; margin-bottom: 6px;
+}
+.stat-box.accent .stat-num { color: var(--accent); }
+.stat-box.coral .stat-num { color: var(--coral); }
+.stat-lbl { font-size: 12.5px; line-height: 1.35; color: var(--soft); display: block; }
+
+/* Inline mini bars */
+.mini-title { font-size: 13px; font-weight: 600; color: var(--soft); margin-bottom: 10px; }
+.bar-row { display: grid; grid-template-columns: 172px 1fr 48px; align-items: center; gap: 12px; margin: 9px 0; font-size: 13.5px; }
+.bar-row .lbl { color: var(--ink); font-weight: 500; }
+.bar-track { height: 14px; background: var(--wash); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: #9CA3B5; }
+.bar-fill.coral { background: var(--coral); }
+.bar-fill.accent { background: var(--accent); }
+.bar-val { text-align: right; font-weight: 700; color: var(--ink); }
+.hero-foot { margin-top: 14px; font-size: 12.5px; color: var(--faint); }
+
+/* Chapters */
+.sec { padding: 76px 0; }
+.sec.white { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec.deep { background: var(--deep); color: #F2F4F8; }
+.sec.sage { background: var(--sage-bg); border-top: 1px solid #D3E2D9; border-bottom: 1px solid #D3E2D9; }
+h2 {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.025em;
+  text-wrap: balance; margin-bottom: 16px;
+}
+h3 { font-size: 18px; font-weight: 650; line-height: 1.3; margin-bottom: 8px; }
+.prose { max-width: 58ch; }
+.prose p + p { margin-top: 14px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 52px; align-items: start; }
+
+/* Category chart card */
+.viz-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px;
+}
+.sec:not(.white) .viz-card { background: var(--white); }
+.viz-head { font-size: 14px; font-weight: 650; color: var(--ink); margin-bottom: 4px; }
+.viz-sub { font-size: 13.5px; color: var(--soft); margin-bottom: 18px; }
+.viz-note { margin-top: 16px; font-size: 13px; color: var(--faint); line-height: 1.45; }
+.cat-row { display: grid; grid-template-columns: 164px 1fr 56px; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.cat-row:first-of-type { border-top: 0; }
+.cat-bar { height: 22px; border-radius: 0 999px 999px 0; background: #B8BECB; }
+.cat-bar.hi { background: var(--accent); }
+.cat-bar.hot { background: var(--coral); }
+.cat-val { text-align: right; font-weight: 700; }
+
+/* Annotated proof card + contrast */
+.artifact {
+  background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px 26px; box-shadow: 0 8px 24px rgba(21, 24, 33, 0.04);
+}
+.artifact-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line);
+  font-size: 13px; color: var(--faint); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.artifact p { font-size: 15.5px; line-height: 1.58; color: var(--ink); margin-bottom: 12px; }
+.artifact p:last-child { margin-bottom: 0; }
+.contrast {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px;
+}
+.c-box {
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+}
+.c-box.good { border-color: #B7D8C7; background: #F5FBF7; }
+.c-box h4 {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--soft); padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.c-box.good h4 { color: #0F6B4E; border-color: #CBE5D7; }
+.c-box ul { list-style: none; font-size: 14.5px; }
+.c-box li { padding: 6px 0; border-bottom: 1px solid rgba(21, 24, 33, 0.06); }
+.c-box li:last-child { border-bottom: 0; }
+
+/* Deep rhythm band */
+.sec.deep .eyebrow { color: var(--mint); }
+.sec.deep strong { color: #FFFFFF; }
+.sec.deep .prose { color: #CBD2DF; }
+.sec.deep mark { background: rgba(255, 232, 150, 0.2); color: #FFE896; }
+.deep-nums { display: flex; flex-wrap: wrap; gap: 28px 44px; margin: 28px 0 22px; }
+.deep-nums b {
+  display: block; font-family: var(--serif); font-size: 52px; font-weight: 500;
+  line-height: 0.95; color: var(--mint); letter-spacing: -0.03em; margin-bottom: 6px;
+}
+.deep-nums span { display: block; font-size: 14px; color: #AEB8CA; max-width: 19ch; line-height: 1.35; }
+.svg-wrap {
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px; padding: 24px;
+}
+.svg-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.svg-cap { font-size: 13px; color: #95A0B6; margin-top: 12px; }
+
+/* Interactive calculator */
+.calc-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 30px 32px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+}
+.field { margin-bottom: 20px; }
+.field:last-child { margin-bottom: 0; }
+.field label { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 600; margin-bottom: 8px; }
+.field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 26px; }
+.calc-out {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px;
+}
+.out-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.out-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.out-row strong { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+.out-row.win strong { color: #0F6B4E; }
+.out-row.loss strong { color: var(--coral); }
+
+/* Action steps */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
+.steps li {
+  background: var(--white); border: 1px solid #D3E2D9; border-radius: 16px; padding: 24px;
+}
+.step-n {
+  display: inline-flex; width: 32px; height: 32px; border-radius: 50%;
+  align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+  background: var(--ink); color: #fff; margin-bottom: 14px;
+}
+.steps p { font-size: 15px; color: var(--soft); margin-top: 8px; }
+
+/* Collapsible methodology */
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary {
+  cursor: pointer; padding: 18px 0; font-family: var(--serif); font-size: 22px; font-weight: 500;
+  list-style-position: outside;
+}
+summary::marker { color: var(--accent); }
+details > div { padding: 0 0 22px; max-width: 68ch; font-size: 15.5px; color: var(--soft); }
+.data-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; }
+.data-tbl th, .data-tbl td { padding: 9px 10px; border-top: 1px solid var(--line); text-align: right; }
+.data-tbl th:first-child, .data-tbl td:first-child { text-align: left; padding-left: 0; }
+.data-tbl thead th { border-top: 0; color: var(--faint); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.foot { padding: 36px 0 56px; font-size: 13.5px; color: var(--faint); border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .wrap { width: calc(100% - 32px); }
+  .nav-links { display: none; }
+  .cover { padding: 30px 0 40px; }
+  .cover-grid, .two, .calc-card, .contrast, .steps { grid-template-columns: 1fr; gap: 28px; }
+  .hero-stats { grid-template-columns: 1fr; gap: 10px; }
+  .bar-row { grid-template-columns: 122px 1fr 44px; font-size: 13px; }
+  .cat-row { grid-template-columns: 126px 1fr 48px; font-size: 13.5px; }
+  .sec { padding: 52px 0; }
+  .calc-card { padding: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><span class="dot"></span>Northmark Retail Lab</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#categories">Categories</a>
+      <a href="#sizing">Size guides</a>
+      <a href="#exchanges">Exchanges</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#actions">Next steps</a>
+    </nav>
+    <span class="pill">Sample Data</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cover">
+    <div class="wrap cover-grid">
+      <div>
+        <span class="eyebrow">2026 Apparel Returns Study</span>
+        <h1>Why 1 in 3 online orders comes back</h1>
+        <p class="lede">We tracked 2,400 mid-market apparel brands across 14.8 million orders. <mark>Free return shipping trained shoppers to buy two sizes and send one home</mark>, turning fit uncertainty into the fastest-growing cost line on the P&amp;L.</p>
+        <div class="cover-meta">
+          <span>Sample: 2,400 US apparel brands ($5M to $80M revenue)</span>
+          <span>Published December 2026</span>
+        </div>
+        <a class="cover-cta" href="#categories">Read the findings &darr;</a>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-head">
+          <span>The returns tax at a glance</span>
+          <small>14.8M orders, invented sample</small>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box coral">
+            <span class="stat-num">31.4%</span>
+            <span class="stat-lbl">Average apparel return rate</span>
+          </div>
+          <div class="stat-box accent">
+            <span class="stat-num">$19.80</span>
+            <span class="stat-lbl">Handling and freight per return</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">2.4x</span>
+            <span class="stat-lbl">Higher bracketing on free returns</span>
+          </div>
+        </div>
+        <div class="mini-title">Return rate by shipping policy</div>
+        <div class="bar-row">
+          <span class="lbl">Free returns, no fee</span>
+          <div class="bar-track"><div class="bar-fill coral" style="width:94%"></div></div>
+          <span class="bar-val">36.8%</span>
+        </div>
+        <div class="bar-row">
+          <span class="lbl">Free exchange, $8 refund</span>
+          <div class="bar-track"><div class="bar-fill accent" style="width:62%"></div></div>
+          <span class="bar-val">24.2%</span>
+        </div>
+        <div class="bar-row">
+          <span class="lbl">Flat $9 return label</span>
+          <div class="bar-track"><div class="bar-fill" style="width:53%"></div></div>
+          <span class="bar-val">20.9%</span>
+        </div>
+        <p class="hero-foot">Brands that charge for refunds while keeping exchanges free cut return rates by 12.6 points without losing conversion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white" id="categories">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">01 / Where returns concentrate</span>
+        <h2>Dresses and denim drive half of all reverse freight</h2>
+        <div class="prose">
+          <p>Return rates are not spread evenly across a catalog. <strong>Dresses (41.2%)</strong> and <strong>denim (36.5%)</strong> account for 28% of units sold in our sample, yet generate <strong>49% of total return shipping spend</strong>.</p>
+          <p>The driver is simple. Shoppers cannot predict waist rise, hip ease or fabric stretch from a generic letter size. <mark>64% of dress returns cite fit, not quality or damage.</mark></p>
+          <p>Basics tell the opposite story. T-shirts, socks and knit accessories sit below 17%, and buyers rarely order duplicate sizes.</p>
+        </div>
+      </div>
+      <div class="viz-card">
+        <div class="viz-head">Return rate by apparel category</div>
+        <div class="viz-sub">Share of delivered units returned within 30 days</div>
+        <div class="cat-row"><span>Dresses</span><div><div class="cat-bar hot" style="width:100%"></div></div><span class="cat-val">41.2%</span></div>
+        <div class="cat-row"><span>Denim and trousers</span><div><div class="cat-bar hot" style="width:88.6%"></div></div><span class="cat-val">36.5%</span></div>
+        <div class="cat-row"><span>Footwear</span><div><div class="cat-bar hi" style="width:80.1%"></div></div><span class="cat-val">33.0%</span></div>
+        <div class="cat-row"><span>Outerwear</span><div><div class="cat-bar hi" style="width:71.4%"></div></div><span class="cat-val">29.4%</span></div>
+        <div class="cat-row"><span>Knitwear and tops</span><div><div class="cat-bar" style="width:57.8%"></div></div><span class="cat-val">23.8%</span></div>
+        <div class="cat-row"><span>Basics and tees</span><div><div class="cat-bar" style="width:40.0%"></div></div><span class="cat-val">16.5%</span></div>
+        <p class="viz-note">Source: Northmark Retail Lab 2026 sample (n = 2,400 brands). Red bars mark categories above 35%.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sizing">
+    <div class="wrap two">
+      <div class="artifact">
+        <div class="artifact-bar">
+          <span>product-page / size-guide</span>
+          <span>Found on 78% of stores</span>
+        </div>
+        <p><strong>Standard Women's Size Chart</strong></p>
+        <p>Medium fits waist <mark>27 to 30 inches</mark>. Model is <mark>5'10" wearing size Small</mark>. Fits true to size.</p>
+        <p>Every brand prints a variation of those three lines. A three-inch waist range covers two full sizes, and a 5'10" studio model tells a 5'4" buyer nothing about hem length or stretch recovery.</p>
+      </div>
+      <div>
+        <span class="eyebrow">02 / The root cause</span>
+        <h2>Generic size charts force shoppers to guess</h2>
+        <div class="prose">
+          <p>When a product page omits garment measurements, shoppers protect themselves by ordering two sizes. <strong>Bracketing orders jumped from 19% in 2022 to 34% in 2026</strong> among brands offering free refund labels.</p>
+          <p>Stores that publish actual flat-lay measurements and buyer-height fit notes cut size-related returns by <mark>7.8 percentage points within 60 days</mark>, with no change to checkout conversion.</p>
+        </div>
+        <div class="contrast">
+          <div class="c-box">
+            <h4>What most stores print</h4>
+            <ul>
+              <li>One generic body-measurement chart</li>
+              <li>"Fits true to size" on every SKU</li>
+              <li>One studio model height only</li>
+              <li>No note on wash shrinkage</li>
+            </ul>
+          </div>
+          <div class="c-box good">
+            <h4>What cuts bracketing</h4>
+            <ul>
+              <li>Exact garment width and inseam by size</li>
+              <li>Stretch rating on a 1 to 5 scale</li>
+              <li>Shopper reviews filtered by height</li>
+              <li>"Size up if between sizes" per cut</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deep" id="exchanges">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">03 / The biggest margin lever</span>
+        <h2>Instant exchanges keep 44% more revenue than refunds</h2>
+        <div class="deep-nums">
+          <div><b>44%</b><span>More net revenue retained per return event</span></div>
+          <div><b>61%</b><span>Of shoppers pick a swap when refund labels cost $8</span></div>
+        </div>
+        <div class="prose">
+          <p>Most brands treat returns as a binary choice between free everything and punishing fees. The data shows a sharper split.</p>
+          <p><mark>Charging $7 to $9 for cash refunds while making size swaps free and instant</mark> shifts nearly two-thirds of fit returns into exchanges. You keep the sale, ship the replacement before the box arrives back and cut refund leakage in half.</p>
+        </div>
+      </div>
+      <div class="svg-wrap">
+        <div style="font-size:14px;font-weight:650;color:#fff;margin-bottom:4px">Share of fit returns kept as exchanges, 2022 to 2026</div>
+        <div style="font-size:13px;color:#95A0B6;margin-bottom:16px">Direct comparison of refund-fee vs free-all policies</div>
+        <svg viewBox="0 0 480 230" role="img" aria-label="Line chart showing exchange share rising from 28% to 61% for brands with free exchanges and refund fees, versus 26% to 31% for brands with free refunds">
+          <line x1="36" y1="190" x2="420" y2="190" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+          <line x1="36" y1="130" x2="420" y2="130" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="36" y1="70" x2="420" y2="70" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="28" y="194" fill="#8B96AC" font-size="11" text-anchor="end">0%</text>
+          <text x="28" y="134" fill="#8B96AC" font-size="11" text-anchor="end">30%</text>
+          <text x="28" y="74" fill="#8B96AC" font-size="11" text-anchor="end">60%</text>
+          <text x="50" y="212" fill="#8B96AC" font-size="11.5" text-anchor="middle">2022</text>
+          <text x="140" y="212" fill="#8B96AC" font-size="11.5" text-anchor="middle">2023</text>
+          <text x="230" y="212" fill="#8B96AC" font-size="11.5" text-anchor="middle">2024</text>
+          <text x="320" y="212" fill="#8B96AC" font-size="11.5" text-anchor="middle">2025</text>
+          <text x="410" y="212" fill="#8B96AC" font-size="11.5" text-anchor="middle">2026</text>
+
+          <!-- Free refunds (flat gray) -->
+          <polyline fill="none" stroke="#7E89A1" stroke-width="2.5" points="50,138 140,136 230,134 320,131 410,128"/>
+          <circle cx="410" cy="128" r="4" fill="#7E89A1"/>
+          <text x="420" y="126" fill="#AEB8CA" font-size="12" font-weight="600">31%</text>
+          <text x="420" y="140" fill="#8B96AC" font-size="10.5">Free refunds</text>
+
+          <!-- Free exchange + $8 refund fee (bright mint) -->
+          <polyline fill="none" stroke="#53E0B8" stroke-width="3.5" points="50,134 140,118 230,96 320,78 410,68"/>
+          <circle cx="230" cy="96" r="5" fill="#FFE896"/>
+          <circle cx="410" cy="68" r="5" fill="#53E0B8"/>
+          <text x="420" y="66" fill="#53E0B8" font-size="13" font-weight="700">61%</text>
+          <text x="420" y="80" fill="#CBD2DF" font-size="10.5">Free swap</text>
+
+          <!-- Inflection annotation -->
+          <line x1="230" y1="88" x2="230" y2="38" stroke="#FFE896" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="236" y="34" fill="#FFE896" font-size="11.5" font-weight="600">2024: instant swaps launch</text>
+        </svg>
+        <p class="svg-cap">Brands offering instant exchange with an $8 refund fee doubled exchange retention in four years.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white" id="calculator">
+    <div class="wrap">
+      <span class="eyebrow">04 / Test your own numbers</span>
+      <h2>Estimate what returns cost your store each year</h2>
+      <p class="prose" style="color:var(--soft);margin-bottom:26px">Move the sliders to match your monthly volume. Model assumes the 31.4% sample return rate, $19.80 handling cost per return and a 35% shift from refunds to exchanges.</p>
+      <div class="calc-card">
+        <div>
+          <div class="field">
+            <label for="orders"><span>Monthly orders</span><span id="v-orders">4,000</span></label>
+            <input id="orders" type="range" min="500" max="20000" step="500" value="4000">
+          </div>
+          <div class="field">
+            <label for="aov"><span>Average order value</span><span id="v-aov">$115</span></label>
+            <input id="aov" type="range" min="45" max="350" step="5" value="115">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="out-row loss"><span>Annual refunded revenue</span><strong id="o-rev">$1,733,280</strong></div>
+          <div class="out-row"><span>Direct return shipping &amp; handling</span><strong id="o-ship">$298,426</strong></div>
+          <div class="out-row win"><span>Revenue saved with instant exchanges</span><strong id="o-save">$606,648</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sage" id="actions">
+    <div class="wrap">
+      <span class="eyebrow">05 / What to do this month</span>
+      <h2>Three fixes that pay back in one quarter</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <h3>Split your return policy</h3>
+          <p>Keep size exchanges free and instant. Put an $8 handling fee on cash refunds and state the rule clearly on the product page.</p>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3>Fix your top 20 SKUs first</h3>
+          <p>Do not rewrite 500 product pages. Add flat-lay measurements, stretch ratings and height-filtered reviews to the 20 items driving 60% of returns.</p>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3>Flag repeat bracketers</h3>
+          <p>Track accounts that return more than 65% of items across 3 orders. Offer them store credit only instead of free refund labels.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="method">
+    <div class="wrap">
+      <span class="eyebrow">Appendix</span>
+      <h2>Methodology and full data</h2>
+      <details open>
+        <summary>Sample and definitions</summary>
+        <div>
+          <p>Every brand, order count and dollar figure on this page is invented sample data created to demonstrate the Creative Writing without Slop prompt. In a real report, state the exact sample dates, exclusion rules and source links here.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Category breakdown table</summary>
+        <div>
+          <table class="data-tbl">
+            <thead><tr><th>Category</th><th>Brands</th><th>Return rate</th><th>Fit-cited share</th><th>Avg handling cost</th></tr></thead>
+            <tbody>
+              <tr><td>Dresses</td><td>418</td><td>41.2%</td><td>64%</td><td>$21.40</td></tr>
+              <tr><td>Denim and trousers</td><td>362</td><td>36.5%</td><td>61%</td><td>$20.90</td></tr>
+              <tr><td>Footwear</td><td>295</td><td>33.0%</td><td>58%</td><td>$23.10</td></tr>
+              <tr><td>Outerwear</td><td>241</td><td>29.4%</td><td>49%</td><td>$24.60</td></tr>
+              <tr><td>Knitwear and tops</td><td>610</td><td>23.8%</td><td>44%</td><td>$17.80</td></tr>
+              <tr><td>Basics and tees</td><td>474</td><td>16.5%</td><td>31%</td><td>$15.20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Northmark Retail Lab · Sample page built from the Creative Writing without Slop prompt. Every company, figure and study on this page is invented.</div>
+</footer>
+
+<script>
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+}, { passive: true });
+
+const ordersEl = document.getElementById('orders');
+const aovEl = document.getElementById('aov');
+const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+function recalc() {
+  const ord = Number(ordersEl.value);
+  const aov = Number(aovEl.value);
+  document.getElementById('v-orders').textContent = ord.toLocaleString('en-US');
+  document.getElementById('v-aov').textContent = fmt(aov);
+  const annualReturns = ord * 12 * 0.314;
+  const rev = annualReturns * aov;
+  document.getElementById('o-rev').textContent = fmt(rev);
+  document.getElementById('o-ship').textContent = fmt(annualReturns * 19.8);
+  document.getElementById('o-save').textContent = fmt(rev * 0.35);
+}
+ordersEl.addEventListener('input', recalc);
+aovEl.addEventListener('input', recalc);
+recalc();
+</script>
+</body>
+</html>
